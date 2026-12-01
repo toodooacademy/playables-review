@@ -390,7 +390,7 @@
     function finish() {
       if (done) return; done = true; timers.forEach(clearTimeout);
       $('#obar').style.width = '100%'; AU.sfx('ding'); o.classList.add('inoven'); $('.oven', o).style.opacity = '.25'; items.forEach(function (el) { el.style.display = 'none'; }); $('.bowl', o).style.display = 'none';
-      $('#omsg').textContent = 'Ding! Your game is ready!';
+      $('#omsg').textContent = 'Ding! Your game is ready!'; setTitle(title(r), 'Fresh from the oven');
       var cake = $('.cake', o); cake.classList.add('on'); var cc = $('#cakeCv'); loopAnim(function (t) { drawThumb(cc, r, t); });
       for (var i = 0; i < 16; i++) { var s = document.createElement('span'); s.className = 'sparkle'; s.textContent = ['✨', '⭐', '💖', '🌟'][i % 4]; var a = i / 16 * Math.PI * 2; s.style.left = '50%'; s.style.top = '45%'; s.style.setProperty('--x', Math.cos(a) * 170 + 'px'); s.style.setProperty('--y', Math.sin(a) * 150 + 'px'); s.style.animationDelay = (i % 4) * .06 + 's'; o.appendChild(s); }
       var sk = $('.skip', o); sk.remove();
