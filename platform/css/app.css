@@ -317,3 +317,4 @@ html:has(.player) .toast{bottom:auto;top:max(58px,calc(env(safe-area-inset-top, 
 .shelf>.card{scroll-snap-align:start;min-width:0}
 @media (max-width:820px){.shelf{grid-auto-columns:minmax(280px,calc((100% - 12px)/2))}}
 @media (max-width:560px){.shelf{grid-auto-columns:86%}}
+.wd .meta .gico,.pt .gico,.meta .gico{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin:0 2px}
