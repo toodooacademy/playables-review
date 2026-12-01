@@ -2,7 +2,7 @@
    No accounts, no server, no network. Data shape (v1):
    { v:1, settings:{lang,theme,mute}, active:<profileId|null>, profiles:[{
        id, name, avatar, created, coins, coinsEarned, unlocked:[avatarId],
-       games:{ <gameId>:{ best:{<levelIndex>:stars}, plays, last } },
+       games:{ <gameId>:{ best:{<levelIndex>:stars}, plays (opens), fin (finished levels), last } },
        results:[{ game, level, stars, coins, at }],      // newest first, max 30
        days:{ 'YYYY-MM-DD':{ sec, plays } },            // minutes and plays per local day
        ach:{ <badgeId>: timestamp } }] } */
@@ -52,6 +52,7 @@ window.PGStore = (function () {
       var g = p.games[gameId] || (p.games[gameId] = { best: {}, plays: 0, last: 0 });
       var prev = g.best[level] | 0, firstClear = !prev;
       if (stars > prev) g.best[level] = stars;
+      g.fin = (g.fin | 0) + 1;                          // finished levels, for the on-device 'Most played' ranking
       g.last = Date.now();
       var coins = stars * 5 + (firstClear ? 5 : 0);
       p.coins += coins; p.coinsEarned += coins;

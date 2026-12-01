@@ -5,11 +5,11 @@
   var R = window.PG_REGISTRY, L = window.PG_I18N, C = window.PG_CONTENT, S = window.PGStore;
   var LANGS = Object.keys(L);                                  // order follows <script> tags in index.html
   var COLL = {}; R.collections.forEach(function (c) { COLL[c.id] = c; });
-  var GAME = {}; R.games.forEach(function (g) { GAME[g.id] = g; });
+  var GAME = {}; R.games.forEach(function (g) { GAME[g.id] = g; if (g.svg) g.icon = '<img class="gico" src="' + g.svg + '" alt="">'; });
   var TOTAL_LEVELS = R.games.reduce(function (a, g) { return a + (g.levels || 1); }, 0);
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var app = $('#app');
-  var ui = { q: '', coll: 'all', skill: '', status: '', lastRoute: '#/home', playing: null, menu: false };
+  var ui = { sort: 'default', q: '', coll: 'all', skill: '', status: '', lastRoute: '#/home', playing: null, menu: false };
 
   /* ---------- i18n ---------- */
   function lang() { var l = S.settings().lang; return L[l] ? l : 'en'; }
@@ -58,10 +58,34 @@
   /* ---------- helpers ---------- */
   function prof() { return S.active(); }
   function avatar(id) { return C.avatars.find(function (a) { return a.id === id; }) || C.avatars[0]; }
-  function avHtml(id, extra) { var a = avatar(id); return '<span class="av c-' + a.color + ' ' + (extra || '') + '">' + a.emoji + '</span>'; }
+  function avHtml(id, extra) { var x = window.PGRewards && PGRewards.avatarHtml(id); if (x) return '<span class="av av-look ' + (extra || '') + '">' + x + '</span>'; var a = avatar(id); return '<span class="av c-' + a.color + ' ' + (extra || '') + '">' + a.emoji + '</span>'; }
   function gTitle(g) { return t(g.title); }
   function gp(g) { var st = S.gameState(prof(), g.id); var done = Object.keys(st.best).length; return { done: Math.min(done, g.levels), total: g.levels, plays: st.plays, last: st.last, best: st.best }; }
   function status(g) { var p = gp(g); return p.done >= p.total ? 'done' : (p.done > 0 || p.plays > 0) ? 'progress' : 'new'; }
+  /* Most played: ranks games by how often this player came back to them (opens + finished levels).
+     Counted only in this browser's localStorage, per player. Nothing leaves the device. */
+  function playScore(g) { var st = S.gameState(prof(), g.id); return (st.plays | 0) + (st.fin | 0); }
+  function mostPlayed(list) {
+    return list.map(function (g, i) { return { g: g, s: playScore(g), i: i, l: gp(g).last || 0 }; })
+      .sort(function (a, b) { return (b.s > 0) - (a.s > 0) || b.s - a.s || b.l - a.l || a.i - b.i; })
+      .map(function (x) { return x.g; });
+  }
+  /* Home shelves + See all pages. Counts come from js/ranks.js (on-device only, pluggable). */
+  var SHELF = { most: ['home.most', 'home.mostEmpty', 'top.mostSub', '🏆'], popular: ['home.popular', 'home.popularEmpty', 'top.popularSub', '🔥'], picks: ['home.picks', 'home.mostEmpty', 'top.picksSub', '💖'] };
+  function shelf(kind) {
+    var L = window.PGRanks.list(kind, R.games).slice(0, 8), K = SHELF[kind];
+    return '<div class="sec-h" data-shelf="' + kind + '"><h2>' + K[3] + ' ' + tt(K[0]) + '</h2><a class="link" href="#/top/' + kind + '">' + tt('home.seeAll') + ' →</a></div>' +
+      (L.length ? '<div class="shelf" data-shelfrow="' + kind + '">' + L.map(function (x, i) { var g = x.g, q = gp(g), c = COLL[g.collection];
+        return '<div class="card grow mp c-' + c.color + '">' + (kind !== 'picks' ? '<span class="rk">' + (i + 1) + '</span>' : '') + thumb(g) + '<div class="gm"><div class="gt">' + esc(gTitle(g)) + '</div>' + tag(g) +
+          '<div class="gp"><div class="bar"><i style="width:' + Math.round(q.done / q.total * 100) + '%"></i></div>' + (kind !== 'picks' ? playsTxt(x.n) + ' · ' : '') + tt('card.levels', q) + '</div></div>' + actionBtn(g) + '</div>'; }).join('') + '</div>'
+        : '<div class="card empty mpempty">' + tt(K[1]) + '</div>');
+  }
+  function vTop(kind) {
+    var L = window.PGRanks.list(kind, R.games), K = SHELF[kind];
+    return '<section class="phead c-orange"><span class="pi">' + K[3] + '</span><div><h1>' + tt(K[0]) + '</h1><p>' + tt(K[2]) + '</p></div></section>' +
+      (L.length ? '<div class="ggrid">' + L.map(function (x, i) { return gameCard(x.g, i + 1, kind === 'picks' ? '' : ' · ' + playsTxt(x.n)); }).join('') + '</div>' : '<div class="card w empty" style="margin-top:14px">' + tt(K[1]) + '</div>');
+  }
+  function playsTxt(n) { return n === 1 ? tt('card.play1') : tt('card.plays', { n: n }); }
   function collStats(cid) {
     var gs = R.games.filter(function (g) { return g.collection === cid; });
     var played = 0, lv = 0, tot = 0;
@@ -121,7 +145,7 @@
   /* ---------- top nav ---------- */
   function nav(route) {
     var p = prof();
-    var tabs = [['#/home', '🏠', t('nav.home')]].concat(R.collections.map(function (c) { return ['#/c/' + c.id, c.icon, t('coll.' + c.id + '.name')]; }))
+    var tabs = [['#/home', '🏠', t('nav.home')]].concat(window.PGRewards ? [['#/rewards', '🎁', t('nav.rewards')]] : []).concat(R.collections.map(function (c) { return ['#/c/' + c.id, c.icon, t('coll.' + c.id + '.name')]; }))
       .concat([['#/discover', '🔭', t('nav.discover')], ['#/achievements', '🏅', t('nav.achievements')]]);
     return '<header class="nav">' +
       '<a class="brand" href="#/home">' + mascot('brandmark') + '<span class="bt">' + tt('app.name') + '</span></a>' +
@@ -153,11 +177,13 @@
     var weekPlays = wk.reduce(function (a, d) { return a + d.plays; }, 0), weekMin = Math.floor(wk.reduce(function (a, d) { return a + d.sec; }, 0) / 60);
     var maxP = Math.max(1, Math.max.apply(null, wk.map(function (d) { return d.plays; })));
     var R2 = 48, CIRC = 2 * Math.PI * R2;
-    var h = '<section class="banner"><div><h1>' + tt('home.hello', { name: p.name }) + ' 👋</h1><p>' + tt('home.welcome') + '</p></div>' +
+    var h = '<section class="banner"><div><h1>' + tt('home.hello', { name: p.name }) + ' 👋</h1><p>' + tt('home.welcome') + '</p>' + (window.PGRewards ? PGRewards.heroButton() : '') + '</div>' +
       '<div class="dots"><span style="left:46%;top:18%">✦</span><span style="left:58%;top:70%;animation-delay:.8s">✦</span><span style="left:70%;top:24%;animation-delay:1.4s">★</span></div>' + mascot('mascot') + '</section>';
+    if (window.PGRewards) h += PGRewards.homeStrip();
     h += '<div class="sec-h"><h2>' + tt('home.collections') + '</h2><a class="link" href="#/discover">' + tt('home.seeAll') + ' →</a></div><div class="colls">' +
       R.collections.map(function (c) { var cs = collStats(c.id); return '<a class="coll c-' + c.color + '" href="#/c/' + c.id + '"><span class="ci">' + c.icon + '</span>' + (c.trial ? '<span class="trialb">' + tt('coll.trial') + '</span>' : '') + '<b>' + tt('coll.' + c.id + '.name') + '</b><small>' + tt('coll.played', { done: cs.played, total: cs.games }) + '</small><div class="bar"><i style="width:' + cs.pct + '%"></i></div></a>'; }).join('') + '</div>';
     h += bakePromo();
+    h += shelf('most', '🏆') + shelf('popular', '🔥') + shelf('picks', '💖');
     h += '<div class="cols"><div><div class="sec-h"><h2>' + tt('home.today') + '</h2></div><div class="glist">' +
       todaysGames().map(function (g) { var q = gp(g), c = COLL[g.collection]; return '<div class="card grow c-' + c.color + '">' + thumb(g) + '<div class="gm"><div class="gt">' + esc(gTitle(g)) + '</div>' + tag(g) + '<div class="gp"><div class="bar"><i style="width:' + Math.round(q.done / q.total * 100) + '%"></i></div>' + tt('card.levels', q) + '</div></div>' + actionBtn(g) + '</div>'; }).join('') + '</div></div>';
     h += '<div><div class="sec-h"><h2>' + tt('home.progress') + '</h2></div><div class="widgets">' +
@@ -170,9 +196,9 @@
       '</div></div></div>';
     return h;
   }
-  function gameCard(g) {
-    var q = gp(g), c = COLL[g.collection], s = status(g);
-    return '<article class="card gcard c-' + c.color + '"><button class="gimg" data-play="' + g.id + '" aria-label="' + esc(gTitle(g)) + '"><img src="' + g.thumb + '" alt="" loading="lazy" onerror="this.remove()"><span class="em">' + g.icon + '</span>' + (s === 'new' ? '<span class="newb">' + tt('card.new') + '</span>' : '') + (c.trial ? '<span class="trialb onimg">' + tt('coll.trial') + '</span>' : '') + '</button>' +
+  function gameCard(g, rank, lbl) {
+    var q = gp(g), c = COLL[g.collection], s = status(g), sc = rank ? playScore(g) : 0;
+    return '<article class="card gcard c-' + c.color + '"><button class="gimg" data-play="' + g.id + '" aria-label="' + esc(gTitle(g)) + '"><img src="' + g.thumb + '" alt="" loading="lazy" onerror="this.remove()"><span class="em">' + g.icon + '</span>' + (s === 'new' ? '<span class="newb">' + tt('card.new') + '</span>' : '') + (c.trial ? '<span class="trialb onimg">' + tt('coll.trial') + '</span>' : '') + ((sc || lbl != null) && rank ? '<span class="rankb">#' + rank + (lbl != null ? lbl : ' · ' + playsTxt(sc)) + '</span>' : '') + '</button>' +
       '<div class="gb"><div class="gt">' + esc(gTitle(g)) + '</div><div>' + tag(g) + '</div><div class="gd">' + tt(g.desc) + '</div>' +
       '<div class="skills">' + g.skills.map(function (k) { return '<span>' + tt('skill.' + k) + '</span>'; }).join('') + '<span>' + tt('card.ages', { a: g.ages }) + '</span></div>' +
       '<div class="gfoot"><div class="bar"><i style="width:' + Math.round(q.done / q.total * 100) + '%"></i></div><small>' + tt('card.levels', q) + '</small>' + actionBtn(g) + '</div></div></article>';
@@ -182,7 +208,8 @@
     var cs = collStats(cid), gs = R.games.filter(function (g) { return g.collection === cid; });
     return '<section class="phead c-' + c.color + '"><span class="pi">' + c.icon + '</span><div><div class="tag c-' + c.color + '" style="background:var(--card)">' + tt('coll.title') + '</div><h1 style="margin-top:6px">' + tt('coll.' + cid + '.name') + (c.trial ? ' <span class="trialb">' + tt('coll.trial') + '</span>' : '') + '</h1><p>' + tt('coll.' + cid + '.desc') + '</p></div>' +
       '<div class="pmeta">' + tt('coll.games', { n: cs.games }) + '<div class="bar" style="margin:8px 0 4px"><i style="width:' + cs.pct + '%"></i></div><small style="color:var(--muted)">' + tt('card.levels', { done: cs.levels, total: cs.total }) + '</small></div></section>' +
-      '<div class="ggrid">' + gs.map(gameCard).join('') + '</div>';
+      '<div class="sortbar" role="group" aria-label="' + tt('sort.label') + '"><span>' + tt('sort.label') + '</span><button class="pill' + (ui.sort !== 'most' ? ' on' : '') + '" data-sort="default">' + tt('sort.default') + '</button><button class="pill' + (ui.sort === 'most' ? ' on' : '') + '" data-sort="most">🏆 ' + tt('sort.most') + '</button></div>' +
+      '<div class="ggrid">' + (ui.sort === 'most' ? mostPlayed(gs) : gs).map(function (g, i) { return gameCard(g, ui.sort === 'most' ? i + 1 : 0); }).join('') + '</div>';
   }
   function discoverList() {
     var q = ui.q.trim().toLowerCase();
@@ -266,8 +293,10 @@
       return;
     }
     ui.playing = null;
-    var body, key = r;
-    if ((m = r.match(/^#\/c\/([\w-]+)/))) body = vCollection(m[1]);
+    var body, key = r, rw = window.PGRewards && PGRewards.view(r);
+    if (rw) { body = rw.body; key = rw.key; }
+    else if ((m = r.match(/^#\/c\/([\w-]+)/))) body = vCollection(m[1]);
+    else if ((m = r.match(/^#\/top\/(most|popular|picks)$/))) { key = '#/home'; body = vTop(m[1]); }
     else if (r === '#/discover') body = vDiscover();
     else if (r === '#/achievements') body = vAchievements();
     else if (r.indexOf('#/settings') === 0) body = vSettings();
@@ -281,16 +310,18 @@
     var on = document.querySelector('.tabs .tab.on'), tb = document.querySelector('.tabs');
     if (on && tb && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = Math.max(0, on.offsetLeft - tb.clientWidth / 2 + on.offsetWidth / 2);
     if (r === '#/discover') bindDiscover();
+    if (window.PGRewards) PGRewards.after(r);
     var sub = r.split('/')[2]; if (r.indexOf('#/settings') === 0 && sub) { var el = document.getElementById(sub); if (el) el.scrollIntoView({ block: 'start' }); }
   }
   window.addEventListener('hashchange', function () { ui.menu = false; render(); window.scrollTo(0, 0); });
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-act],[data-lang],[data-settheme],[data-play],[data-coll],[data-pick],[data-edit],[data-remove],[data-wear],[data-unlock],[data-av]');
+    var el = e.target.closest('[data-sort],[data-act],[data-lang],[data-settheme],[data-play],[data-coll],[data-pick],[data-edit],[data-remove],[data-wear],[data-unlock],[data-av]');
     if (ui.menu && !(el && el.dataset.act === 'menu')) { ui.menu = false; var mm = $('#menu'); if (mm) mm.remove(); }
     if (!el) return;
     var d = el.dataset;
+    if (d.sort) { ui.sort = d.sort === 'most' ? 'most' : 'default'; tick(); render(); return; }
     if (d.lang) { S.setSetting('lang', d.lang); tick(); render({ fade: true }); return; }
     if (d.settheme) { S.setSetting("theme", d.settheme); render(); return; }
     if (d.play) { tick(); location.hash = '#/play/' + d.play; return; }
@@ -330,7 +361,7 @@
       var name = inp.value.replace(/\s+/g, ' ').trim().slice(0, 16), av = ($('.avpick.on') || {}).dataset;
       if (!name) { $('#perr').textContent = t('profile.needName'); inp.focus(); return; }
       var editing = f.querySelector('[data-editing]').dataset.editing;
-      if (editing) { S.updateProfile(editing, { name: name, avatar: av ? av.av : 'fox' }); location.hash = '#/settings'; }
+      if (editing) { S.updateProfile(editing, { name: name, avatar: av ? av.av : ((S.profiles().find(function (x) { return x.id === editing; }) || {}).avatar || 'fox') }); location.hash = '#/settings'; }
       else { S.addProfile(name, av ? av.av : 'fox'); location.hash = '#/home'; }
       chime(); setTimeout(render, 0);
     });
@@ -363,6 +394,7 @@
     var pt = $('.pbar .pt small'); if (pt) pt.textContent = t('card.levels', q);
     wellDone(g, d, res, q, fresh);
   }
+  window.PG_APP = { render: render };
   window.PG_TEST = { finish: function (stars, level) { if (ui.playing) onFinish({ level: level || 0, stars: stars || 3, levels: GAME[ui.playing].levels }); } };
   function wellDone(g, d, res, q, fresh) {
     var o = document.createElement('div'); o.className = 'overlay'; o.id = 'welldone';
