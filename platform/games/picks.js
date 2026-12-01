@@ -2,8 +2,9 @@
    Edit this list to change the shelf. Use game ids from games/registry.js, best first.
    Ids that are not in the registry (yet) are skipped, so new games can be listed ahead of time. */
 window.PG_PICKS = [
-  "froggy-leap", "koala-swing", "scoop-stack-cafe", "planet-parcel", "lily-leap", "swing-pip", "chroma-chameleon",
-  "starmap-stitch", "pinball-pond", "duckling-parade", "puppy-post", "splat-studio", "seal-spotlight",
-  "glow-fishing", "vine-doodle", "otter-glide", "marble-meander", "twin-fireflies", "swoosh-beats",
-  "puffer-pass", "llama-lanes", "pancake-peak", "moth-mirror", "cookie-jar-keepers", "melon-swish"
+  "froggy-leap", "koala-swing", "scoop-stack-cafe", "orbit-otter", "lily-leap", "swing-pip", "chroma-chameleon",
+  "starmap-stitch", "pinball-pond", "duckling-crossing", "puppy-post", "splat-studio", "seal-juggle",
+  "glow-fishing", "vine-doodle", "otter-glide", "marble-meander", "twin-comets", "swoosh-beats",
+  "puffer-pass", "llama-lanes", "pancake-peak", "moth-mirror", "cookie-jar-keepers", "melon-swish",
+  "acorn-drop", "pup-scrub", "seahorse-path", "snack-swipe", "pinwheel-paint", "panda-tightrope"
 ];
