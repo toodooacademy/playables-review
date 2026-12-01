@@ -79,7 +79,7 @@
       if (ks.length >= g.levels) s.mastered++;
       ks.forEach(function (k) { s.levels++; s.stars += st.best[k]; if (st.best[k] >= 3) s.threeStar = true; });
     });
-    s.allCollections = R.collections.every(function (c) { return collHit[c.id]; });
+    s.allCollections = R.collections.every(function (c) { return c.trial || collHit[c.id]; });
     s.minutes = Math.floor(Object.keys(p.days).reduce(function (a, k) { return a + p.days[k].sec; }, 0) / 60);
     s.unlocked = p.unlocked.length;
     return s;
@@ -142,6 +142,11 @@
   }
 
   /* ---------- screens ---------- */
+  /* Game Bakery (Try it out): a home card that opens the game builder */
+  function bakePromo() {
+    var g = GAME['bake-your-game']; if (!g || !COLL[g.collection]) return '';
+    return '<a class="card bakecard" href="#/play/bake-your-game"><img src="' + g.thumb + '" alt="" onerror="this.remove()"><div class="bk"><span class="trialb">🧪 ' + tt('coll.trial') + '</span><h2>' + tt('home.bakeTitle') + '</h2><p>' + tt('home.bakeText') + '</p><span class="btn go">🧁 ' + tt('home.bakeBtn') + '</span></div></a>';
+  }
   function vHome() {
     var p = prof(), st = computeStats(), wk = weekDays();
     var pct = Math.round(st.levels / TOTAL_LEVELS * 100);
@@ -151,7 +156,8 @@
     var h = '<section class="banner"><div><h1>' + tt('home.hello', { name: p.name }) + ' 👋</h1><p>' + tt('home.welcome') + '</p></div>' +
       '<div class="dots"><span style="left:46%;top:18%">✦</span><span style="left:58%;top:70%;animation-delay:.8s">✦</span><span style="left:70%;top:24%;animation-delay:1.4s">★</span></div>' + mascot('mascot') + '</section>';
     h += '<div class="sec-h"><h2>' + tt('home.collections') + '</h2><a class="link" href="#/discover">' + tt('home.seeAll') + ' →</a></div><div class="colls">' +
-      R.collections.map(function (c) { var cs = collStats(c.id); return '<a class="coll c-' + c.color + '" href="#/c/' + c.id + '"><span class="ci">' + c.icon + '</span><b>' + tt('coll.' + c.id + '.name') + '</b><small>' + tt('coll.played', { done: cs.played, total: cs.games }) + '</small><div class="bar"><i style="width:' + cs.pct + '%"></i></div></a>'; }).join('') + '</div>';
+      R.collections.map(function (c) { var cs = collStats(c.id); return '<a class="coll c-' + c.color + '" href="#/c/' + c.id + '"><span class="ci">' + c.icon + '</span>' + (c.trial ? '<span class="trialb">' + tt('coll.trial') + '</span>' : '') + '<b>' + tt('coll.' + c.id + '.name') + '</b><small>' + tt('coll.played', { done: cs.played, total: cs.games }) + '</small><div class="bar"><i style="width:' + cs.pct + '%"></i></div></a>'; }).join('') + '</div>';
+    h += bakePromo();
     h += '<div class="cols"><div><div class="sec-h"><h2>' + tt('home.today') + '</h2></div><div class="glist">' +
       todaysGames().map(function (g) { var q = gp(g), c = COLL[g.collection]; return '<div class="card grow c-' + c.color + '">' + thumb(g) + '<div class="gm"><div class="gt">' + esc(gTitle(g)) + '</div>' + tag(g) + '<div class="gp"><div class="bar"><i style="width:' + Math.round(q.done / q.total * 100) + '%"></i></div>' + tt('card.levels', q) + '</div></div>' + actionBtn(g) + '</div>'; }).join('') + '</div></div>';
     h += '<div><div class="sec-h"><h2>' + tt('home.progress') + '</h2></div><div class="widgets">' +
@@ -166,7 +172,7 @@
   }
   function gameCard(g) {
     var q = gp(g), c = COLL[g.collection], s = status(g);
-    return '<article class="card gcard c-' + c.color + '"><button class="gimg" data-play="' + g.id + '" aria-label="' + esc(gTitle(g)) + '"><img src="' + g.thumb + '" alt="" loading="lazy" onerror="this.remove()"><span class="em">' + g.icon + '</span>' + (s === 'new' ? '<span class="newb">' + tt('card.new') + '</span>' : '') + '</button>' +
+    return '<article class="card gcard c-' + c.color + '"><button class="gimg" data-play="' + g.id + '" aria-label="' + esc(gTitle(g)) + '"><img src="' + g.thumb + '" alt="" loading="lazy" onerror="this.remove()"><span class="em">' + g.icon + '</span>' + (s === 'new' ? '<span class="newb">' + tt('card.new') + '</span>' : '') + (c.trial ? '<span class="trialb onimg">' + tt('coll.trial') + '</span>' : '') + '</button>' +
       '<div class="gb"><div class="gt">' + esc(gTitle(g)) + '</div><div>' + tag(g) + '</div><div class="gd">' + tt(g.desc) + '</div>' +
       '<div class="skills">' + g.skills.map(function (k) { return '<span>' + tt('skill.' + k) + '</span>'; }).join('') + '<span>' + tt('card.ages', { a: g.ages }) + '</span></div>' +
       '<div class="gfoot"><div class="bar"><i style="width:' + Math.round(q.done / q.total * 100) + '%"></i></div><small>' + tt('card.levels', q) + '</small>' + actionBtn(g) + '</div></div></article>';
@@ -174,7 +180,7 @@
   function vCollection(cid) {
     var c = COLL[cid]; if (!c) return vHome();
     var cs = collStats(cid), gs = R.games.filter(function (g) { return g.collection === cid; });
-    return '<section class="phead c-' + c.color + '"><span class="pi">' + c.icon + '</span><div><div class="tag c-' + c.color + '" style="background:var(--card)">' + tt('coll.title') + '</div><h1 style="margin-top:6px">' + tt('coll.' + cid + '.name') + '</h1><p>' + tt('coll.' + cid + '.desc') + '</p></div>' +
+    return '<section class="phead c-' + c.color + '"><span class="pi">' + c.icon + '</span><div><div class="tag c-' + c.color + '" style="background:var(--card)">' + tt('coll.title') + '</div><h1 style="margin-top:6px">' + tt('coll.' + cid + '.name') + (c.trial ? ' <span class="trialb">' + tt('coll.trial') + '</span>' : '') + '</h1><p>' + tt('coll.' + cid + '.desc') + '</p></div>' +
       '<div class="pmeta">' + tt('coll.games', { n: cs.games }) + '<div class="bar" style="margin:8px 0 4px"><i style="width:' + cs.pct + '%"></i></div><small style="color:var(--muted)">' + tt('card.levels', { done: cs.levels, total: cs.total }) + '</small></div></section>' +
       '<div class="ggrid">' + gs.map(gameCard).join('') + '</div>';
   }

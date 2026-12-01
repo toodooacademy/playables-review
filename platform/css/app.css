@@ -280,3 +280,14 @@ select{border:0;padding:10px 12px;border-radius:14px;background:var(--card);box-
 }
 @media (max-width:370px){.langs button{padding:5px 6px;font-size:12px}.chip{padding:3px}.coins{padding:6px 9px}}
 .picker .mascot,.picker h1,.picker .note{flex:none}
+
+/* ---------- Game Bakery (Try it out) ---------- */
+.trialb{display:inline-block;background:#ffd15a;color:#5a3b00;font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;vertical-align:middle;letter-spacing:.2px;white-space:nowrap}
+.coll{position:relative}.coll .trialb{position:absolute;top:10px;right:10px}
+.trialb.onimg{position:absolute;top:10px;right:10px;z-index:2;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.bakecard{display:flex;align-items:center;gap:16px;margin-top:16px;padding:14px;border-radius:var(--radius);text-decoration:none;color:var(--ink);background:linear-gradient(135deg,var(--pink-bg),var(--orange-bg));box-shadow:var(--shadow);transition:transform .2s}
+.bakecard:hover{transform:translateY(-3px)}
+.bakecard img{width:128px;height:128px;border-radius:18px;flex:none;object-fit:cover;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.bakecard h2{margin:6px 0 4px;font-size:22px;font-weight:900}
+.bakecard p{margin:0 0 10px;color:var(--muted);font-weight:700;font-size:14px}
+@media (max-width:560px){.bakecard{gap:12px;padding:12px}.bakecard img{width:92px;height:92px}.bakecard h2{font-size:18px}.bakecard p{font-size:13px}}

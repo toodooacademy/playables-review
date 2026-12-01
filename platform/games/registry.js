@@ -9,9 +9,10 @@ window.PG_REGISTRY = {
     {"id": "moves", "icon": "⚡", "color": "blue"},
     {"id": "memory", "icon": "🧠", "color": "pink"},
     {"id": "think", "icon": "🧩", "color": "lavender"},
-    {"id": "arcade", "icon": "🕹️", "color": "mint"}
+    {"id": "arcade", "icon": "🕹️", "color": "mint"},
+    {"id": "make", "icon": "🧁", "color": "pink", "trial": true}
   ],
-  "skills": ["aim", "timing", "memory", "focus", "logic", "planning", "reflexes", "rhythm", "spatial", "coordination", "patterns", "counting", "colors", "physics"],
+  "skills": ["aim", "timing", "memory", "focus", "logic", "planning", "reflexes", "rhythm", "spatial", "coordination", "patterns", "counting", "colors", "physics", "creating"],
   "games": [
     /* ---- aim ---- */
     {"id": "swing-pip", "file": "games/swing-pip.html", "collection": "aim", "title": "game.swing-pip.title", "desc": "game.swing-pip.desc", "icon": "🐵", "thumb": "assets/thumbs/swing-pip.jpg", "levels": 7, "skills": ["timing", "physics"], "ages": "6-12"},
@@ -71,6 +72,8 @@ window.PG_REGISTRY = {
     {"id": "snowball-roll", "file": "games/snowball-roll.html", "collection": "arcade", "title": "game.snowball-roll.title", "desc": "game.snowball-roll.desc", "icon": "⛄", "thumb": "assets/thumbs/snowball-roll.jpg", "levels": 7, "skills": ["coordination", "planning"], "ages": "6-12"},
     {"id": "comet-cleanup", "file": "games/comet-cleanup.html", "collection": "arcade", "title": "game.comet-cleanup.title", "desc": "game.comet-cleanup.desc", "icon": "🐋", "thumb": "assets/thumbs/comet-cleanup.jpg", "levels": 7, "skills": ["coordination", "aim"], "ages": "6-12"},
     {"id": "sheep-shuffle", "file": "games/sheep-shuffle.html", "collection": "arcade", "title": "game.sheep-shuffle.title", "desc": "game.sheep-shuffle.desc", "icon": "🐑", "thumb": "assets/thumbs/sheep-shuffle.jpg", "levels": 7, "skills": ["planning", "spatial"], "ages": "6-12"},
-    {"id": "melon-swish", "file": "games/melon-swish.html", "collection": "arcade", "title": "game.melon-swish.title", "desc": "game.melon-swish.desc", "icon": "🍉", "thumb": "assets/thumbs/melon-swish.jpg", "levels": 7, "skills": ["reflexes", "focus"], "ages": "6-12"}
+    {"id": "melon-swish", "file": "games/melon-swish.html", "collection": "arcade", "title": "game.melon-swish.title", "desc": "game.melon-swish.desc", "icon": "🍉", "thumb": "assets/thumbs/melon-swish.jpg", "levels": 7, "skills": ["reflexes", "focus"], "ages": "6-12"},
+    /* ---- make (Try it out) ---- */
+    {"id": "bake-your-game", "file": "games/bake-your-game.html", "collection": "make", "title": "game.bake-your-game.title", "desc": "game.bake-your-game.desc", "icon": "🧁", "thumb": "assets/thumbs/bake-your-game.jpg", "levels": 5, "skills": ["creating", "planning", "spatial"], "ages": "6-12"}
   ]
 };
