@@ -10,6 +10,7 @@ window.PG_REGISTRY = {
     {"id": "memory", "icon": "🧠", "color": "pink"},
     {"id": "think", "icon": "🧩", "color": "lavender"},
     {"id": "arcade", "icon": "🕹️", "color": "mint"},
+    {"id": "cook", "icon": "🍳", "color": "orange"},
     {"id": "make", "icon": "🧁", "color": "pink", "trial": true}
   ],
   "skills": ["aim", "timing", "memory", "focus", "logic", "planning", "reflexes", "rhythm", "spatial", "coordination", "patterns", "counting", "colors", "physics", "creating"],
@@ -110,6 +111,17 @@ window.PG_REGISTRY = {
     {"id": "creek-hop", "file": "games/creek-hop.html", "collection": "arcade", "title": "game.creek-hop.title", "desc": "game.creek-hop.desc", "icon": "🐱", "thumb": "assets/thumbs/creek-hop.jpg", "levels": 5, "skills": ["timing", "planning"], "ages": "6-12"},
     {"id": "berry-maze", "file": "games/berry-maze.html", "collection": "arcade", "title": "game.berry-maze.title", "desc": "game.berry-maze.desc", "icon": "🦔", "thumb": "assets/thumbs/berry-maze.jpg", "levels": 5, "skills": ["planning", "reflexes"], "ages": "6-12"},
     /* ---- make (Try it out) ---- */
-    {"id": "bake-your-game", "file": "games/bake-your-game.html", "collection": "make", "title": "game.bake-your-game.title", "desc": "game.bake-your-game.desc", "icon": "🧁", "thumb": "assets/thumbs/bake-your-game.jpg", "levels": 5, "skills": ["creating", "planning", "spatial"], "ages": "6-12"}
+    {"id": "bake-your-game", "file": "games/bake-your-game.html", "collection": "make", "title": "game.bake-your-game.title", "desc": "game.bake-your-game.desc", "icon": "🧁", "thumb": "assets/thumbs/bake-your-game.jpg", "levels": 5, "skills": ["creating", "planning", "spatial"], "ages": "6-12"},
+    /* ---- cook ---- */
+    {"id": "veggie-chop-salad", "file": "games/veggie-chop-salad.html", "collection": "cook", "title": "game.veggie-chop-salad.title", "desc": "game.veggie-chop-salad.desc", "icon": "🥗", "svg": "assets/icons/veggie-chop-salad.svg", "thumb": "assets/thumbs/veggie-chop-salad.jpg", "levels": 10, "skills": ["coordination", "focus"], "ages": "6-12"},
+    {"id": "egg-crack-bakery", "file": "games/egg-crack-bakery.html", "collection": "cook", "title": "game.egg-crack-bakery.title", "desc": "game.egg-crack-bakery.desc", "icon": "🥚", "svg": "assets/icons/egg-crack-bakery.svg", "thumb": "assets/thumbs/egg-crack-bakery.jpg", "levels": 10, "skills": ["timing", "coordination"], "ages": "6-12"},
+    {"id": "pour-perfect-smoothies", "file": "games/pour-perfect-smoothies.html", "collection": "cook", "title": "game.pour-perfect-smoothies.title", "desc": "game.pour-perfect-smoothies.desc", "icon": "🥤", "svg": "assets/icons/pour-perfect-smoothies.svg", "thumb": "assets/thumbs/pour-perfect-smoothies.jpg", "levels": 10, "skills": ["timing", "counting"], "ages": "6-12"},
+    {"id": "whisk-whirl", "file": "games/whisk-whirl.html", "collection": "cook", "title": "game.whisk-whirl.title", "desc": "game.whisk-whirl.desc", "icon": "🥣", "svg": "assets/icons/whisk-whirl.svg", "thumb": "assets/thumbs/whisk-whirl.jpg", "levels": 10, "skills": ["coordination", "patterns"], "ages": "6-12"},
+    {"id": "pancake-flip-cafe", "file": "games/pancake-flip-cafe.html", "collection": "cook", "title": "game.pancake-flip-cafe.title", "desc": "game.pancake-flip-cafe.desc", "icon": "🥞", "svg": "assets/icons/pancake-flip-cafe.svg", "thumb": "assets/thumbs/pancake-flip-cafe.jpg", "levels": 10, "skills": ["timing", "planning"], "ages": "6-12"},
+    {"id": "pizza-party-kitchen", "file": "games/pizza-party-kitchen.html", "collection": "cook", "title": "game.pizza-party-kitchen.title", "desc": "game.pizza-party-kitchen.desc", "icon": "🍕", "svg": "assets/icons/pizza-party-kitchen.svg", "thumb": "assets/thumbs/pizza-party-kitchen.jpg", "levels": 10, "skills": ["spatial", "counting"], "ages": "6-12"},
+    {"id": "dumpling-pleats", "file": "games/dumpling-pleats.html", "collection": "cook", "title": "game.dumpling-pleats.title", "desc": "game.dumpling-pleats.desc", "icon": "🥟", "svg": "assets/icons/dumpling-pleats.svg", "thumb": "assets/thumbs/dumpling-pleats.jpg", "levels": 10, "skills": ["coordination", "patterns"], "ages": "6-12"},
+    {"id": "pho-noodle-shop", "file": "games/pho-noodle-shop.html", "collection": "cook", "title": "game.pho-noodle-shop.title", "desc": "game.pho-noodle-shop.desc", "icon": "🍜", "svg": "assets/icons/pho-noodle-shop.svg", "thumb": "assets/thumbs/pho-noodle-shop.jpg", "levels": 10, "skills": ["counting", "memory"], "ages": "6-12"},
+    {"id": "taco-truck-fiesta", "file": "games/taco-truck-fiesta.html", "collection": "cook", "title": "game.taco-truck-fiesta.title", "desc": "game.taco-truck-fiesta.desc", "icon": "🌮", "svg": "assets/icons/taco-truck-fiesta.svg", "thumb": "assets/thumbs/taco-truck-fiesta.jpg", "levels": 10, "skills": ["patterns", "planning"], "ages": "6-12"},
+    {"id": "cookie-cutter-kitchen", "file": "games/cookie-cutter-kitchen.html", "collection": "cook", "title": "game.cookie-cutter-kitchen.title", "desc": "game.cookie-cutter-kitchen.desc", "icon": "🍪", "svg": "assets/icons/cookie-cutter-kitchen.svg", "thumb": "assets/thumbs/cookie-cutter-kitchen.jpg", "levels": 10, "skills": ["spatial", "colors"], "ages": "6-12"}
   ]
 };
