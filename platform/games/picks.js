@@ -6,5 +6,5 @@ window.PG_PICKS = [
   "starmap-stitch", "pinball-pond", "duckling-crossing", "puppy-post", "splat-studio", "seal-juggle",
   "glow-fishing", "vine-doodle", "otter-glide", "marble-meander", "twin-comets", "swoosh-beats",
   "puffer-pass", "llama-lanes", "pancake-peak", "moth-mirror", "cookie-jar-keepers", "melon-swish",
-  "acorn-drop", "pup-scrub", "seahorse-path", "snack-swipe", "pinwheel-paint", "panda-tightrope"
+  "acorn-drop", "pup-scrub", "seahorse-path", "snack-swipe", "piglet-bounce", "umbrella-owl", "reel-buddies", "plushie-claw", "train-switch", "cozy-cat-nap", "sled-stop", "pinwheel-paint", "panda-tightrope"
 ];
