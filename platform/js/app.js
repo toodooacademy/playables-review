@@ -289,7 +289,7 @@
     var m;
     if (!p || r.indexOf('#/profiles') === 0) { var e = r.split('/')[2]; app.innerHTML = vPicker(e); bindPicker(); return; }
     if ((m = r.match(/^#\/play\/([\w-]+)/)) && GAME[m[1]]) {
-      if (ui.playing !== m[1]) { ui.playing = m[1]; S.noteOpen(m[1]); app.innerHTML = vPlayer(m[1]); bindFrame(); }
+      if (ui.playing !== m[1]) { ui.playing = m[1]; S.noteOpen(m[1]); clearToasts(); app.innerHTML = vPlayer(m[1]); bindFrame(); }
       return;
     }
     ui.playing = null;
@@ -344,7 +344,7 @@
       case 'cancelform': location.hash = '#/profiles'; render(); break;
       case 'mute': S.setSetting('mute', !S.settings().mute); sendSettings(); render(); tick(); break;
       case 'reset': ask(t('settings.confirmReset', { name: prof().name }), function () { S.resetProgress(prof().id); render(); }); break;
-      case 'back': ui.playing = null; location.hash = ui.lastRoute || '#/home'; break;
+      case 'back': ui.playing = null; location.hash = ui.lastRoute || '#/home'; badgeToasts(takeHeld()); break;
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ui.menu) { ui.menu = false; render(); } });
@@ -394,8 +394,6 @@
     var pt = $('.pbar .pt small'); if (pt) pt.textContent = t('card.levels', q);
     wellDone(g, d, res, q, fresh);
   }
-  window.PG_APP = { render: render };
-  window.PG_TEST = { finish: function (stars, level) { if (ui.playing) onFinish({ level: level || 0, stars: stars || 3, levels: GAME[ui.playing].levels }); } };
   function wellDone(g, d, res, q, fresh) {
     var o = document.createElement('div'); o.className = 'overlay'; o.id = 'welldone';
     var burst = ''; for (var i = 0; i < 18; i++) { var ang = i / 18 * Math.PI * 2, dist = 140 + (i % 3) * 40; burst += '<span style="--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist) + 'px;--r:' + (i * 40) + 'deg;animation-delay:' + (.15 + (i % 4) * .05) + 's">' + ['⭐', '✨', '🌟'][i % 3] + '</span>'; }
@@ -407,25 +405,68 @@
       '<div class="meta">' + g.icon + ' ' + esc(gTitle(g)) + ' · ' + tt('modal.levelOf', { n: (d.level | 0) + 1, t: g.levels }) + '</div>' +
       (q.done >= q.total ? '<div class="alldone">🏆 ' + tt('modal.allDone') + '</div>' : '') +
       '<div class="acts"><button class="btn soft" data-wd="again">↻ ' + tt('modal.again') + '</button><button class="btn go" data-wd="continue">' + tt('modal.continue') + ' ▶</button></div></div>';
+    var shown = uniqueIds((fresh || []).concat(takeHeld()));
+    if (shown.length) {
+      o.querySelector('.meta').insertAdjacentHTML('afterend', '<div class="wd-badges"><b>' + tt('ach.new') + '</b><div class="wd-brow">' +
+        shown.slice(0, 8).map(function (id) {
+          var a = C.achievements.find(function (x) { return x.id === id; }) || { icon: '🏅' };
+          return '<div>' + a.icon + '<span>' + tt('ach.' + id + '.t') + '</span></div>';
+        }).join('') + (shown.length > 8 ? '<div>+' + (shown.length - 8) + '</div>' : '') + '</div></div>');
+    }
     document.body.appendChild(o); chime();
     o.addEventListener('click', function (e) {
       var b = e.target.closest('[data-wd]'); if (!b) return;
       o.remove(); var w = frameWin(); if (w) w.postMessage({ pg: 1, type: b.dataset.wd }, '*');
-      badgeToasts(fresh);
+      /* Badges stay on the Well Done card. Do not start a toast parade over the next level. */
     });
   }
-  function badgeToasts(ids) {
-    ids.forEach(function (id, i) {
-      var a = C.achievements.find(function (x) { return x.id === id; });
-      setTimeout(function () { var tdiv = document.createElement('div'); tdiv.className = 'toast'; tdiv.innerHTML = '<span style="font-size:26px">' + a.icon + '</span><div><small style="color:var(--muted)">' + tt('ach.new') + '</small><div>' + tt('ach.' + id + '.t') + '</div></div>'; document.body.appendChild(tdiv); setTimeout(function () { tdiv.remove(); }, 2800); }, i * 3000);
-    });
+  /* Badge toasts: never more than one on screen, never over an open game (queued until Well Done or leaving play).
+     The toast itself uses pointer-events:none (except a small close button) so it cannot swallow taps. */
+  var toastQueue = [], toastTimer = null, heldBadges = [];
+  function uniqueIds(ids) {
+    var s = {}; return (ids || []).filter(function (id) { if (!id || s[id]) return false; s[id] = 1; return true; });
   }
+  function takeHeld() { var h = heldBadges; heldBadges = []; return h; }
+  function gameBlocksToast() { return !!ui.playing && !document.getElementById('welldone'); }
+  function clearToasts() {
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    document.querySelectorAll('.toast').forEach(function (t) { t.remove(); });
+  }
+  function badgeToasts(ids, opts) {
+    ids = uniqueIds(ids); if (!ids.length) return;
+    if (!(opts && opts.force) && gameBlocksToast()) {
+      ids.forEach(function (id) { if (heldBadges.indexOf(id) < 0) heldBadges.push(id); });
+      return;
+    }
+    ids.forEach(function (id) { if (toastQueue.indexOf(id) < 0) toastQueue.push(id); });
+    kickToast(!!(opts && opts.force));
+  }
+  function kickToast(forceOne) {
+    if (document.querySelector('.toast')) return;
+    if (!forceOne && gameBlocksToast()) return;
+    var id = toastQueue.shift(); if (!id) return;
+    var a = C.achievements.find(function (x) { return x.id === id; }) || { icon: '🏅' };
+    var tdiv = document.createElement('div');
+    tdiv.className = 'toast'; tdiv.setAttribute('role', 'status');
+    tdiv.innerHTML = '<span style="font-size:26px;flex:none;line-height:1">' + a.icon + '</span><div style="min-width:0"><small style="color:var(--muted)">' + tt('ach.new') + '</small><div>' + tt('ach.' + id + '.t') + '</div></div>' +
+      '<button type="button" class="toast-close" data-toast-close aria-label="' + tt('btn.close') + '">×</button>';
+    document.body.appendChild(tdiv);
+    var done = function () {
+      if (tdiv.parentNode) tdiv.remove();
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+      kickToast(false); /* later toasts in the queue respect the in-game hold */
+    };
+    tdiv.querySelector('[data-toast-close]').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); done(); });
+    toastTimer = setTimeout(done, 2600);
+  }
+  window.PG_APP = { render: render, badgeToasts: badgeToasts };
+  window.PG_TEST = { finish: function (stars, level) { if (ui.playing) onFinish({ level: level || 0, stars: stars || 3, levels: GAME[ui.playing].levels }); }, badgeToasts: badgeToasts, heldBadges: function () { return heldBadges.slice(); }, toastCount: function () { return document.querySelectorAll('.toast').length; }, clearToasts: clearToasts };
 
   /* minutes played: count seconds while a game is open and the page is visible */
   var pendingSec = 0;
   setInterval(function () {
     if (ui.playing && !document.hidden) pendingSec++;
-    if (pendingSec >= 15) { S.addSeconds(pendingSec); pendingSec = 0; var f = checkBadges(); if (f.length) badgeToasts(f); }
+    if (pendingSec >= 15) { S.addSeconds(pendingSec); pendingSec = 0; var f = checkBadges(); if (f.length) badgeToasts(f); /* held while a game is open */ }
   }, 1000);
   window.addEventListener('pagehide', function () { if (pendingSec) { S.addSeconds(pendingSec); pendingSec = 0; } });
 

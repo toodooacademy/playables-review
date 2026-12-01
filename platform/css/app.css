@@ -193,7 +193,15 @@ select{border:0;padding:10px 12px;border-radius:14px;background:var(--card);box-
 .spark{position:absolute;font-size:20px;pointer-events:none;animation:twinkle 1.8s ease-in-out infinite}
 .rays{position:absolute;left:50%;top:38%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,90,.35) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 15%,transparent 65%);mask:radial-gradient(circle,#000 15%,transparent 65%);animation:spin 14s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.25);border-radius:18px;padding:12px 18px;display:flex;gap:10px;align-items:center;font-weight:900;animation:popIn .4s cubic-bezier(.3,1.5,.5,1)}
+.toast{position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%);z-index:90;background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.25);border-radius:18px;padding:12px 18px 12px 14px;display:flex;gap:10px;align-items:center;font-weight:900;animation:popIn .4s cubic-bezier(.3,1.5,.5,1);pointer-events:none;max-width:min(440px,calc(100vw - 24px));box-sizing:border-box}
+.toast .toast-close{pointer-events:auto;border:0;background:var(--bg2);width:28px;height:28px;border-radius:50%;font-size:16px;font-weight:900;color:var(--muted);flex:none;line-height:1;cursor:pointer}
+/* During play, keep any toast in the top-bar region (never over bottom game controls). Mid-game toasts are also queued (see app.js). */
+html:has(.player) .toast{bottom:auto;top:max(58px,calc(env(safe-area-inset-top, 0px) + 52px))}
+.wd-badges{margin:8px 0 10px;padding:10px 8px;border-radius:16px;background:var(--bg2)}
+.wd-badges>b{display:block;font-size:13px;color:var(--muted);font-weight:900;margin-bottom:6px}
+.wd-brow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wd-brow>div{display:flex;flex-direction:column;align-items:center;width:72px;font-size:11px;font-weight:800;line-height:1.2;color:var(--ink)}
+.wd-brow img,.wd-brow .gico{width:48px;height:48px}
 /* profile picker */
 .picker{position:fixed;inset:0;z-index:50;overflow:auto;background:radial-gradient(circle at 20% 10%,var(--pink-bg),transparent 40%),radial-gradient(circle at 85% 20%,var(--blue-bg),transparent 40%),radial-gradient(circle at 50% 100%,var(--mint-bg),transparent 50%),var(--bg);display:flex;flex-direction:column;align-items:center;padding:22px 16px 40px}
 .picker .ptop{align-self:stretch;display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;width:100%}

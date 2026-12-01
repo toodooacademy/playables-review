@@ -441,13 +441,22 @@
   function popSound() { tone(520, .12, 0, 'square'); tone(780, .2, .06, 'triangle'); }
   function tick() { tone(880, .07); }
   var toastQ = [], toasting = false;
+  function gameBlocksToast() { return /^#\/play\//.test(location.hash) && !document.getElementById('welldone'); }
   function toast(html) { toastQ.push(html); if (!toasting) nextToast(); }
   function nextToast() {
+    if (gameBlocksToast()) { toasting = false; return; } /* hold until Well Done or leaving the game */
+    if (document.querySelector('.toast')) { toasting = true; setTimeout(function () { toasting = false; nextToast(); }, 400); return; }
     var h = toastQ.shift(); if (!h) { toasting = false; return; }
     toasting = true;
-    var d = document.createElement('div'); d.className = 'toast rw-toast'; d.innerHTML = h; document.body.appendChild(d);
-    setTimeout(function () { d.remove(); nextToast(); }, 2600);
+    var d = document.createElement('div'); d.className = 'toast rw-toast'; d.setAttribute('role', 'status');
+    d.innerHTML = h + '<button type="button" class="toast-close" data-toast-close aria-label="' + tt('btn.close') + '">×</button>';
+    document.body.appendChild(d);
+    var tmr = null, closed = false;
+    var done = function () { if (closed) return; closed = true; if (tmr) clearTimeout(tmr); if (d.parentNode) d.remove(); toasting = false; nextToast(); };
+    d.querySelector('[data-toast-close]').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); done(); });
+    tmr = setTimeout(done, 2600);
   }
+  window.addEventListener('hashchange', function () { if (!gameBlocksToast() && toastQ.length && !toasting) nextToast(); });
   function badgeToast(ids, who) {
     (ids || []).forEach(function (id) { var a = ACH[id]; if (!a) return; toast('<img src="' + bImg(a) + '" alt="" width="40" height="40"><div><small style="color:var(--muted)">' + (who ? esc(who) + ' · ' : '') + tt('ach.new') + '</small><div>' + esc(bTitle(a)) + '</div></div>'); });
   }
