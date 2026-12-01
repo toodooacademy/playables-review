@@ -73,6 +73,7 @@ window.PG_I18N["zh"] = {
   "ach.earned": "已获得！",
   "ach.locked": "继续玩就能获得",
   "ach.new": "新徽章！",
+  "ach.more": "更多",
   /* modal */
   "modal.welldone": "太棒了！",
   "modal.did": "你做到了！",

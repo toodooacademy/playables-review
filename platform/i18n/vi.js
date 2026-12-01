@@ -73,6 +73,7 @@ window.PG_I18N["vi"] = {
   "ach.earned": "Đã nhận!",
   "ach.locked": "Chơi tiếp để nhận huy hiệu này",
   "ach.new": "Huy hiệu mới!",
+  "ach.more": "nữa",
   /* modal */
   "modal.welldone": "Giỏi lắm!",
   "modal.did": "Bạn làm được rồi!",

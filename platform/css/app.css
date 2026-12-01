@@ -317,4 +317,26 @@ html:has(.player) .toast{bottom:auto;top:max(58px,calc(env(safe-area-inset-top, 
 .shelf>.card{scroll-snap-align:start;min-width:0}
 @media (max-width:820px){.shelf{grid-auto-columns:minmax(280px,calc((100% - 12px)/2))}}
 @media (max-width:560px){.shelf{grid-auto-columns:86%}}
+
+/* Well Done: pin Continue / Play again, scroll the middle, hang the mascot above the card */
+#welldone.overlay{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));overflow:hidden}
+#welldone .wd-shell{display:flex;flex-direction:column;align-items:center;width:min(420px,100%);max-height:100%;min-height:0;overflow:hidden}
+#welldone .wd-shell>.mascot{width:120px;margin:0 0 -40px;position:relative;z-index:2;flex:none;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+#welldone .dialog.wd{display:flex;flex-direction:column;width:100%;min-height:0;flex:1 1 auto;overflow:hidden;padding-top:48px}
+#welldone .wd-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:8px}
+#welldone .wd-foot{flex:0 0 auto;position:relative;z-index:1;background:var(--card);padding-top:4px;box-shadow:0 -10px 16px var(--card)}
+#welldone .wd-foot .wd-badges{margin:4px 0 8px}
+#welldone .wd-foot .alldone{margin:6px 0 8px}
+#welldone .wd .acts{flex:0 0 auto;margin-top:0;padding-top:8px;background:var(--card);box-shadow:none}
+.wd-brow>.wd-more{justify-content:center;color:var(--muted)}
+.wd-more .wd-more-n{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:15px;font-weight:900;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+@media (max-width:600px){
+ #welldone .wd-shell>.mascot{width:104px;margin-bottom:-32px}
+ #welldone .dialog.wd{padding-top:40px}
+}
+@media (max-width:400px){
+ .wd-brow>div{width:58px;font-size:10px}
+ .wd-brow img,.wd-brow .gico{width:40px;height:40px}
+ .wd-more .wd-more-n{width:40px;height:40px;font-size:13px}
+}
 .wd .meta .gico,.pt .gico,.meta .gico{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin:0 2px}

@@ -399,19 +399,27 @@
     var burst = ''; for (var i = 0; i < 18; i++) { var ang = i / 18 * Math.PI * 2, dist = 140 + (i % 3) * 40; burst += '<span style="--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist) + 'px;--r:' + (i * 40) + 'deg;animation-delay:' + (.15 + (i % 4) * .05) + 's">' + ['⭐', '✨', '🌟'][i % 3] + '</span>'; }
     var st = ''; for (var k = 0; k < 3; k++) st += '<span class="' + (k < d.stars ? '' : 'off') + '" style="animation-delay:' + (.35 + k * .18) + 's">⭐</span>';
     var sparks = [[-6, 18], [104, 10], [-10, 70], [102, 64], [8, 96], [90, 96]].map(function (q, j) { return '<span class="spark" style="left:' + q[0] + '%;top:' + q[1] + '%;animation-delay:' + (j * .3) + 's">' + (j % 2 ? '✨' : '⭐') + '</span>'; }).join('');
-    o.innerHTML = '<div class="rays"></div><div class="dialog wd" role="dialog" aria-modal="true" aria-label="' + tt('modal.welldone') + '">' + sparks + '<div class="burst">' + burst + '</div>' + mascot('mascot', 'cheer') +
-      '<h2>' + tt('modal.welldone') + '</h2><p class="sub">' + tt('modal.did') + '</p><div class="bigstars">' + st + '</div>' +
+    o.innerHTML = '<div class="rays"></div><div class="wd-shell">' + mascot('mascot', 'cheer') +
+      '<div class="dialog wd" role="dialog" aria-modal="true" aria-label="' + tt('modal.welldone') + '">' + sparks + '<div class="burst">' + burst + '</div>' +
+      '<div class="wd-body"><h2>' + tt('modal.welldone') + '</h2><p class="sub">' + tt('modal.did') + '</p><div class="bigstars">' + st + '</div>' +
       '<div class="gain"><i class="coin"></i>' + tt('modal.coins', { n: res.coins }) + '</div>' +
-      '<div class="meta">' + g.icon + ' ' + esc(gTitle(g)) + ' · ' + tt('modal.levelOf', { n: (d.level | 0) + 1, t: g.levels }) + '</div>' +
+      '<div class="meta">' + g.icon + ' ' + esc(gTitle(g)) + ' · ' + tt('modal.levelOf', { n: (d.level | 0) + 1, t: g.levels }) + '</div></div>' +
+      '<div class="wd-foot">' +
       (q.done >= q.total ? '<div class="alldone">🏆 ' + tt('modal.allDone') + '</div>' : '') +
-      '<div class="acts"><button class="btn soft" data-wd="again">↻ ' + tt('modal.again') + '</button><button class="btn go" data-wd="continue">' + tt('modal.continue') + ' ▶</button></div></div>';
+      '<div class="acts"><button class="btn soft" data-wd="again">↻ ' + tt('modal.again') + '</button><button class="btn go" data-wd="continue">' + tt('modal.continue') + ' ▶</button></div></div></div></div>';
     var shown = uniqueIds((fresh || []).concat(takeHeld()));
+    var maxBadges = 4;
     if (shown.length) {
-      o.querySelector('.meta').insertAdjacentHTML('afterend', '<div class="wd-badges"><b>' + tt('ach.new') + '</b><div class="wd-brow">' +
-        shown.slice(0, 8).map(function (id) {
+      var extra = shown.length - maxBadges;
+      var foot = o.querySelector('.wd-foot');
+      var done = foot.querySelector('.alldone');
+      var html = '<div class="wd-badges"><b>' + tt('ach.new') + '</b><div class="wd-brow">' +
+        shown.slice(0, maxBadges).map(function (id) {
           var a = C.achievements.find(function (x) { return x.id === id; }) || { icon: '🏅' };
           return '<div>' + a.icon + '<span>' + tt('ach.' + id + '.t') + '</span></div>';
-        }).join('') + (shown.length > 8 ? '<div>+' + (shown.length - 8) + '</div>' : '') + '</div></div>');
+        }).join('') + (extra > 0 ? '<div class="wd-more"><span class="wd-more-n">+' + extra + '</span><span>' + tt('ach.more', { n: extra }) + '</span></div>' : '') + '</div></div>';
+      if (done) done.insertAdjacentHTML('beforebegin', html);
+      else foot.insertAdjacentHTML('afterbegin', html);
     }
     document.body.appendChild(o); chime();
     o.addEventListener('click', function (e) {
@@ -460,7 +468,19 @@
     toastTimer = setTimeout(done, 2600);
   }
   window.PG_APP = { render: render, badgeToasts: badgeToasts };
-  window.PG_TEST = { finish: function (stars, level) { if (ui.playing) onFinish({ level: level || 0, stars: stars || 3, levels: GAME[ui.playing].levels }); }, badgeToasts: badgeToasts, heldBadges: function () { return heldBadges.slice(); }, toastCount: function () { return document.querySelectorAll('.toast').length; }, clearToasts: clearToasts };
+  window.PG_TEST = { finish: function (stars, level) { if (ui.playing) onFinish({ level: level || 0, stars: stars || 3, levels: GAME[ui.playing].levels }); }, badgeToasts: badgeToasts, heldBadges: function () { return heldBadges.slice(); }, toastCount: function () { return document.querySelectorAll('.toast').length; }, clearToasts: clearToasts,
+    showWellDone: function (badgeIds, opts) {
+      opts = opts || {};
+      var g = (ui.playing && GAME[ui.playing]) || R.games.filter(function (x) { return x.svg; })[0] || R.games[0];
+      if (!g) return false;
+      var existing = document.getElementById('welldone'); if (existing) existing.remove();
+      var savedHeld = heldBadges; heldBadges = [];
+      var q = gp(g);
+      if (opts.allDone) q = { done: g.levels, total: g.levels, plays: q.plays, last: q.last, best: q.best };
+      wellDone(g, { level: 0, stars: 3, levels: g.levels }, { coins: 12 }, q, badgeIds || []);
+      heldBadges = savedHeld;
+      return true;
+    } };
 
   /* minutes played: count seconds while a game is open and the page is visible */
   var pendingSec = 0;

@@ -73,6 +73,7 @@ window.PG_I18N["en"] = {
   "ach.earned": "Earned!",
   "ach.locked": "Keep playing to earn this one",
   "ach.new": "New badge!",
+  "ach.more": "more",
   /* modal */
   "modal.welldone": "Well done!",
   "modal.did": "You did it!",
