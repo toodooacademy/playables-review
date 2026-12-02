@@ -710,5 +710,15 @@ window.PG_I18N["zh"] = {
   "game.firefly-flash.title": "萤火虫闪一闪",
   "game.firefly-flash.desc": "萤火虫只亮一小会儿。快速看一眼，然后说出你看到了几只！",
   "game.quilt-patch.title": "拼布被子",
-  "game.quilt-patch.desc": "温暖的被子少了几块！记住每一块漂亮的布片，把正确的缝回原处。"
+  "game.quilt-patch.desc": "温暖的被子少了几块！记住每一块漂亮的布片，把正确的缝回原处。",
+  "game.smoothie-color-lab.title": "果昔调色实验室",
+  "game.smoothie-color-lab.desc": "在搅拌机里混合水果，直到果昔的颜色和卡片上的一样。",
+  "game.sandwich-stack-shop.title": "三明治叠叠店",
+  "game.sandwich-stack-shop.desc": "按正确的顺序叠好馅料，再为客人切开三明治。",
+  "game.cutout-cookie-puzzle.title": "饼干切切拼拼乐",
+  "game.cutout-cookie-puzzle.desc": "把所有饼干模具摆到面团上，不要重叠，别浪费一点面。",
+  "game.kitchen-memory-match.title": "厨房记忆配对",
+  "game.kitchen-memory-match.desc": "翻开储藏室的卡片，找出相同的食物，先配对，再三张一组。",
+  "game.egg-painting-studio.title": "彩蛋彩绘坊",
+  "game.egg-painting-studio.desc": "涂上彩色条纹，再盖上圆点、折线和爱心，画出和图片一样的漂亮彩蛋。"
 };

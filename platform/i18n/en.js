@@ -710,5 +710,15 @@ window.PG_I18N["en"] = {
   "game.firefly-flash.title": "Firefly Flash",
   "game.firefly-flash.desc": "Fireflies blink on for a moment. Take a quick look, then tell how many you saw!",
   "game.quilt-patch.title": "Quilt Patch",
-  "game.quilt-patch.desc": "A cozy quilt has patches missing! Remember each pretty patch and sew the right ones back in place."
+  "game.quilt-patch.desc": "A cozy quilt has patches missing! Remember each pretty patch and sew the right ones back in place.",
+  "game.smoothie-color-lab.title": "Smoothie Color Lab",
+  "game.smoothie-color-lab.desc": "Mix fruit in the blender until your smoothie matches the color on the card.",
+  "game.sandwich-stack-shop.title": "Sandwich Stack Shop",
+  "game.sandwich-stack-shop.desc": "Stack the fillings in the right order, then cut the sandwich for your customer.",
+  "game.cutout-cookie-puzzle.title": "Cut-Out Cookie Puzzle",
+  "game.cutout-cookie-puzzle.desc": "Fit all the cookie cutters onto the dough without overlapping, and save every crumb.",
+  "game.kitchen-memory-match.title": "Kitchen Memory Match",
+  "game.kitchen-memory-match.desc": "Flip the pantry cards and find the matching food, pair by pair, then trio by trio.",
+  "game.egg-painting-studio.title": "Egg Painting Studio",
+  "game.egg-painting-studio.desc": "Paint colorful bands and stamp dots, zigzags and hearts to copy the pretty egg."
 };

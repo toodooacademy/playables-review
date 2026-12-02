@@ -710,5 +710,15 @@ window.PG_I18N["vi"] = {
   "game.firefly-flash.title": "Đom Đóm Lấp Lánh",
   "game.firefly-flash.desc": "Đom đóm sáng lên trong chốc lát. Nhìn thật nhanh, rồi nói bạn thấy bao nhiêu con!",
   "game.quilt-patch.title": "Mảnh Ghép Chăn Bông",
-  "game.quilt-patch.desc": "Chiếc chăn ấm bị mất vài mảnh! Nhớ từng mảnh xinh và khâu đúng mảnh vào chỗ trống."
+  "game.quilt-patch.desc": "Chiếc chăn ấm bị mất vài mảnh! Nhớ từng mảnh xinh và khâu đúng mảnh vào chỗ trống.",
+  "game.smoothie-color-lab.title": "Phòng Thí Nghiệm Sinh Tố",
+  "game.smoothie-color-lab.desc": "Trộn trái cây trong máy xay cho đến khi sinh tố có màu giống như trên thẻ.",
+  "game.sandwich-stack-shop.title": "Tiệm Bánh Mì Kẹp Xếp Lớp",
+  "game.sandwich-stack-shop.desc": "Xếp nhân đúng thứ tự, rồi cắt bánh mì kẹp cho khách.",
+  "game.cutout-cookie-puzzle.title": "Xếp Khuôn Bánh Quy",
+  "game.cutout-cookie-puzzle.desc": "Xếp tất cả khuôn bánh quy lên miếng bột mà không chồng nhau, đừng bỏ phí mẩu nào.",
+  "game.kitchen-memory-match.title": "Lật Thẻ Nhà Bếp",
+  "game.kitchen-memory-match.desc": "Lật các thẻ trong tủ bếp và tìm món ăn giống nhau, từng cặp rồi từng bộ ba.",
+  "game.egg-painting-studio.title": "Xưởng Vẽ Trứng",
+  "game.egg-painting-studio.desc": "Tô những dải màu và đóng dấu chấm, ziczac, trái tim để vẽ giống quả trứng xinh."
 };
