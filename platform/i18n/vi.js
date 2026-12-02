@@ -672,5 +672,15 @@ window.PG_I18N["vi"] = {
   "game.pop-up-parachute.title": "Dù Bật Ra",
   "game.pop-up-parachute.desc": "Phóng các bạn nhỏ lên trời rồi bung dù đáp xuống từng chiếc bè.",
   "game.pumpkin-roll.title": "Lăn Bí Ngô",
-  "game.pumpkin-roll.desc": "Đẩy quả bí ngô vừa đủ mạnh để nó lăn qua đồi và vào xe thu hoạch."
+  "game.pumpkin-roll.desc": "Đẩy quả bí ngô vừa đủ mạnh để nó lăn qua đồi và vào xe thu hoạch.",
+  "game.cupcake-swirl-shop.title": "Tiệm Cupcake Xoáy Kem",
+  "game.cupcake-swirl-shop.desc": "Quết một vòng kem xốp xoáy, rồi thêm đồ trang trí để hoàn thành từng chiếc cupcake.",
+  "game.popcorn-pop-party.title": "Tiệc Bắp Rang Nổ",
+  "game.popcorn-pop-party.desc": "Trượt chiếc bát để hứng bắp rang xốp khi nó nổ bật ra khỏi nồi.",
+  "game.noodle-pull-shop.title": "Tiệm Kéo Mì",
+  "game.noodle-pull-shop.desc": "Kéo giãn và gấp bột thành những sợi mì dài mảnh, rồi thả vào nồi.",
+  "game.mochi-pound-party.title": "Tiệc Giã Bánh Mochi",
+  "game.mochi-pound-party.desc": "Giã cơm dẻo bằng chiếc chày lớn theo nhịp, và xoay bánh giữa các lần giã.",
+  "game.cake-tower-bakery.title": "Tiệm Bánh Tháp Cao",
+  "game.cake-tower-bakery.desc": "Thả từng lớp bánh ngọt đúng lên trên cùng, và xây tòa tháp bánh cao nhất."
 };

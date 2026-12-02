@@ -672,5 +672,15 @@ window.PG_I18N["zh"] = {
   "game.pop-up-parachute.title": "弹出降落伞",
   "game.pop-up-parachute.desc": "把小伙伴发射上天，再撑开降落伞落到每只木筏上。",
   "game.pumpkin-roll.title": "滚南瓜",
-  "game.pumpkin-roll.desc": "轻重刚好地推南瓜，让它滚过小山坡，停进丰收小车。"
+  "game.pumpkin-roll.desc": "轻重刚好地推南瓜，让它滚过小山坡，停进丰收小车。",
+  "game.cupcake-swirl-shop.title": "杯子蛋糕裱花店",
+  "game.cupcake-swirl-shop.desc": "挤出蓬松的奶油螺旋，再放上装饰，完成每一个杯子蛋糕。",
+  "game.popcorn-pop-party.title": "爆米花派对",
+  "game.popcorn-pop-party.desc": "滑动你的碗，接住从锅里蹦出来的松软爆米花。",
+  "game.noodle-pull-shop.title": "拉面小铺",
+  "game.noodle-pull-shop.desc": "把面团拉长、对折成又细又长的面条，再放进锅里。",
+  "game.mochi-pound-party.title": "年糕捣捣乐",
+  "game.mochi-pound-party.desc": "跟着节奏用大木槌捣糯米，中间还要给年糕翻面。",
+  "game.cake-tower-bakery.title": "蛋糕塔烘焙坊",
+  "game.cake-tower-bakery.desc": "把每一层香甜的蛋糕准确放在最上面，叠出最高的蛋糕塔。"
 };

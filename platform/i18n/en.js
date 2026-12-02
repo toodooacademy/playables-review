@@ -672,5 +672,15 @@ window.PG_I18N["en"] = {
   "game.pop-up-parachute.title": "Pop-Up Parachute",
   "game.pop-up-parachute.desc": "Rocket your pals into the sky, then float down on parachutes to land on every raft.",
   "game.pumpkin-roll.title": "Pumpkin Roll",
-  "game.pumpkin-roll.desc": "Give a pumpkin just the right push so it rolls over the hills into a harvest cart."
+  "game.pumpkin-roll.desc": "Give a pumpkin just the right push so it rolls over the hills into a harvest cart.",
+  "game.cupcake-swirl-shop.title": "Cupcake Swirl Shop",
+  "game.cupcake-swirl-shop.desc": "Pipe a fluffy frosting swirl, then add the toppings to finish each cupcake.",
+  "game.popcorn-pop-party.title": "Popcorn Pop Party",
+  "game.popcorn-pop-party.desc": "Slide your bowl to catch the fluffy popcorn as it pops out of the pot.",
+  "game.noodle-pull-shop.title": "Noodle Pull Shop",
+  "game.noodle-pull-shop.desc": "Stretch and fold the dough into long, thin noodles, then drop them in the pot.",
+  "game.mochi-pound-party.title": "Mochi Pound Party",
+  "game.mochi-pound-party.desc": "Pound the sticky rice with the big mallet in rhythm, and turn it in between.",
+  "game.cake-tower-bakery.title": "Cake Tower Bakery",
+  "game.cake-tower-bakery.desc": "Drop each sweet cake layer right on top, and build the tallest tower yet."
 };
