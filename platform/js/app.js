@@ -223,7 +223,7 @@
   }
   function discoverResults() {
     var list = discoverList();
-    return '<div class="count">' + tt('discover.count', { n: list.length }) + '</div>' + (list.length ? '<div class="ggrid">' + list.map(gameCard).join('') + '</div>' : '<div class="card w empty" style="margin-top:14px">🔭 ' + tt('discover.empty') + '</div>');
+    return '<div class="count">' + tt('discover.count', { n: list.length }) + '</div>' + (list.length ? '<div class="ggrid">' + list.map(function (g) { return gameCard(g); }).join('') + '</div>' : '<div class="card w empty" style="margin-top:14px">🔭 ' + tt('discover.empty') + '</div>');
   }
   function vDiscover() {
     return '<section class="phead c-blue"><span class="pi">🔭</span><div><h1>' + tt('discover.title') + '</h1><p>' + tt('discover.sub') + '</p></div></section>' +
