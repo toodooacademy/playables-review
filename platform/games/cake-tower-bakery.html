@@ -380,8 +380,8 @@ const CK=(()=>{const c=S.ctx,CK={};const TAU=Math.PI*2;
 const G=(()=>{
  const COL={p:['#ff9ac0','pink'],w:['#fff0d8','vanilla'],c:['#9a6240','chocolate'],y:['#ffe070','lemon'],g:['#9ae0b0','mint']};
  /* layers, slide speed, snap tolerance, recipe colours (null = any), sway amplitude, cherry */
- const LV=[{n:4,sp:1.5,tol:13,rc:null,sw:0},{n:5,sp:1.7,tol:12,rc:null,sw:0},{n:6,sp:1.9,tol:11,rc:null,sw:0},{n:6,sp:1.8,tol:11,rc:'pwpwpw',sw:0},{n:7,sp:2,tol:10,rc:'pcwpcwp',sw:0},
-  {n:6,sp:1.8,tol:10,rc:null,sw:20},{n:7,sp:2,tol:9,rc:'ywywywy',sw:24},{n:8,sp:2.1,tol:9,rc:null,sw:28},{n:8,sp:2.2,tol:8,rc:'pgwpgwpg',sw:30},{n:9,sp:2.3,tol:8,rc:'cpwcpwcpw',sw:30,ch:1}];
+ const LV=[{n:4,sp:1.2,tol:16,rc:null,sw:0},{n:5,sp:1.3,tol:15,rc:null,sw:0},{n:6,sp:1.4,tol:15,rc:null,sw:0},{n:6,sp:1.4,tol:14,rc:'pwpwpw',sw:0},{n:7,sp:1.5,tol:14,rc:'pcwpcwp',sw:0},
+  {n:6,sp:1.3,tol:16,rc:null,sw:20},{n:7,sp:1.4,tol:17,rc:'ywywywy',sw:24},{n:8,sp:1.3,tol:20,rc:null,sw:26},{n:8,sp:1.4,tol:20,rc:'pgwpgwpg',sw:28},{n:9,sp:1.4,tol:21,rc:'cpwcpwcpw',sw:30,ch:1}];
  const LH=26,BASEY=520,W0=150,WMIN=76;
  let C,st,nx,dir,ph,t,miss,fall,chunks,sel,msgT,bounce,swt;
  const who=['panda','bunny','bear','pig','fox','cat','owl','duck','frog','mouse'];
@@ -397,7 +397,7 @@ const G=(()=>{
    if(bounce){bounce.k+=.08;if(bounce.k>=1){bounce=null;ph='slide'}}
    chunks.forEach(q=>{q.vy+=.4;q.y+=q.vy;q.x+=q.vx;q.r+=q.vr});chunks=chunks.filter(q=>q.y<700);
    if(ph==='done'&&t>60){ph='end';t=0}
-   if(ph==='end'&&t===10)CK.finish(CK.stars(miss,2,5),{who:who[S.lv],dish:c=>{c.scale(.5,.5);c.translate(0,330);st.forEach((l,i)=>{c.save();c.translate(l.x-180,-i*LH+BASEY-580);layer(c,l);c.restore()});CK.food('cherry',0,-st.length*LH-14+BASEY-580+8,2.2)},line:['What a tall cake!','Sweet tower, yum!','Slice for everyone!'][S.lv%3]})},
+   if(ph==='end'&&t===10)CK.finish(CK.stars(miss,3,6),{who:who[S.lv],dish:c=>{c.scale(.5,.5);c.translate(0,330);st.forEach((l,i)=>{c.save();c.translate(l.x-180,-i*LH+BASEY-580);layer(c,l);c.restore()});CK.food('cherry',0,-st.length*LH-14+BASEY-580+8,2.2)},line:['What a tall cake!','Sweet tower, yum!','Slice for everyone!'][S.lv%3]})},
   down(x,y){if(ph!=='slide')return;const pal=pals();
    if(y>=560){for(let i=0;i<pal.length;i++)if(Math.hypot(x-palX(i,pal.length),y-604)<34){sel=pal[i];CK.snd.tick();return}return}
    if(y<236&&y>0&&false)return;
