@@ -720,5 +720,15 @@ window.PG_I18N["en"] = {
   "game.kitchen-memory-match.title": "Kitchen Memory Match",
   "game.kitchen-memory-match.desc": "Flip the pantry cards and find the matching food, pair by pair, then trio by trio.",
   "game.egg-painting-studio.title": "Egg Painting Studio",
-  "game.egg-painting-studio.desc": "Paint colorful bands and stamp dots, zigzags and hearts to copy the pretty egg."
+  "game.egg-painting-studio.desc": "Paint colorful bands and stamp dots, zigzags and hearts to copy the pretty egg.",
+  "game.magnet-mice.title": "Magnet Mice",
+  "game.magnet-mice.desc": "Drag a magnet over the workshop table to pull the shiny metal things into the box. Wood and feathers stay put.",
+  "game.pottery-wheel-pals.title": "Pottery Wheel Pals",
+  "game.pottery-wheel-pals.desc": "Shape the spinning clay to match the dotted pot, then bake it in the kiln.",
+  "game.tug-of-war-tumble.title": "Tug-of-War Tumble",
+  "game.tug-of-war-tumble.desc": "Tap in a steady beat to pull the rope for your team, and brace when the big team heaves.",
+  "game.fossil-brush-dig.title": "Fossil Brush Dig",
+  "game.fossil-brush-dig.desc": "Brush the dirt away slowly to uncover hidden fossils for the museum.",
+  "game.snack-wheel-spin.title": "Snack Wheel Spin",
+  "game.snack-wheel-spin.desc": "Swipe the wheel to spin it, then press stop when your friend's favourite snack is at the arrow."
 };

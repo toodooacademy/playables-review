@@ -720,5 +720,15 @@ window.PG_I18N["zh"] = {
   "game.kitchen-memory-match.title": "厨房记忆配对",
   "game.kitchen-memory-match.desc": "翻开储藏室的卡片，找出相同的食物，先配对，再三张一组。",
   "game.egg-painting-studio.title": "彩蛋彩绘坊",
-  "game.egg-painting-studio.desc": "涂上彩色条纹，再盖上圆点、折线和爱心，画出和图片一样的漂亮彩蛋。"
+  "game.egg-painting-studio.desc": "涂上彩色条纹，再盖上圆点、折线和爱心，画出和图片一样的漂亮彩蛋。",
+  "game.magnet-mice.title": "磁铁小老鼠",
+  "game.magnet-mice.desc": "在工作台上拖动磁铁，把闪亮的金属小物件吸进盒子里。木头和羽毛不会被吸走。",
+  "game.pottery-wheel-pals.title": "陶艺转盘伙伴",
+  "game.pottery-wheel-pals.desc": "把旋转的陶土捏成虚线花瓶的样子，再放进窑里烧制。",
+  "game.tug-of-war-tumble.title": "拔河大作战",
+  "game.tug-of-war-tumble.desc": "有节奏地点击，帮你的小队拉绳子；对方用力拉时，按住稳住身体。",
+  "game.fossil-brush-dig.title": "化石刷刷挖",
+  "game.fossil-brush-dig.desc": "轻轻刷开泥土，找出藏起来的化石，送给博物馆。",
+  "game.snack-wheel-spin.title": "零食转转转",
+  "game.snack-wheel-spin.desc": "滑动转盘让它转起来，当好朋友想吃的零食对准箭头时按下停止。"
 };

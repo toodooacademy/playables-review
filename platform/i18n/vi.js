@@ -720,5 +720,15 @@ window.PG_I18N["vi"] = {
   "game.kitchen-memory-match.title": "Lật Thẻ Nhà Bếp",
   "game.kitchen-memory-match.desc": "Lật các thẻ trong tủ bếp và tìm món ăn giống nhau, từng cặp rồi từng bộ ba.",
   "game.egg-painting-studio.title": "Xưởng Vẽ Trứng",
-  "game.egg-painting-studio.desc": "Tô những dải màu và đóng dấu chấm, ziczac, trái tim để vẽ giống quả trứng xinh."
+  "game.egg-painting-studio.desc": "Tô những dải màu và đóng dấu chấm, ziczac, trái tim để vẽ giống quả trứng xinh.",
+  "game.magnet-mice.title": "Chuột Nam Châm",
+  "game.magnet-mice.desc": "Kéo nam châm trên bàn làm việc để hút các món kim loại sáng bóng vào hộp. Gỗ và lông vũ thì không dính.",
+  "game.pottery-wheel-pals.title": "Bạn Bánh Xe Gốm",
+  "game.pottery-wheel-pals.desc": "Nặn đất sét đang quay cho khớp với chiếc bình nét đứt, rồi nung trong lò.",
+  "game.tug-of-war-tumble.title": "Kéo Co Vui Nhộn",
+  "game.tug-of-war-tumble.desc": "Chạm đều nhịp để kéo dây cho đội của bạn, và giữ chắc khi đội to kéo mạnh.",
+  "game.fossil-brush-dig.title": "Chổi Quét Hóa Thạch",
+  "game.fossil-brush-dig.desc": "Quét nhẹ lớp đất để tìm các hóa thạch ẩn giấu cho bảo tàng.",
+  "game.snack-wheel-spin.title": "Vòng Quay Đồ Ăn Vặt",
+  "game.snack-wheel-spin.desc": "Vuốt để quay vòng quay, rồi bấm dừng khi món ăn vặt bạn muốn nằm ở mũi tên."
 };
