@@ -286,7 +286,7 @@ const G=(()=>{
   if(C.dart&&!fish.dart&&R()<C.dart*dt*.5){fish.dart=1.4}if(fish.dart>0)fish.dart-=dt;
   if(reeling){ten+=(C.tUp+(hard?2.2:0)+(fish.dart>0?.45:0))*dt;fish.d-=C.reel*(hard?.2:1)*dt}else{ten-=C.tDown*dt;fish.d+=8*dt}
   ten=K.cl(ten,0,1.05);fish.d=Math.min(fish.d,C.dist+60);
-  if(ten>=1){hearts--;state='lost';landed=1.2;S.play('boing');S.shake(5);S.pop('Snap! The fish swam off',180,250,'#ffe27a',18);if(hearts<=0){state='done';S.fail('The fish were too strong today. Try again!')}return}
+  if(ten>=1){hearts--;state='lost';landed=1.2;S.play('boing');S.shake(5);S.pop('Oops! The fish swam off',180,250,'#ffe27a',18);if(hearts<=0){state='done';S.fail('The fish were too strong today. Try again!')}return}
   if(fish.d>=C.dist+60){hearts--;state='lost';landed=1.2;S.play('splash');S.pop('It swam away',180,250,'#ffe27a',18);if(hearts<=0){state='done';S.fail('The fish swam away. Try again!')}return}
   fish.x=DOCKX+fish.d+Math.sin(S.t*2+fish.ph)*10+(fish.dart>0?Math.sin(S.t*9)*24:0);fish.y=WATER+40+Math.sin(S.t*3+fish.ph)*6;
   if(fish.d<=20){got++;state='landed';landed=1.6;S.play('combo',got);S.burst(DOCKX+20,WATER,26,['#ffd54a','#fff','#7ae0c8'],4.5,'star');S.pop('Hello, fishy! Bye bye!',180,250,'#fff',20)}};
