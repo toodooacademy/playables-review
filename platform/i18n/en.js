@@ -692,5 +692,15 @@ window.PG_I18N["en"] = {
   "game.splash-garden-hose.title": "Splash Garden Hose",
   "game.splash-garden-hose.desc": "Aim the garden hose and give every thirsty flower a big drink until it blooms.",
   "game.froggy-flick.title": "Froggy Flick",
-  "game.froggy-flick.desc": "Point Fern the frog's sticky tongue at the glowing fireflies and fill the lantern jar with light."
+  "game.froggy-flick.desc": "Point Fern the frog's sticky tongue at the glowing fireflies and fill the lantern jar with light.",
+  "game.bush-count.title": "Bush Count",
+  "game.bush-count.desc": "Little friends play hide and seek behind the bushes. How many are hiding behind each one?",
+  "game.dance-copy.title": "Dance Copy",
+  "game.dance-copy.desc": "Watch the dancer strike a pose, then copy it from memory with your own dancer. Arms up, arms out, feet apart!",
+  "game.attic-hunt.title": "Attic Hunt",
+  "game.attic-hunt.desc": "The attic is full of old treasures! Find every item on your list hiding in the big pile.",
+  "game.opposite-owl.title": "Opposite Owl",
+  "game.opposite-owl.desc": "Professor Owl points one way, but it is Opposite Day! Tap the other way. Watch the hat color for the rule!",
+  "game.block-twirl.title": "Block Twirl",
+  "game.block-twirl.desc": "Look at a block shape, then pick the same shape after it twirls around. Careful, mirror twins are tricky!"
 };

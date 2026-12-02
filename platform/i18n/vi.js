@@ -692,5 +692,15 @@ window.PG_I18N["vi"] = {
   "game.splash-garden-hose.title": "Vòi Nước Vườn Hoa",
   "game.splash-garden-hose.desc": "Ngắm vòi nước vườn và tưới cho mỗi bông hoa khát nước đến khi nở rộ.",
   "game.froggy-flick.title": "Ếch Con Bắt Đom Đóm",
-  "game.froggy-flick.desc": "Chỉ chiếc lưỡi dính của ếch Fern vào các chú đom đóm sáng lấp lánh để làm đầy lọ đèn."
+  "game.froggy-flick.desc": "Chỉ chiếc lưỡi dính của ếch Fern vào các chú đom đóm sáng lấp lánh để làm đầy lọ đèn.",
+  "game.bush-count.title": "Đếm Sau Bụi Cây",
+  "game.bush-count.desc": "Các bạn nhỏ chơi trốn tìm sau những bụi cây. Có bao nhiêu bạn đang trốn sau mỗi bụi?",
+  "game.dance-copy.title": "Nhảy Theo Mẫu",
+  "game.dance-copy.desc": "Xem vũ công tạo dáng, rồi nhớ lại và bắt chước bằng vũ công của bạn. Tay giơ lên, tay dang ra, chân mở rộng!",
+  "game.attic-hunt.title": "Săn Tìm Gác Mái",
+  "game.attic-hunt.desc": "Gác mái đầy những báu vật cũ! Tìm mọi món trong danh sách đang ẩn trong đống đồ.",
+  "game.opposite-owl.title": "Cú Làm Ngược",
+  "game.opposite-owl.desc": "Giáo sư Cú chỉ một hướng, nhưng hôm nay là Ngày Ngược! Hãy chạm hướng còn lại. Nhìn màu mũ để biết luật!",
+  "game.block-twirl.title": "Khối Xoay Vòng",
+  "game.block-twirl.desc": "Nhìn một hình khối, rồi chọn đúng hình đó sau khi nó xoay. Cẩn thận, hình soi gương rất dễ nhầm!"
 };

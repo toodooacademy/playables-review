@@ -692,5 +692,15 @@ window.PG_I18N["zh"] = {
   "game.splash-garden-hose.title": "花园水管喷喷",
   "game.splash-garden-hose.desc": "瞄准花园水管，给每朵口渴的小花喝个饱，直到它们盛开。",
   "game.froggy-flick.title": "青蛙弹舌",
-  "game.froggy-flick.desc": "把青蛙小蕨的黏黏舌头对准发光的萤火虫，让灯笼瓶装满光。"
+  "game.froggy-flick.desc": "把青蛙小蕨的黏黏舌头对准发光的萤火虫，让灯笼瓶装满光。",
+  "game.bush-count.title": "灌木丛数一数",
+  "game.bush-count.desc": "小伙伴们在灌木丛后面捉迷藏。每一丛后面藏着几个朋友？",
+  "game.dance-copy.title": "跳舞学一学",
+  "game.dance-copy.desc": "看舞者摆出姿势，然后凭记忆让你的舞者做出同样的动作。举起手、张开手臂、分开脚！",
+  "game.attic-hunt.title": "阁楼寻宝",
+  "game.attic-hunt.desc": "阁楼里堆满了旧宝贝！在一大堆东西里找出清单上的每一件。",
+  "game.opposite-owl.title": "反着来的猫头鹰",
+  "game.opposite-owl.desc": "猫头鹰教授指向一个方向，但今天是“反着来”的日子！点相反的方向。看帽子的颜色就知道规则！",
+  "game.block-twirl.title": "积木转转转",
+  "game.block-twirl.desc": "看一个积木形状，然后在它转动之后选出同样的形状。小心，镜像双胞胎很容易看错！"
 };

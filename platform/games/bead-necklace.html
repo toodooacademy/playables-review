@@ -390,7 +390,7 @@ const G={levels:5,scene:K.scene('castle'),
   this.gaps=gaps;this.gi=0;this.state=this.full.map(()=>1);
   const used=letters.map(l=>types[l]);let tray=used.slice();const ex=[];
   if(C.two){for(const u of used){for(const sh of SHP)if(sh!==u.s)ex.push({c:u.c,s:sh});for(const co of COL)if(co!==u.c)ex.push({c:co,s:u.s})}}else{for(const co of COL)if(!used.some(u=>u.c===co))ex.push({c:co,s:'circle'})}
-  K.shuffle(ex);for(const e of ex){if(tray.length>=C.tray)break;if(!tray.some(t=>key(t)===key(e))&&!used.some(u=>key(u)===key(e)))tray.push(e)}
+  for(const e of K.shuffle(ex)){if(tray.length>=C.tray)break;if(!tray.some(t=>key(t)===key(e))&&!used.some(u=>key(u)===key(e)))tray.push(e)}
   this.tray=[];this.opts=[];const tut=K.tut&&this.round===0;
   K.say(tut?'Look at the pattern. It repeats again and again!':`Round ${this.round+1} of 3. Look at the pattern.`);
   await K.wait(tut?3.4:2.2+n*.15);K.say('Pop! Some beads fell off. Which bead goes in the glowing spot?');K.sfx('pop');
