@@ -244,8 +244,8 @@ const G=(()=>{
   {name:'Cloud Hop',D:1500,pad:[260,76,0],nb:8,birds:[],wind:[],therm:[],coach:1},
   {name:'Seagull Skies',D:1800,pad:[270,68,0],nb:10,birds:[[700,1,.9],[1050,-1,1],[1400,1,1.1]],wind:[],therm:[]},
   {name:'Breezy Heights',D:2000,pad:[250,64,0],nb:11,birds:[[600,1,1],[980,-1,1.2],[1350,1,1.1],[1650,-1,1.3]],wind:[[450,800,1.1],[1100,1500,-1.2]],therm:[]},
-  {name:'Sunny Updrafts',D:2200,pad:[225,62,60],nb:12,birds:[[620,-1,1.1],[900,1,1.3],[1250,-1,1.2],[1550,1,1.3],[1850,-1,1.2]],wind:[[1000,1300,1]],therm:[[400,760,70,150],[1400,1750,210,290]]},
-  {name:'Great Big Sky',D:2400,pad:[230,56,80],nb:14,birds:[[560,1,1.2],[860,-1,1.3],[1160,1,1.3],[1460,-1,1.4],[1760,1,1.4],[2060,-1,1.3]],wind:[[500,900,1.2],[1300,1700,-1.3]],therm:[[1000,1300,120,200]]}];
+  {name:'Sunny Updrafts',D:2200,pad:[225,68,50],nb:12,birds:[[620,-1,.95],[900,1,1.05],[1350,-1,1],[1750,1,1.05]],wind:[[1000,1300,1]],therm:[[400,760,70,150],[1400,1750,210,290]]},
+  {name:'Great Big Sky',D:2400,pad:[230,64,60],nb:14,birds:[[600,1,1],[1000,-1,1.1],[1450,1,1.1],[1900,-1,1.1]],wind:[[500,900,1],[1300,1700,-1.05]],therm:[[1000,1300,120,200]]}];
  const BC=['#ff5a7a','#ffd54a','#5ad8ff','#b88aff','#6ad86a','#ff9a3a'];
  const VY=1.15,DIVE=3.4;
  let L,px,py,vy,vx,tx,oops,pops,total,winT,camy,bal,birds,padx,padT,diveHeld,steerId,stun,tilt,splashT,bounce,btn,landed,rn,fr,haze;
@@ -260,7 +260,7 @@ const G=(()=>{
  bot(){const D=L.D;let t=padX_();/* target: next balloon ahead unless close to the ground */let best=null;for(const b of bal)if(!b.got&&b.y>py+30&&b.y<py+360){best=b;break}
   tx=best&&py<D-420?best.x:padX_()+Math.sin((padT+(D-py)/vy)*.017)*0*L.pad[2];
   if(py>D-520||!best)tx=padX_();
-  /* dodge birds */for(const b of birds){const dy=b.y-py;if(dy>-30&&dy<110){const fx=b.x+b.vx*dy/vy*.6;if(Math.abs(fx-px)<46){tx=px+(fx<px?1:-1)*60}}}
+  /* dodge birds */for(const b of birds){const dy=b.y-py;if(dy>-30&&dy<110){const fx=b.x+b.vx*dy/vy*.6;if(Math.abs(fx-px)<46){let dir=fx<px?1:-1;if(px+dir*60<30||px+dir*60>330)dir=-dir;tx=px+dir*60}}}
   tx=K.cl(tx,24,336);diveHeld=(py<D-640&&!best&&!birds.some(b=>b.y>py-40&&b.y<py+260))||0},
  dbg(){return [Math.round(py),L.D,oops,pops,landed]},
  zoneWind(){let w=0;for(const z of L.wind)if(py>z[0]&&py<z[1])w=z[2];return w},

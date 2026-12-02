@@ -244,11 +244,11 @@ const G=(()=>{
   {name:'First Boats',goal:4,hw:.26,gap:280,types:['s'],rocks:[[180,420,27,0]],coach:1},
   {name:'Rocky Waters',goal:5,hw:.24,gap:250,types:['s'],rocks:[[180,420,27,0],[75,330,22,0],[285,300,22,0]]},
   {name:'Speedy Boats',goal:6,hw:.22,gap:220,types:['s','f'],rocks:[[180,420,27,0],[70,340,22,0],[290,330,22,0]]},
-  {name:'Big Ferries',goal:7,hw:.2,gap:200,types:['s','f','b'],rocks:[[180,420,28,0],[85,360,22,0],[275,350,22,0],[180,260,20,0]]},
-  {name:'Icebergs Ahead',goal:8,hw:.2,gap:205,types:['s','f','b'],rocks:[[180,430,28,0],[70,350,20,0],[290,340,20,0],[180,230,22,1]]}];
+  {name:'Big Ferries',goal:6,hw:.23,gap:230,types:['s','f','b'],rocks:[[180,420,27,0],[85,360,21,0],[275,350,21,0]]},
+  {name:'Icebergs Ahead',goal:7,hw:.23,gap:240,types:['s','f','b'],rocks:[[180,430,27,0],[75,350,20,0],[285,340,20,0],[180,240,20,1]]}];
  const TY={s:{v:.95,tr:.045,c:'#ff8a4a'},f:{v:1.35,tr:.06,c:'#ff4a6a'},b:{v:.65,tr:.03,c:'#4ab0ff'}};
  let L,boats,th,tth,docked,lost,bumps,fr,sp,rn,winT,hbs,spk;
- const rp=(r,f)=>r[3]?[r[0]+Math.sin(f*.012+r[0])*50,r[1]]:[r[0],r[1]];
+ const rp=(r,f)=>r[3]?[r[0]+Math.sin(f*.01+r[0])*38,r[1]]:[r[0],r[1]];
  function stepB(b,f,t,hw,rocks,ev){const T=TY[b.t];const dx=b.x-LX,dy=LY-b.y,d=Math.hypot(dx,dy),phi=Math.atan2(dx,dy);let df=phi-t;
   if(Math.abs(df)<hw&&d<520&&b.y<LY-20){const al=d*Math.cos(df),ta=Math.max(0,al-90),tx=LX+Math.sin(t)*ta,ty=LY-Math.cos(t)*ta;const des=Math.atan2(ty-b.y,tx-b.x);let da=des-b.a;while(da>Math.PI)da-=6.283;while(da<-Math.PI)da+=6.283;b.a+=Math.max(-T.tr,Math.min(T.tr,da));b.lit=1}else b.lit=0;
   if(b.bc>0)b.bc--;

@@ -245,7 +245,7 @@ const G=(()=>{
   {name:'Three Colors',fl:[[80,430,0],[270,330,1],[160,170,2]],pe:[[34,80],[326,90],[34,300],[326,560],[34,590]],goal:6,gap:3.6,sp:1.8,maxw:3,rain:[]},
   {name:'Rain Cloud',fl:[[80,430,0],[270,330,1],[160,170,2]],pe:[[34,80],[326,90],[34,300],[326,560],[34,590]],goal:7,gap:3.5,sp:1.8,maxw:3,rain:[[180,330,44,.45,100,260]]},
   {name:'Four Meadows',fl:[[70,200,0],[290,230,1],[100,430,2],[270,450,3]],pe:[[180,40],[34,330],[326,340],[34,590],[326,590]],goal:9,gap:3,sp:1.9,maxw:4,rain:[]},
-  {name:'Storm Season',fl:[[70,200,0],[290,230,1],[100,430,2],[270,450,3]],pe:[[180,40],[34,330],[326,340],[34,590],[326,590]],goal:11,gap:2.8,sp:2,maxw:4,rain:[[180,330,40,.5,110,250],[180,140,34,-.4,90,270]]}];
+  {name:'Storm Season',fl:[[70,200,0],[290,230,1],[100,430,2],[270,450,3]],pe:[[180,40],[34,330],[326,340],[34,590],[326,590]],goal:9,gap:3.4,sp:1.85,maxw:3,rain:[[180,330,38,.4,110,250]]}];
  let L,bees,fls,rain,spawned,deliv,bonk,spT,winT,rn,drag,fl2,wob,flies;
  const dd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  function adv(p,i,x,y,d){while(d>0&&i<p.length-1){const nx=p[i+1][0],ny=p[i+1][1],q=Math.hypot(nx-x,ny-y);if(q<=d){x=nx;y=ny;d-=q;i++}else{x+=(nx-x)/q*d;y+=(ny-y)/q*d;d=0}}return{i,x,y}}
@@ -261,7 +261,7 @@ const G=(()=>{
  up(x,y,id){if(!drag||drag.id!==id)return;const f=G.flower(drag.b);const l=drag.pts[drag.pts.length-1];if(Math.hypot(l[0]-f.x,l[1]-f.y)<46&&drag.pts.length>2){drag.pts.push([f.x,f.y]);G.launch(drag.b,drag.pts)}else if(drag.pts.length>2)K.float(drag.b.x,drag.b.y-30,'Draw all the way to the flower!','#fff',13);drag=null},
  mk(b,f,off){const mx=(b.x+f.x)/2,my=(b.y+f.y)/2,nx=-(f.y-b.y),ny=f.x-b.x,nl=Math.hypot(nx,ny)||1,cx=mx+nx/nl*off,cy=my+ny/nl*off;const p=[];for(let k=0;k<=16;k++){const t=k/16,u=1-t;p.push([u*u*b.x+2*u*t*cx+t*t*f.x,u*u*b.y+2*u*t*cy+t*t*f.y])}return p},
  risk(p){let r=0;const sp=L.sp;let a={i:0,x:p[0][0],y:p[0][1]};for(let k=1;k<110;k++){a=adv(p,a.i,a.x,a.y,sp*5);for(const o of bees)if(o.st===1){const q=adv(o.pts,o.i,o.x,o.y,sp*5*k);if(Math.hypot(q.x-a.x,q.y-a.y)<36)r++}
-   for(const c of rain){if(Math.hypot(c.x+c.vx*5*k*.6-a.x,c.y-a.y)<c.r+20)r+=2}if(a.i>=p.length-1)break}return r},
+   for(const c of rain){{let w=c.x1-c.x0,q=(c.x-c.x0)+c.vx*5*k;q=((q%(2*w))+2*w)%(2*w);if(q>w)q=2*w-q;if(Math.hypot(c.x0+q-a.x,c.y-a.y)<c.r+24)r+=3}}if(a.i>=p.length-1)break}return r},
  bot(){for(const b of bees){if(b.st!==0||b.w<20)continue;const f=G.flower(b);let best=null,bs=1e9;for(const o of[0,50,-50,100,-100,160,-160]){const p=G.mk(b,f,o),s=G.risk(p)+Math.abs(o)/200;if(s<bs){bs=s;best=p}if(s<1)break}
    if(bs<1||b.w>420){G.launch(b,best);return}}},
  dbg(){return [deliv,bonk,spawned,bees.map(b=>b.st).join('')]},
@@ -281,7 +281,7 @@ const G=(()=>{
  tut(lv){if(lv===0)return{id:'a',text:'Every bee wants the flower with <b>its own color</b> 🐝 <b>Drag from a bee</b> to its flower to draw a flight path!',path:[[34,110],[70,200],[110,300],[110,330]],dur:2200};
   if(lv===1)return{id:'b',text:'Bees that bump each other get dizzy. Let one bee pass before you send the next, or draw a curvy path around!',path:[[180,300]],dur:1100};
   if(lv===2)return{id:'c',text:'A rain cloud drifts across the meadow. Bees do not like getting soggy, so fly around it 🌧️',path:[[180,330]],dur:1000};
-  if(lv===4)return{id:'e',text:'Two storm clouds this time. Plan each path with care!',path:[[180,330]],dur:900}},
+  if(lv===4)return{id:'e',text:'A storm cloud drifts about. Plan each path with care!',path:[[180,330]],dur:900}},
  bee(c,x,y,ang,col,o={}){c.save();c.translate(x,y);K.shadow(3,15,10,3,.18);S.circ(0,0,17,col+'40');c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(0,0,16,0,7);c.stroke();
   const fl=Math.sin(S.t*40+(o.ph||0))*.5;c.rotate(ang+(o.dz?Math.sin(S.t*30)*.5:0));
   c.fillStyle='#ffffffbb';for(const s of[-1,1]){c.beginPath();c.ellipse(-2,s*(7+fl*3),7,4.5,s*.5,0,7);c.fill()}
