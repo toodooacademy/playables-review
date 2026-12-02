@@ -721,8 +721,6 @@ window.PG_I18N["zh"] = {
   "game.kitchen-memory-match.desc": "翻开储藏室的卡片，找出相同的食物，先配对，再三张一组。",
   "game.egg-painting-studio.title": "彩蛋彩绘坊",
   "game.egg-painting-studio.desc": "涂上彩色条纹，再盖上圆点、折线和爱心，画出和图片一样的漂亮彩蛋。",
-  "game.heavy-friends.title": "谁更重",
-  "game.heavy-friends.desc": "小伙伴们两个两个玩跷跷板。记住谁更重，然后找出谁最重！",
   "game.magnet-mice.title": "磁铁小老鼠",
   "game.magnet-mice.desc": "在工作台上拖动磁铁，把闪亮的金属小物件吸进盒子里。木头和羽毛不会被吸走。",
   "game.pottery-wheel-pals.title": "陶艺转盘伙伴",
@@ -732,5 +730,15 @@ window.PG_I18N["zh"] = {
   "game.fossil-brush-dig.title": "化石刷刷挖",
   "game.fossil-brush-dig.desc": "轻轻刷开泥土，找出藏起来的化石，送给博物馆。",
   "game.snack-wheel-spin.title": "零食转转转",
-  "game.snack-wheel-spin.desc": "滑动转盘让它转起来，当好朋友想吃的零食对准箭头时按下停止。"
+  "game.snack-wheel-spin.desc": "滑动转盘让它转起来，当好朋友想吃的零食对准箭头时按下停止。",
+  "game.ferris-wheel-friends.title": "摩天轮好朋友",
+  "game.ferris-wheel-friends.desc": "转动大摩天轮，让颜色相同的车厢停在站台，再请每位朋友上车。",
+  "game.firework-fair.title": "烟花游园会",
+  "game.firework-fair.desc": "点一下礼炮发射烟花，再点一下，让它在同色圆圈里绽放。",
+  "game.orchard-shake.title": "摇摇苹果树",
+  "game.orchard-shake.desc": "轻轻摇动苹果树，只让成熟的红苹果掉进小兔的篮子里。青苹果还需要再长一长。",
+  "game.tee-ball-time.title": "小小击球时间",
+  "game.tee-ball-time.desc": "先停住摆动的箭头，再停住力量点，把球打进朋友的手套里。",
+  "game.domino-parade.title": "多米诺大游行",
+  "game.domino-parade.desc": "用合适的积木块补上多米诺路上的空缺，再推倒第一块，让铃铛响起来。"
 };

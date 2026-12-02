@@ -721,8 +721,6 @@ window.PG_I18N["vi"] = {
   "game.kitchen-memory-match.desc": "Lật các thẻ trong tủ bếp và tìm món ăn giống nhau, từng cặp rồi từng bộ ba.",
   "game.egg-painting-studio.title": "Xưởng Vẽ Trứng",
   "game.egg-painting-studio.desc": "Tô những dải màu và đóng dấu chấm, ziczac, trái tim để vẽ giống quả trứng xinh.",
-  "game.heavy-friends.title": "Bạn Nặng Nhẹ",
-  "game.heavy-friends.desc": "Các bạn thử bập bênh từng đôi một. Nhớ ai nặng hơn, rồi tìm ra ai nặng nhất!",
   "game.magnet-mice.title": "Chuột Nam Châm",
   "game.magnet-mice.desc": "Kéo nam châm trên bàn làm việc để hút các món kim loại sáng bóng vào hộp. Gỗ và lông vũ thì không dính.",
   "game.pottery-wheel-pals.title": "Bạn Bánh Xe Gốm",
@@ -732,5 +730,15 @@ window.PG_I18N["vi"] = {
   "game.fossil-brush-dig.title": "Chổi Quét Hóa Thạch",
   "game.fossil-brush-dig.desc": "Quét nhẹ lớp đất để tìm các hóa thạch ẩn giấu cho bảo tàng.",
   "game.snack-wheel-spin.title": "Vòng Quay Đồ Ăn Vặt",
-  "game.snack-wheel-spin.desc": "Vuốt để quay vòng quay, rồi bấm dừng khi món ăn vặt bạn muốn nằm ở mũi tên."
+  "game.snack-wheel-spin.desc": "Vuốt để quay vòng quay, rồi bấm dừng khi món ăn vặt bạn muốn nằm ở mũi tên.",
+  "game.ferris-wheel-friends.title": "Bạn Bè Trên Vòng Quay",
+  "game.ferris-wheel-friends.desc": "Xoay vòng quay lớn cho đến khi cabin cùng màu tới bục, rồi cho từng người bạn lên.",
+  "game.firework-fair.title": "Hội Pháo Hoa",
+  "game.firework-fair.desc": "Chạm vào khẩu pháo để phóng tên lửa, rồi chạm lần nữa để nổ trong vòng tròn cùng màu.",
+  "game.orchard-shake.title": "Lắc Cây Táo",
+  "game.orchard-shake.desc": "Lắc nhẹ cây táo để chỉ những quả táo đỏ chín rơi vào giỏ của chú thỏ. Táo xanh cần thêm thời gian.",
+  "game.tee-ball-time.title": "Giờ Đánh Bóng",
+  "game.tee-ball-time.desc": "Dừng mũi tên đang đung đưa, rồi dừng chấm sức mạnh để đánh bóng vào găng tay của bạn.",
+  "game.domino-parade.title": "Diễu Hành Domino",
+  "game.domino-parade.desc": "Lấp các khoảng trống trên đường domino bằng mảnh phù hợp, rồi đẩy quân đầu tiên để rung chuông."
 };

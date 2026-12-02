@@ -721,8 +721,6 @@ window.PG_I18N["en"] = {
   "game.kitchen-memory-match.desc": "Flip the pantry cards and find the matching food, pair by pair, then trio by trio.",
   "game.egg-painting-studio.title": "Egg Painting Studio",
   "game.egg-painting-studio.desc": "Paint colorful bands and stamp dots, zigzags and hearts to copy the pretty egg.",
-  "game.heavy-friends.title": "Heavy Friends",
-  "game.heavy-friends.desc": "Pals try the seesaw two at a time. Remember who is heavier, then figure out who is the heaviest of all!",
   "game.magnet-mice.title": "Magnet Mice",
   "game.magnet-mice.desc": "Drag a magnet over the workshop table to pull the shiny metal things into the box. Wood and feathers stay put.",
   "game.pottery-wheel-pals.title": "Pottery Wheel Pals",
@@ -732,5 +730,15 @@ window.PG_I18N["en"] = {
   "game.fossil-brush-dig.title": "Fossil Brush Dig",
   "game.fossil-brush-dig.desc": "Brush the dirt away slowly to uncover hidden fossils for the museum.",
   "game.snack-wheel-spin.title": "Snack Wheel Spin",
-  "game.snack-wheel-spin.desc": "Swipe the wheel to spin it, then press stop when your friend's favourite snack is at the arrow."
+  "game.snack-wheel-spin.desc": "Swipe the wheel to spin it, then press stop when your friend's favourite snack is at the arrow.",
+  "game.ferris-wheel-friends.title": "Ferris Wheel Friends",
+  "game.ferris-wheel-friends.desc": "Turn the big wheel until the gondola with the matching colour reaches the platform, then board each friend.",
+  "game.firework-fair.title": "Firework Fair",
+  "game.firework-fair.desc": "Tap a cannon to launch a rocket, then tap again to burst it inside the ring of the same colour.",
+  "game.orchard-shake.title": "Orchard Shake",
+  "game.orchard-shake.desc": "Shake the apple tree gently so only the ripe red apples fall into the bunny's basket. Green ones need more time.",
+  "game.tee-ball-time.title": "Tee-Ball Time",
+  "game.tee-ball-time.desc": "Stop the swinging arrow, then stop the power dot, to hit the ball right into a friend's glove.",
+  "game.domino-parade.title": "Domino Parade",
+  "game.domino-parade.desc": "Fill the gaps in the domino path with pieces that match, then push the first domino and ring the bell."
 };
