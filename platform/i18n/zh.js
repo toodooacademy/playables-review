@@ -682,5 +682,15 @@ window.PG_I18N["zh"] = {
   "game.mochi-pound-party.title": "年糕捣捣乐",
   "game.mochi-pound-party.desc": "跟着节奏用大木槌捣糯米，中间还要给年糕翻面。",
   "game.cake-tower-bakery.title": "蛋糕塔烘焙坊",
-  "game.cake-tower-bakery.desc": "把每一层香甜的蛋糕准确放在最上面，叠出最高的蛋糕塔。"
+  "game.cake-tower-bakery.desc": "把每一层香甜的蛋糕准确放在最上面，叠出最高的蛋糕塔。",
+  "game.recycle-rally.title": "回收大赛",
+  "game.recycle-rally.desc": "在阳光公园里，把瓶子、罐子和纸张扔进对应颜色的回收桶。",
+  "game.lily-pad-hop.title": "荷叶跳跳",
+  "game.lily-pad-hop.desc": "按住蓄力，帮青蛙菲菲一片荷叶接一片荷叶地跳过池塘。",
+  "game.doodle-slide.title": "涂鸦滑梯",
+  "game.doodle-slide.desc": "用手指画一条蜡笔滑梯，让小弹珠波波滚进杯子里。",
+  "game.splash-garden-hose.title": "花园水管喷喷",
+  "game.splash-garden-hose.desc": "瞄准花园水管，给每朵口渴的小花喝个饱，直到它们盛开。",
+  "game.froggy-flick.title": "青蛙弹舌",
+  "game.froggy-flick.desc": "把青蛙小蕨的黏黏舌头对准发光的萤火虫，让灯笼瓶装满光。"
 };

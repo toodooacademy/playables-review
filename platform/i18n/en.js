@@ -682,5 +682,15 @@ window.PG_I18N["en"] = {
   "game.mochi-pound-party.title": "Mochi Pound Party",
   "game.mochi-pound-party.desc": "Pound the sticky rice with the big mallet in rhythm, and turn it in between.",
   "game.cake-tower-bakery.title": "Cake Tower Bakery",
-  "game.cake-tower-bakery.desc": "Drop each sweet cake layer right on top, and build the tallest tower yet."
+  "game.cake-tower-bakery.desc": "Drop each sweet cake layer right on top, and build the tallest tower yet.",
+  "game.recycle-rally.title": "Recycle Rally",
+  "game.recycle-rally.desc": "Toss bottles, cans and paper into the matching recycling bins at the sunny park.",
+  "game.lily-pad-hop.title": "Lily Pad Hop",
+  "game.lily-pad-hop.desc": "Hold to charge a mighty leap and hop Fiona the frog across the pond, one lily pad at a time.",
+  "game.doodle-slide.title": "Doodle Slide",
+  "game.doodle-slide.desc": "Draw a crayon slide with your finger and let Bo the marble roll into the cup.",
+  "game.splash-garden-hose.title": "Splash Garden Hose",
+  "game.splash-garden-hose.desc": "Aim the garden hose and give every thirsty flower a big drink until it blooms.",
+  "game.froggy-flick.title": "Froggy Flick",
+  "game.froggy-flick.desc": "Point Fern the frog's sticky tongue at the glowing fireflies and fill the lantern jar with light."
 };

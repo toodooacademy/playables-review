@@ -682,5 +682,15 @@ window.PG_I18N["vi"] = {
   "game.mochi-pound-party.title": "Tiệc Giã Bánh Mochi",
   "game.mochi-pound-party.desc": "Giã cơm dẻo bằng chiếc chày lớn theo nhịp, và xoay bánh giữa các lần giã.",
   "game.cake-tower-bakery.title": "Tiệm Bánh Tháp Cao",
-  "game.cake-tower-bakery.desc": "Thả từng lớp bánh ngọt đúng lên trên cùng, và xây tòa tháp bánh cao nhất."
+  "game.cake-tower-bakery.desc": "Thả từng lớp bánh ngọt đúng lên trên cùng, và xây tòa tháp bánh cao nhất.",
+  "game.recycle-rally.title": "Vui Tái Chế",
+  "game.recycle-rally.desc": "Ném chai, lon và giấy vào đúng thùng tái chế ở công viên đầy nắng.",
+  "game.lily-pad-hop.title": "Nhảy Lá Sen",
+  "game.lily-pad-hop.desc": "Giữ để lấy đà và giúp ếch Fiona nhảy qua ao, từng lá sen một.",
+  "game.doodle-slide.title": "Vẽ Cầu Trượt",
+  "game.doodle-slide.desc": "Dùng ngón tay vẽ một cầu trượt bằng bút sáp để bi Bo lăn vào ly.",
+  "game.splash-garden-hose.title": "Vòi Nước Vườn Hoa",
+  "game.splash-garden-hose.desc": "Ngắm vòi nước vườn và tưới cho mỗi bông hoa khát nước đến khi nở rộ.",
+  "game.froggy-flick.title": "Ếch Con Bắt Đom Đóm",
+  "game.froggy-flick.desc": "Chỉ chiếc lưỡi dính của ếch Fern vào các chú đom đóm sáng lấp lánh để làm đầy lọ đèn."
 };
