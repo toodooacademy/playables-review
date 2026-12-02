@@ -194,7 +194,7 @@ const K=(()=>{const c=S.ctx;const K={};
 
 /*META{"OUT":"pop-parade.html","ID":"v40pop","TITLE":"Pop Parade","ICON":"🎈","GENRE":"Memory order (number recall)","TWIST":"Balloons flash their numbers, then hide them and drift around the sky; pop them in order from memory","PITCH":"Watch the parade balloons flash their numbers, then pop them 1, 2, 3… after they float into new spots.","TOPBG":"linear-gradient(90deg,#ff7aa0,#ffb070)","ACC":"linear-gradient(#7ad0ff,#3a90e0)","STAGEBG":"linear-gradient(#bfe6ff,#fff0d8)"}META*/
 const G=(()=>{const CL=['#ff5a7a','#ffb02a','#5ac8ff','#7ad05a','#b07aff','#ff7ad0','#3ad0b0','#ffd23a'];
- const LV=[{n:3,show:150,drift:0,rounds:2},{n:4,show:150,drift:0,rounds:2},{n:4,show:140,drift:.3,rounds:2},{n:5,show:150,drift:.4,rounds:2},{n:5,show:130,drift:.6,rounds:3},{n:6,show:160,drift:.6,rounds:3},{n:7,show:180,drift:.7,rounds:3}];
+ const LV=[{n:3,show:300,drift:0,rounds:2},{n:4,show:330,drift:0,rounds:2},{n:4,show:300,drift:.3,rounds:2},{n:5,show:330,drift:.4,rounds:2},{n:5,show:300,drift:.6,rounds:3},{n:6,show:360,drift:.6,rounds:3},{n:7,show:390,drift:.7,rounds:3}];
  let C,bs,nx,ph,t,rd,lives,f,rn,wob;
  const deal=()=>{bs=[];for(let i=0;i<C.n;i++){let x,y,k=0;do{x=50+rn()*260;y=150+rn()*400;k++}while(bs.some(q=>K.d(x,y,q.x,q.y)<84)&&k<80);bs.push({x,y,n:i+1,c:CL[i%8],p:0,a:rn()*7})}nx=1;ph='show';t=0};
  const G={levels:LV.length,emojis:'🎈🔢✨⭐',
@@ -203,15 +203,15 @@ const G=(()=>{const CL=['#ff5a7a','#ffb02a','#5ac8ff','#7ad05a','#b07aff','#ff7a
   step(){if(S.done)return;f++;t++;if(K.bot())G.bot();if(ph==='show'&&t>C.show){ph='go';t=0}
    if(ph==='go'&&C.drift)for(const b of bs){b.a+=.01;b.x+=Math.cos(b.a)*C.drift;b.y+=Math.sin(b.a*1.3)*C.drift;if(b.x<44||b.x>316)b.a=Math.PI-b.a;b.x=K.cl(b.x,44,316);b.y=K.cl(b.y,140,560)}
    if(ph==='next'&&t>50){rd++;if(rd>=C.rounds)return S.win(lives);deal()}},
-  down(x,y){if(S.done||ph!=='go')return;for(const b of bs)if(!b.p&&K.d(x,y,b.x,b.y)<36){if(b.n===nx){b.p=1;nx++;S.sfx(400+nx*80,.12,'triangle',.15);S.burst(b.x,b.y,16,[b.c,'#fff']);if(nx>C.n){ph='next';t=0;S.toast('Parade complete!',900)}}else{wob=b;b.w=20;lives--;S.noise(.2,.1,0,300);if(lives<=0)S.fail('Oops, mixed-up order. Try again!');else S.toast('Not that one — find '+nx+'!',900)}return}},
+  down(x,y){if(S.done||ph!=='go')return;for(const b of bs)if(!b.p&&K.d(x,y,b.x,b.y)<36){if(b.n===nx){b.p=1;nx++;S.sfx(400+nx*80,.12,'triangle',.15);S.burst(b.x,b.y,16,[b.c,'#fff']);if(nx>C.n){ph='next';t=0;S.toast('Parade complete!',900)}}else{wob=b;b.w=20;lives--;S.noise(.2,.1,0,300);if(lives<=0)S.fail('Oops, mixed-up order. Try again!');else S.toast('Not that one — try again!',900)}return}},
   bot(){if(ph==='go'&&t%24===12){const b=bs.find(b=>b.n===nx);G.down(b.x,b.y)}},
   tut(lv){if(lv===0)return{id:'a',text:'Remember the numbers! When they hide, <b>tap</b> the balloons in order: 1, 2, 3 🎈',path:[[180,330]],dur:1200};if(lv===2)return{id:'b',text:'Now the balloons float around after hiding — keep your eyes on them!',path:[[180,330]],dur:1000}},
-  draw(c){K.clouds(5,60,.7);if(ph==='go'||ph==='next')K.goal(G.goal().x,G.goal().y,38);
+  draw(c){K.clouds(5,60,.7);
    for(const b of bs){if(b.p)continue;const wx=b.w?Math.sin(b.w--)*5:0,x=b.x+wx;c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(x,b.y+34);c.quadraticCurveTo(x+8,b.y+60,x,b.y+80);c.stroke();
     c.fillStyle=b.c;c.beginPath();c.ellipse(x,b.y,28,34,0,0,7);c.fill();S.circ(x-9,b.y-12,6,'#fff8');
     if(ph==='show')K.txt(b.n,x,b.y+2,30,'#fff');else K.blob(x,b.y+4,1,b.c,{glow:false})}
    if(ph==='show'){const p=1-t/C.show;c.fillStyle='#fff';S.rr(90,590,180*p,10,5);c.fill()}
-   K.hud(ph==='show'?'Remember the order! 👀':'Pop number '+Math.min(nx,C.n)+'   Round '+(rd+1)+'/'+C.rounds+'   '+'💛'.repeat(Math.max(0,lives)),24)}};
+   K.hud(ph==='show'?'Remember the order! 👀':'Your turn!   Round '+(rd+1)+'/'+C.rounds+'   '+'💛'.repeat(Math.max(0,lives)),24)}};
  return G})();
 
 if(!G.keys&&G.goal)G.keys=lv=>{const g=G.goal();return[['goal',g.x,g.y,g.r*2,1]]};
