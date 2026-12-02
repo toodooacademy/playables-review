@@ -721,6 +721,8 @@ window.PG_I18N["zh"] = {
   "game.kitchen-memory-match.desc": "翻开储藏室的卡片，找出相同的食物，先配对，再三张一组。",
   "game.egg-painting-studio.title": "彩蛋彩绘坊",
   "game.egg-painting-studio.desc": "涂上彩色条纹，再盖上圆点、折线和爱心，画出和图片一样的漂亮彩蛋。",
+  "game.heavy-friends.title": "谁更重",
+  "game.heavy-friends.desc": "小伙伴们两个两个玩跷跷板。记住谁更重，然后找出谁最重！",
   "game.magnet-mice.title": "磁铁小老鼠",
   "game.magnet-mice.desc": "在工作台上拖动磁铁，把闪亮的金属小物件吸进盒子里。木头和羽毛不会被吸走。",
   "game.pottery-wheel-pals.title": "陶艺转盘伙伴",

@@ -721,6 +721,8 @@ window.PG_I18N["vi"] = {
   "game.kitchen-memory-match.desc": "Lật các thẻ trong tủ bếp và tìm món ăn giống nhau, từng cặp rồi từng bộ ba.",
   "game.egg-painting-studio.title": "Xưởng Vẽ Trứng",
   "game.egg-painting-studio.desc": "Tô những dải màu và đóng dấu chấm, ziczac, trái tim để vẽ giống quả trứng xinh.",
+  "game.heavy-friends.title": "Bạn Nặng Nhẹ",
+  "game.heavy-friends.desc": "Các bạn thử bập bênh từng đôi một. Nhớ ai nặng hơn, rồi tìm ra ai nặng nhất!",
   "game.magnet-mice.title": "Chuột Nam Châm",
   "game.magnet-mice.desc": "Kéo nam châm trên bàn làm việc để hút các món kim loại sáng bóng vào hộp. Gỗ và lông vũ thì không dính.",
   "game.pottery-wheel-pals.title": "Bạn Bánh Xe Gốm",
