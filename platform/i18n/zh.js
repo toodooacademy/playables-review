@@ -742,5 +742,15 @@ window.PG_I18N["zh"] = {
   "game.tee-ball-time.title": "小小击球时间",
   "game.tee-ball-time.desc": "先停住摆动的箭头，再停住力量点，把球打进朋友的手套里。",
   "game.domino-parade.title": "多米诺大游行",
-  "game.domino-parade.desc": "用合适的积木块补上多米诺路上的空缺，再推倒第一块，让铃铛响起来。"
+  "game.domino-parade.desc": "用合适的积木块补上多米诺路上的空缺，再推倒第一块，让铃铛响起来。",
+  "game.dim-sum-spin-table.title": "点心转转桌",
+  "game.dim-sum-spin-table.desc": "转动圆桌，让正确的蒸笼停在每位饿肚子的客人面前。",
+  "game.spring-roll-wrap.title": "卷春卷",
+  "game.spring-roll-wrap.desc": "放上馅料，把两边折进去再卷紧，和图片里的一模一样。",
+  "game.curry-spice-scale.title": "咖喱香料天平",
+  "game.curry-spice-scale.desc": "往天平上加香料勺，直到两边一样重。",
+  "game.egg-timer-cafe.title": "煮蛋计时小馆",
+  "game.egg-timer-cafe.desc": "把蛋煮成溏心、半熟或全熟，等计时圈到了就捞出来。",
+  "game.sushi-train-station.title": "寿司小火车站",
+  "game.sushi-train-station.desc": "看小小寿司火车开过来，只点客人点的那几盘。"
 };

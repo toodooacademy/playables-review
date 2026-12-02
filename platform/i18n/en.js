@@ -742,5 +742,15 @@ window.PG_I18N["en"] = {
   "game.tee-ball-time.title": "Tee-Ball Time",
   "game.tee-ball-time.desc": "Stop the swinging arrow, then stop the power dot, to hit the ball right into a friend's glove.",
   "game.domino-parade.title": "Domino Parade",
-  "game.domino-parade.desc": "Fill the gaps in the domino path with pieces that match, then push the first domino and ring the bell."
+  "game.domino-parade.desc": "Fill the gaps in the domino path with pieces that match, then push the first domino and ring the bell.",
+  "game.dim-sum-spin-table.title": "Dim Sum Spin Table",
+  "game.dim-sum-spin-table.desc": "Spin the lazy-Susan table and stop the right steamer in front of each hungry guest.",
+  "game.spring-roll-wrap.title": "Spring Roll Wrap",
+  "game.spring-roll-wrap.desc": "Fill the wrapper, fold in the sides and roll it up snug, just like the picture.",
+  "game.curry-spice-scale.title": "Curry Spice Scale",
+  "game.curry-spice-scale.desc": "Add spice scoops to the scale until both sides weigh exactly the same.",
+  "game.egg-timer-cafe.title": "Egg Timer Café",
+  "game.egg-timer-cafe.desc": "Boil eggs soft, medium or hard, and scoop each one out when its ring says it is ready.",
+  "game.sushi-train-station.title": "Sushi Train Station",
+  "game.sushi-train-station.desc": "Watch the little sushi train roll by and tap just the plates your customer ordered."
 };

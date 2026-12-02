@@ -742,5 +742,15 @@ window.PG_I18N["vi"] = {
   "game.tee-ball-time.title": "Giờ Đánh Bóng",
   "game.tee-ball-time.desc": "Dừng mũi tên đang đung đưa, rồi dừng chấm sức mạnh để đánh bóng vào găng tay của bạn.",
   "game.domino-parade.title": "Diễu Hành Domino",
-  "game.domino-parade.desc": "Lấp các khoảng trống trên đường domino bằng mảnh phù hợp, rồi đẩy quân đầu tiên để rung chuông."
+  "game.domino-parade.desc": "Lấp các khoảng trống trên đường domino bằng mảnh phù hợp, rồi đẩy quân đầu tiên để rung chuông.",
+  "game.dim-sum-spin-table.title": "Bàn Xoay Dim Sum",
+  "game.dim-sum-spin-table.desc": "Xoay chiếc bàn tròn và dừng đúng xửng hấp trước mặt từng vị khách đói bụng.",
+  "game.spring-roll-wrap.title": "Cuốn Chả Giò",
+  "game.spring-roll-wrap.desc": "Cho nhân vào bánh tráng, gập hai bên rồi cuộn chặt tay, giống như hình mẫu.",
+  "game.curry-spice-scale.title": "Cân Gia Vị Cà Ri",
+  "game.curry-spice-scale.desc": "Thêm các muỗng gia vị lên cân cho đến khi hai bên nặng bằng nhau.",
+  "game.egg-timer-cafe.title": "Quán Trứng Luộc",
+  "game.egg-timer-cafe.desc": "Luộc trứng lòng đào, vừa hoặc chín kỹ, và vớt từng quả khi vòng hẹn giờ báo xong.",
+  "game.sushi-train-station.title": "Tàu Sushi Chạy Vòng",
+  "game.sushi-train-station.desc": "Ngắm đoàn tàu sushi nhỏ chạy qua và chỉ chạm vào những đĩa mà khách đã gọi."
 };
