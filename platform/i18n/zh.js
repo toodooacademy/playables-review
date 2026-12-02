@@ -752,5 +752,15 @@ window.PG_I18N["zh"] = {
   "game.egg-timer-cafe.title": "煮蛋计时小馆",
   "game.egg-timer-cafe.desc": "把蛋煮成溏心、半熟或全熟，等计时圈到了就捞出来。",
   "game.sushi-train-station.title": "寿司小火车站",
-  "game.sushi-train-station.desc": "看小小寿司火车开过来，只点客人点的那几盘。"
+  "game.sushi-train-station.desc": "看小小寿司火车开过来，只点客人点的那几盘。",
+  "game.cheese-dash.title": "奶酪快跑",
+  "game.cheese-dash.desc": "给小老鼠咪咪指个方向，看她在温馨的房间里飞奔弹跳，把奶酪全部收集起来。",
+  "game.meadow-golf.title": "草地高尔夫",
+  "game.meadow-golf.desc": "在阳光草地球场上推小球，弹过绿篱笆，趁风车转开时穿过去，把球送进洞里。",
+  "game.penguin-ramp.title": "企鹅跳台",
+  "game.penguin-ramp.desc": "调整冰雪跳台的角度，看企鹅皮皮飞出去，稳稳落在漂浮的浮冰上。",
+  "game.trampoline-pals.title": "蹦床小伙伴",
+  "game.trampoline-pals.desc": "把蹦床摆好角度，放下小兔豆豆，看她砰砰弹进野餐篮里。",
+  "game.bunny-bowling.title": "兔兔保龄球",
+  "game.bunny-bowling.desc": "推出小兔的球，让它绕过木桶转弯，把农场球道上的胡萝卜瓶全部撞倒。"
 };

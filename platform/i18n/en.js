@@ -752,5 +752,15 @@ window.PG_I18N["en"] = {
   "game.egg-timer-cafe.title": "Egg Timer Café",
   "game.egg-timer-cafe.desc": "Boil eggs soft, medium or hard, and scoop each one out when its ring says it is ready.",
   "game.sushi-train-station.title": "Sushi Train Station",
-  "game.sushi-train-station.desc": "Watch the little sushi train roll by and tap just the plates your customer ordered."
+  "game.sushi-train-station.desc": "Watch the little sushi train roll by and tap just the plates your customer ordered.",
+  "game.cheese-dash.title": "Cheese Dash",
+  "game.cheese-dash.desc": "Point Mimi the mouse and watch her zoom and bounce around the cozy room to gather every cheese.",
+  "game.meadow-golf.title": "Meadow Golf",
+  "game.meadow-golf.desc": "Roll a little golf ball across a sunny meadow course, bounce off hedges and slip past the windmill to reach the hole.",
+  "game.penguin-ramp.title": "Penguin Ramp",
+  "game.penguin-ramp.desc": "Tilt the ice ramp, then watch Pip the penguin zoom off the jump and land on a floating ice floe.",
+  "game.trampoline-pals.title": "Trampoline Pals",
+  "game.trampoline-pals.desc": "Place a bouncy trampoline just right, then drop Bean the bunny and watch her boing into the picnic basket.",
+  "game.bunny-bowling.title": "Bunny Bowling",
+  "game.bunny-bowling.desc": "Roll Bun's ball, curve it around barrels and tip over every carrot pin at the sunny farm lane."
 };

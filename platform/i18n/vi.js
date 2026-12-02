@@ -752,5 +752,15 @@ window.PG_I18N["vi"] = {
   "game.egg-timer-cafe.title": "Quán Trứng Luộc",
   "game.egg-timer-cafe.desc": "Luộc trứng lòng đào, vừa hoặc chín kỹ, và vớt từng quả khi vòng hẹn giờ báo xong.",
   "game.sushi-train-station.title": "Tàu Sushi Chạy Vòng",
-  "game.sushi-train-station.desc": "Ngắm đoàn tàu sushi nhỏ chạy qua và chỉ chạm vào những đĩa mà khách đã gọi."
+  "game.sushi-train-station.desc": "Ngắm đoàn tàu sushi nhỏ chạy qua và chỉ chạm vào những đĩa mà khách đã gọi.",
+  "game.cheese-dash.title": "Chạy Đua Phô Mai",
+  "game.cheese-dash.desc": "Chỉ hướng cho chuột Mimi rồi xem bạn ấy lao đi, nảy quanh căn phòng ấm cúng để gom hết phô mai.",
+  "game.meadow-golf.title": "Gôn Đồng Cỏ",
+  "game.meadow-golf.desc": "Lăn quả bóng gôn nhỏ qua sân cỏ đầy nắng, nảy khỏi hàng rào và lách qua cối xay gió để vào lỗ.",
+  "game.penguin-ramp.title": "Dốc Chim Cánh Cụt",
+  "game.penguin-ramp.desc": "Nghiêng dốc băng rồi xem chim cánh cụt Pip lao khỏi dốc và đáp xuống tảng băng trôi.",
+  "game.trampoline-pals.title": "Bạn Nhún Nhảy",
+  "game.trampoline-pals.desc": "Đặt tấm bạt nhún thật khéo, rồi thả thỏ Bean và xem bạn ấy nảy vào giỏ dã ngoại.",
+  "game.bunny-bowling.title": "Thỏ Chơi Bowling",
+  "game.bunny-bowling.desc": "Lăn bóng của thỏ Bun, làm bóng cong quanh các thùng gỗ và làm đổ hết những cây cà rốt ở sân trang trại."
 };
