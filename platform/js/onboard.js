@@ -13,6 +13,44 @@ window.PGOnboard = (function () {
   var KID = ['welcome', 'name', 'age', 'likes', 'enjoy'];
   var ob = { on: false, step: 'welcome', mode: 'first', back: '#/home', draft: null, msg: '', err: '', busy: false, authTab: 'up', gate: null, after: 'plan' };
 
+
+  /* Kellen, a girl, is the mascot on the intro Welcome and Enjoy cards only.
+     The Puzzle Galaxy header still uses the platform brandmark (unchanged). */
+  function kellen() {
+    return '<svg viewBox="0 0 200 240" aria-hidden="true">' +
+      '<defs><linearGradient id="klHair" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0" stop-color="#ffb3c7"/><stop offset="1" stop-color="#ef6f98"/></linearGradient>' +
+      '<linearGradient id="klHairDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6f98"/><stop offset="1" stop-color="#d94a7a"/></linearGradient>' +
+      '<linearGradient id="klSkin" x1="30%" y1="10%" x2="70%" y2="100%"><stop offset="0" stop-color="#ffe7d8"/><stop offset="1" stop-color="#ffcbb0"/></linearGradient>' +
+      '<linearGradient id="klDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b8ff"/><stop offset="1" stop-color="#8e6fe8"/></linearGradient></defs>' +
+      '<ellipse cx="100" cy="228" rx="46" ry="7" fill="#2e3250" opacity=".12"/>' +
+      '<ellipse cx="40" cy="108" rx="18" ry="34" fill="url(#klHairDark)" transform="rotate(22 40 108)"/>' +
+      '<circle cx="48" cy="74" r="13" fill="#8e6fe8"/><circle cx="48" cy="74" r="7" fill="#ffc93c"/>' +
+      '<ellipse cx="160" cy="108" rx="18" ry="34" fill="url(#klHairDark)" transform="rotate(-22 160 108)"/>' +
+      '<circle cx="152" cy="74" r="13" fill="#8e6fe8"/><circle cx="152" cy="74" r="7" fill="#ffc93c"/>' +
+      '<ellipse cx="100" cy="102" rx="56" ry="60" fill="url(#klHair)"/>' +
+      '<path d="M74 164 Q52 176 50 202" stroke="#ffcbb0" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+      '<path d="M126 164 Q154 148 164 118" stroke="#ffcbb0" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="164" cy="110" r="9" fill="#ffcbb0"/><circle cx="170" cy="104" r="3.2" fill="#ffcbb0"/>' +
+      '<path d="M78 156 C92 148 108 148 122 156 L140 208 C118 220 82 220 60 208 Z" fill="url(#klDress)"/>' +
+      '<ellipse cx="76" cy="162" rx="12" ry="8" fill="#9b82ff"/><ellipse cx="124" cy="162" rx="12" ry="8" fill="#9b82ff"/>' +
+      '<path d="M86 206 L82 222" stroke="#ffcbb0" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+      '<path d="M114 206 L118 222" stroke="#ffcbb0" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="78" cy="226" rx="13" ry="6.5" fill="#7c5cf0"/><ellipse cx="122" cy="226" rx="13" ry="6.5" fill="#7c5cf0"/>' +
+      '<path d="M90 140 L110 140 L108 158 Q100 164 92 158 Z" fill="#ffcbb0"/>' +
+      '<circle cx="100" cy="96" r="46" fill="url(#klSkin)"/>' +
+      '<path d="M55 88 Q58 50 100 48 Q142 50 145 88 Q132 64 112 62 Q100 78 88 62 Q68 64 55 88 Z" fill="url(#klHair)"/>' +
+      '<path d="M56 62 l3.5 8.5 9 1-7 6.5 2 9-7.5-4.5-7.5 4.5 2-9-7-6.5 9-1z" fill="#ffc93c" stroke="#f2a20c" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M78 96 q9 -11 18 0" stroke="#24305e" stroke-width="4.8" fill="none" stroke-linecap="round"/>' +
+      '<path d="M104 96 q9 -11 18 0" stroke="#24305e" stroke-width="4.8" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="70" cy="112" rx="9" ry="5.5" fill="#ff8fb1" opacity=".75"/><ellipse cx="130" cy="112" rx="9" ry="5.5" fill="#ff8fb1" opacity=".75"/>' +
+      '<path d="M86 114 q14 16 28 0" stroke="#24305e" stroke-width="4.2" fill="#ff6f91" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M100 180 l3 7 7.5 1-5.5 5 1.5 7.5-6.5-4-6.5 4 1.5-7.5-5.5-5 7.5-1z" fill="#ffc93c" stroke="#f2a20c" stroke-width="1" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+  function kellenFig(extra) {
+    return '<div class="ob-mascot ob-kellen' + (extra ? ' ' + extra : '') + '">' + kellen() + '<span class="ob-orbit" aria-hidden="true">✦</span></div>';
+  }
+
   /* ---------- helpers ---------- */
   function t(k, v) { return H.t(k, v); }
   function T(k, v) { return H.esc(H.t(k, v)); }
@@ -117,7 +155,7 @@ window.PGOnboard = (function () {
   function msgs() { return (ob.err ? '<div class="ob-err" role="alert">' + T(ob.err) + '</div>' : '') + (ob.msg ? '<div class="ob-msg" role="status">' + T(ob.msg) + '</div>' : ''); }
 
   function vWelcome() {
-    return frame('<div class="ob-mascot">' + H.mascot('mascot', 'cheer') + '</div>' + '<h1>' + T('ob.welcome.t') + '</h1><p class="ob-sub">' + T('ob.welcome.s') + '</p>' +
+    return frame(kellenFig() + '<h1 class="ob-hello">' + T('ob.welcome.t') + '</h1><p class="ob-sub ob-hello-s">' + T('ob.welcome.s') + '</p>' +
       '<button class="btn go ob-big" data-ob="go" data-to="name">' + T('ob.welcome.go') + ' ▶</button>', 'c-lavender ob-hero');
   }
   function vName() {
@@ -142,7 +180,7 @@ window.PGOnboard = (function () {
   function vEnjoy() {
     var conf = ''; for (var i = 0; i < 28; i++) conf += '<i style="left:' + ((i * 41) % 100) + '%;background:' + ['#ef6f98', '#4c8df0', '#3fb98a', '#f2913a', '#8e6fe8', '#f6b81a'][i % 6] + ';animation-delay:' + (i % 7 * .18).toFixed(2) + 's;--dx:' + ((i % 5) - 2) * 18 + 'px"></i>';
     var picks = ob.draft.likes.map(function (id) { var c = R.collections.find(function (x) { return x.id === id; }); return c ? '<span class="tag c-' + c.color + '">' + c.icon + ' ' + T('coll.' + id + '.name') + '</span>' : ''; }).join('');
-    return frame('<div class="ob-confetti" aria-hidden="true">' + conf + '</div>' + '<div class="ob-mascot ob-jump">' + H.mascot('mascot', 'cheer') + '</div>' + '<h1 class="ob-yay">' + T('ob.enjoy.t', { name: ob.draft.name }) + '</h1><p class="ob-sub">' + T('ob.enjoy.s') + '</p>' +
+    return frame('<div class="ob-confetti" aria-hidden="true">' + conf + '</div>' + kellenFig('ob-jump') + '<h1 class="ob-yay">' + T('ob.enjoy.t', { name: ob.draft.name }) + '</h1><p class="ob-sub">' + T('ob.enjoy.s') + '</p>' +
       (picks ? '<div class="ob-picks">' + picks + '</div>' : '') +
       '<div class="ob-acts"><button class="btn go ob-big" data-ob="enjoyed">' + T('ob.enjoy.go') + ' 🎉</button></div>', 'c-orange ob-hero');
   }

@@ -76,3 +76,12 @@
 @media (min-width:700px){.ob-chips{grid-template-columns:repeat(3,1fr)}.ob-plans{grid-template-columns:1fr 1fr}.ob-ages{grid-template-columns:repeat(7,1fr);max-width:520px}}
 @media (prefers-reduced-motion:reduce){.ob *,.ob{animation:none!important;transition:none!important}}
 .btn.ob-danger{background:#d9486f;box-shadow:0 4px 0 #9e2f4e}
+
+/* Kellen (girl) on the Welcome and Enjoy cards */
+.ob-hello{line-height:1.15}
+.ob-hello-s{white-space:pre-line;max-width:16.5em;margin-left:auto;margin-right:auto}
+.ob-kellen{position:relative;width:180px;max-width:58vw}
+.ob-kellen svg{overflow:visible}
+.ob-orbit{position:absolute;left:50%;top:38%;width:0;height:0;color:#f6b81a;font-size:18px;pointer-events:none;animation:obOrbit 6s linear infinite}
+.ob-orbit:before{content:"✦";position:absolute;left:86px;top:-8px;text-shadow:0 0 8px #ffe39a}
+@keyframes obOrbit{to{transform:rotate(360deg)}}
