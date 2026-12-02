@@ -762,5 +762,15 @@ window.PG_I18N["vi"] = {
   "game.trampoline-pals.title": "Bạn Nhún Nhảy",
   "game.trampoline-pals.desc": "Đặt tấm bạt nhún thật khéo, rồi thả thỏ Bean và xem bạn ấy nảy vào giỏ dã ngoại.",
   "game.bunny-bowling.title": "Thỏ Chơi Bowling",
-  "game.bunny-bowling.desc": "Lăn bóng của thỏ Bun, làm bóng cong quanh các thùng gỗ và làm đổ hết những cây cà rốt ở sân trang trại."
+  "game.bunny-bowling.desc": "Lăn bóng của thỏ Bun, làm bóng cong quanh các thùng gỗ và làm đổ hết những cây cà rốt ở sân trang trại.",
+  "game.fair-share-cakes.title": "Chia Bánh Công Bằng",
+  "game.fair-share-cakes.desc": "Cắt bánh thành những miếng bằng nhau để mỗi bạn nhận được phần y hệt.",
+  "game.bubble-tea-pearls.title": "Trân Châu Trà Sữa",
+  "game.bubble-tea-pearls.desc": "Múc đúng số trân châu đang nổi vào từng ly trà sữa được gọi.",
+  "game.animal-cafe-orders.title": "Quán Cà Phê Thú Cưng",
+  "game.animal-cafe-orders.desc": "Đọc món của từng bạn thú và kéo đúng đồ ăn đến cho từng bạn đang đói.",
+  "game.recipe-step-puzzle.title": "Xếp Các Bước Nấu Ăn",
+  "game.recipe-step-puzzle.desc": "Xếp các bước nấu ăn theo đúng thứ tự, từ lần khuấy đầu đến miếng ăn cuối.",
+  "game.spice-rack-sort.title": "Xếp Giá Gia Vị",
+  "game.spice-rack-sort.desc": "Đổi chỗ các hũ gia vị cho đến khi mỗi kệ xếp từ nhỏ đến lớn hoặc theo màu cầu vồng."
 };

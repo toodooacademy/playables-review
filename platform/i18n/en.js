@@ -762,5 +762,15 @@ window.PG_I18N["en"] = {
   "game.trampoline-pals.title": "Trampoline Pals",
   "game.trampoline-pals.desc": "Place a bouncy trampoline just right, then drop Bean the bunny and watch her boing into the picnic basket.",
   "game.bunny-bowling.title": "Bunny Bowling",
-  "game.bunny-bowling.desc": "Roll Bun's ball, curve it around barrels and tip over every carrot pin at the sunny farm lane."
+  "game.bunny-bowling.desc": "Roll Bun's ball, curve it around barrels and tip over every carrot pin at the sunny farm lane.",
+  "game.fair-share-cakes.title": "Fair Share Cakes",
+  "game.fair-share-cakes.desc": "Cut the cake into equal slices so every friend gets exactly the same.",
+  "game.bubble-tea-pearls.title": "Bubble Tea Pearls",
+  "game.bubble-tea-pearls.desc": "Scoop exactly the right number of floating tapioca pearls into every bubble tea order.",
+  "game.animal-cafe-orders.title": "Animal Café Orders",
+  "game.animal-cafe-orders.desc": "Read each animal's order and drag the right food over to every hungry friend.",
+  "game.recipe-step-puzzle.title": "Recipe Step Puzzle",
+  "game.recipe-step-puzzle.desc": "Put the cooking steps in the right order, from the first stir to the last bite.",
+  "game.spice-rack-sort.title": "Spice Rack Sort",
+  "game.spice-rack-sort.desc": "Swap the spice jars until every shelf is lined up from small to big or in rainbow order."
 };

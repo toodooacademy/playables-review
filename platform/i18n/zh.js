@@ -762,5 +762,15 @@ window.PG_I18N["zh"] = {
   "game.trampoline-pals.title": "蹦床小伙伴",
   "game.trampoline-pals.desc": "把蹦床摆好角度，放下小兔豆豆，看她砰砰弹进野餐篮里。",
   "game.bunny-bowling.title": "兔兔保龄球",
-  "game.bunny-bowling.desc": "推出小兔的球，让它绕过木桶转弯，把农场球道上的胡萝卜瓶全部撞倒。"
+  "game.bunny-bowling.desc": "推出小兔的球，让它绕过木桶转弯，把农场球道上的胡萝卜瓶全部撞倒。",
+  "game.fair-share-cakes.title": "公平分蛋糕",
+  "game.fair-share-cakes.desc": "把蛋糕切成一样大的几块，让每个朋友分到的都一样多。",
+  "game.bubble-tea-pearls.title": "珍珠奶茶",
+  "game.bubble-tea-pearls.desc": "把飘来飘去的珍珠舀进每杯奶茶里，数量要刚刚好。",
+  "game.animal-cafe-orders.title": "动物咖啡馆",
+  "game.animal-cafe-orders.desc": "看懂每只小动物点的东西，把对的食物拖给饿肚子的朋友。",
+  "game.recipe-step-puzzle.title": "食谱步骤拼拼乐",
+  "game.recipe-step-puzzle.desc": "把烹饪步骤排成正确的顺序，从第一下搅拌到最后一口。",
+  "game.spice-rack-sort.title": "香料架整理",
+  "game.spice-rack-sort.desc": "交换香料瓶的位置，让每层架子从小到大或按彩虹顺序排好。"
 };
