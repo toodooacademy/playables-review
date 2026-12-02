@@ -782,5 +782,15 @@ window.PG_I18N["en"] = {
   "game.rubber-band-racer.title": "Band Racer",
   "game.rubber-band-racer.desc": "Pull back the rubber band, let the little car zoom over hills and ramps and stop right on the flag mat.",
   "game.balloon-zoom.title": "Balloon Zoom",
-  "game.balloon-zoom.desc": "Hold to blow up a balloon, then let go and zoom along the string to ring the bell at the end."
+  "game.balloon-zoom.desc": "Hold to blow up a balloon, then let go and zoom along the string to ring the bell at the end.",
+  "game.beach-skee-ball.title": "Beach Skee-Ball",
+  "game.beach-skee-ball.desc": "Slide a beach ball up the ramp and send it flying into every glowing cup on the sunny seaside board.",
+  "game.zip-line-koala.title": "Zip-Line Koala",
+  "game.zip-line-koala.desc": "Move the end of the zip line so Kiki the koala zooms past every tasty leaf and avoids the bushes.",
+  "game.carousel-fling.title": "Carousel Fling",
+  "game.carousel-fling.desc": "Tap at just the right moment to send each puppy flying off the spinning carousel into its picnic basket.",
+  "game.pancake-flip.title": "Pancake Flip",
+  "game.pancake-flip.desc": "Pull back and flick the pan so each pancake does a twirl in the air and lands golden side up on the plate.",
+  "game.free-kick-fox.title": "Free-Kick Fox",
+  "game.free-kick-fox.desc": "Pull back to aim, pick a curl, and bend the ball around the fluffy sheep wall into the goal."
 };

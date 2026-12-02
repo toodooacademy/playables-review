@@ -782,5 +782,15 @@ window.PG_I18N["zh"] = {
   "game.rubber-band-racer.title": "橡皮筋小赛车",
   "game.rubber-band-racer.desc": "向后拉橡皮筋，让小汽车冲过山坡和跳台，稳稳停在小旗垫子上。",
   "game.balloon-zoom.title": "气球火箭",
-  "game.balloon-zoom.desc": "按住给气球吹气，松手后沿着绳子飞过去，敲响尽头的小铃铛。"
+  "game.balloon-zoom.desc": "按住给气球吹气，松手后沿着绳子飞过去，敲响尽头的小铃铛。",
+  "game.beach-skee-ball.title": "海滩投球机",
+  "game.beach-skee-ball.desc": "把沙滩球推上斜坡，让它飞进阳光海边球盘上每一个发光的杯子里。",
+  "game.zip-line-koala.title": "考拉滑索",
+  "game.zip-line-koala.desc": "移动滑索的终点，让考拉琪琪滑过每一片美味的叶子，并绕开灌木丛。",
+  "game.carousel-fling.title": "旋转木马抛抛",
+  "game.carousel-fling.desc": "在恰当的时刻点一下，让小狗从旋转木马上飞出去，落进自己的野餐篮里。",
+  "game.pancake-flip.title": "翻转煎饼",
+  "game.pancake-flip.desc": "向后拉再一弹，让每张煎饼在空中转个圈，金黄的一面朝上落到盘子里。",
+  "game.free-kick-fox.title": "狐狸任意球",
+  "game.free-kick-fox.desc": "向后拉来瞄准，选好弧度，把球绕过毛茸茸的绵羊墙踢进球门。"
 };

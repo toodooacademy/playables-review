@@ -782,5 +782,15 @@ window.PG_I18N["vi"] = {
   "game.rubber-band-racer.title": "Xe Dây Thun",
   "game.rubber-band-racer.desc": "Kéo dây thun ra sau, cho chiếc xe nhỏ lao qua đồi và dốc rồi dừng đúng trên tấm cờ.",
   "game.balloon-zoom.title": "Bóng Bay Vút",
-  "game.balloon-zoom.desc": "Giữ để thổi bóng bay, rồi thả ra để bóng vút dọc sợi dây và rung chiếc chuông ở cuối."
+  "game.balloon-zoom.desc": "Giữ để thổi bóng bay, rồi thả ra để bóng vút dọc sợi dây và rung chiếc chuông ở cuối.",
+  "game.beach-skee-ball.title": "Bóng Bãi Biển Ném Cốc",
+  "game.beach-skee-ball.desc": "Lăn quả bóng bãi biển lên dốc rồi bay thẳng vào từng chiếc cốc sáng trên bảng bờ biển đầy nắng.",
+  "game.zip-line-koala.title": "Koala Đu Dây Trượt",
+  "game.zip-line-koala.desc": "Di chuyển đầu dây trượt để chú koala Kiki lướt qua mọi chiếc lá ngon và tránh những bụi cây.",
+  "game.carousel-fling.title": "Vòng Quay Tung Cún",
+  "game.carousel-fling.desc": "Chạm đúng lúc để chú cún bay khỏi vòng quay ngựa gỗ và rơi vào giỏ dã ngoại của mình.",
+  "game.pancake-flip.title": "Lật Bánh Kếp",
+  "game.pancake-flip.desc": "Kéo lùi và búng chảo để mỗi chiếc bánh kếp xoay một vòng trên không rồi rơi xuống đĩa với mặt vàng ươm hướng lên.",
+  "game.free-kick-fox.title": "Cáo Sút Phạt",
+  "game.free-kick-fox.desc": "Kéo lùi để ngắm, chọn độ cong và sút quả bóng vòng qua hàng rào cừu xù vào khung thành."
 };
