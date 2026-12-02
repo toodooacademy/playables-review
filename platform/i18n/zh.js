@@ -592,5 +592,15 @@ window.PG_I18N["zh"] = {
   "game.yarn-pals.title": "毛线小猫",
   "game.yarn-pals.desc": "把每团毛线拉到同色小猫那里。毛线不能交叉，每个格子都要铺满。",
   "game.bee-sums.title": "蜜蜂凑数",
-  "game.bee-sums.desc": "把相邻的蜂巢格分组，让每组加起来等于蜜罐上的数字。"
+  "game.bee-sums.desc": "把相邻的蜂巢格分组，让每组加起来等于蜜罐上的数字。",
+  "game.bead-patterns.title": "串珠图案",
+  "game.bead-patterns.desc": "找出项链上的规律，把下一颗珠子放进每个空位。",
+  "game.picture-slide.title": "滑动拼图",
+  "game.picture-slide.desc": "把图块滑进空位，拼回完整的图画。",
+  "game.piggy-pay.title": "小猪付钱",
+  "game.piggy-pay.desc": "从钱包里挑硬币，刚好付清价钱，硬币越少越好。",
+  "game.clock-cafe.title": "时钟咖啡馆",
+  "game.clock-cafe.desc": "转动时钟指针，指出每位客人想喝茶的时间。",
+  "game.shelf-sort.title": "整理书架",
+  "game.shelf-sort.desc": "交换相邻的书，把书架摆整齐。交换越少，星星越多。"
 };

@@ -592,5 +592,15 @@ window.PG_I18N["vi"] = {
   "game.yarn-pals.title": "Bạn Mèo Cuộn Len",
   "game.yarn-pals.desc": "Kéo sợi len từ mỗi cuộn đến chú mèo cùng màu. Sợi len không được cắt nhau và phải phủ kín mọi ô.",
   "game.bee-sums.title": "Ong Tính Tổng",
-  "game.bee-sums.desc": "Gom các ô tổ ong cạnh nhau thành nhóm sao cho mỗi nhóm cộng lại bằng số trên hũ mật."
+  "game.bee-sums.desc": "Gom các ô tổ ong cạnh nhau thành nhóm sao cho mỗi nhóm cộng lại bằng số trên hũ mật.",
+  "game.bead-patterns.title": "Mẫu Hạt Vòng",
+  "game.bead-patterns.desc": "Tìm quy luật trên chiếc vòng và điền hạt tiếp theo vào mỗi chỗ trống.",
+  "game.picture-slide.title": "Trượt Ghép Tranh",
+  "game.picture-slide.desc": "Trượt các mảnh vào ô trống để ghép lại bức tranh.",
+  "game.piggy-pay.title": "Heo Con Trả Tiền",
+  "game.piggy-pay.desc": "Chọn đồng xu trong ví để trả đúng giá, dùng càng ít xu càng tốt.",
+  "game.clock-cafe.title": "Quán Cà Phê Đồng Hồ",
+  "game.clock-cafe.desc": "Xoay kim đồng hồ để chỉ đúng giờ mỗi vị khách muốn uống trà.",
+  "game.shelf-sort.title": "Xếp Sách Lên Kệ",
+  "game.shelf-sort.desc": "Đổi chỗ các cuốn sách cạnh nhau để xếp kệ cho gọn. Ít lần đổi hơn thì được nhiều sao hơn."
 };

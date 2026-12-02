@@ -592,5 +592,15 @@ window.PG_I18N["en"] = {
   "game.yarn-pals.title": "Yarn Pals",
   "game.yarn-pals.desc": "Drag yarn from each ball to its kitten. Yarn can't cross, and every square needs yarn.",
   "game.bee-sums.title": "Bee Sums",
-  "game.bee-sums.desc": "Group touching honeycomb cells so each group adds up to the jar number."
+  "game.bee-sums.desc": "Group touching honeycomb cells so each group adds up to the jar number.",
+  "game.bead-patterns.title": "Bead Patterns",
+  "game.bead-patterns.desc": "Spot the pattern on the necklace and fill each empty spot with the bead that comes next.",
+  "game.picture-slide.title": "Picture Slide",
+  "game.picture-slide.desc": "Slide the tiles into the empty space to put the picture back together.",
+  "game.piggy-pay.title": "Piggy Pay",
+  "game.piggy-pay.desc": "Pick coins from your purse to pay the exact price using as few coins as you can.",
+  "game.clock-cafe.title": "Clock Cafe",
+  "game.clock-cafe.desc": "Turn the clock hands to show the time each guest wants their tea.",
+  "game.shelf-sort.title": "Shelf Sort",
+  "game.shelf-sort.desc": "Swap neighbor books to put the shelf in order. Fewer swaps earn more stars."
 };
