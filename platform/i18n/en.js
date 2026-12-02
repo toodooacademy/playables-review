@@ -602,5 +602,15 @@ window.PG_I18N["en"] = {
   "game.clock-cafe.title": "Clock Cafe",
   "game.clock-cafe.desc": "Turn the clock hands to show the time each guest wants their tea.",
   "game.shelf-sort.title": "Shelf Sort",
-  "game.shelf-sort.desc": "Swap neighbor books to put the shelf in order. Fewer swaps earn more stars."
+  "game.shelf-sort.desc": "Swap neighbor books to put the shelf in order. Fewer swaps earn more stars.",
+  "game.windmill-spin.title": "Windmill Spin",
+  "game.windmill-spin.desc": "Tap a windmill and its roped friends spin too. Get every red blade pointing up.",
+  "game.rainbow-rings.title": "Rainbow Rings",
+  "game.rainbow-rings.desc": "Turn the rings until the gems line up in colorful rays from the middle.",
+  "game.fruit-scales.title": "Fruit Scales",
+  "game.fruit-scales.desc": "Use the balanced clue scales to find what each fruit weighs, then balance the big scale.",
+  "game.key-quest.title": "Key Quest",
+  "game.key-quest.desc": "Walk the fox along the forest paths, collect keys, open matching locks and find the treasure.",
+  "game.firefly-gates.title": "Firefly Gates",
+  "game.firefly-gates.desc": "Tap jars to free fireflies and send their light through the gates to the lantern."
 };

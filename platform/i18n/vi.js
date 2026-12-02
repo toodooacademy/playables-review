@@ -602,5 +602,15 @@ window.PG_I18N["vi"] = {
   "game.clock-cafe.title": "Quán Cà Phê Đồng Hồ",
   "game.clock-cafe.desc": "Xoay kim đồng hồ để chỉ đúng giờ mỗi vị khách muốn uống trà.",
   "game.shelf-sort.title": "Xếp Sách Lên Kệ",
-  "game.shelf-sort.desc": "Đổi chỗ các cuốn sách cạnh nhau để xếp kệ cho gọn. Ít lần đổi hơn thì được nhiều sao hơn."
+  "game.shelf-sort.desc": "Đổi chỗ các cuốn sách cạnh nhau để xếp kệ cho gọn. Ít lần đổi hơn thì được nhiều sao hơn.",
+  "game.windmill-spin.title": "Cối Xay Gió Xoay",
+  "game.windmill-spin.desc": "Chạm vào một cối xay gió thì các cối nối dây cũng xoay theo. Đưa mọi cánh đỏ hướng lên trên.",
+  "game.rainbow-rings.title": "Vòng Cầu Vồng",
+  "game.rainbow-rings.desc": "Xoay các vòng cho các viên ngọc xếp thành tia màu từ tâm.",
+  "game.fruit-scales.title": "Cân Trái Cây",
+  "game.fruit-scales.desc": "Dùng các cân gợi ý đang cân bằng để biết mỗi loại trái cây nặng bao nhiêu, rồi làm cân lớn thăng bằng.",
+  "game.key-quest.title": "Hành Trình Chìa Khóa",
+  "game.key-quest.desc": "Dẫn chú cáo đi theo đường rừng, nhặt chìa khóa, mở ổ khóa cùng màu và tìm kho báu.",
+  "game.firefly-gates.title": "Cổng Đom Đóm",
+  "game.firefly-gates.desc": "Chạm vào các lọ để thả đom đóm và đưa ánh sáng qua các cổng tới chiếc đèn lồng."
 };

@@ -602,5 +602,15 @@ window.PG_I18N["zh"] = {
   "game.clock-cafe.title": "时钟咖啡馆",
   "game.clock-cafe.desc": "转动时钟指针，指出每位客人想喝茶的时间。",
   "game.shelf-sort.title": "整理书架",
-  "game.shelf-sort.desc": "交换相邻的书，把书架摆整齐。交换越少，星星越多。"
+  "game.shelf-sort.desc": "交换相邻的书，把书架摆整齐。交换越少，星星越多。",
+  "game.windmill-spin.title": "风车转转",
+  "game.windmill-spin.desc": "点一下风车，用绳子连着的风车也会转。让每个红叶片都朝上。",
+  "game.rainbow-rings.title": "彩虹圆环",
+  "game.rainbow-rings.desc": "转动圆环，让宝石从中心排成一条条同色的光线。",
+  "game.fruit-scales.title": "水果天平",
+  "game.fruit-scales.desc": "利用已经平衡的线索天平，算出每种水果的重量，再让大天平平衡。",
+  "game.key-quest.title": "钥匙探险",
+  "game.key-quest.desc": "带小狐狸走过森林小路，捡钥匙、开同色的锁，找到宝藏。",
+  "game.firefly-gates.title": "萤火虫之门",
+  "game.firefly-gates.desc": "点开罐子放出萤火虫，让光穿过一道道门，点亮灯笼。"
 };
