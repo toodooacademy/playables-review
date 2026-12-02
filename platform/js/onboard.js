@@ -59,6 +59,8 @@ window.PGOnboard = (function () {
     recover: function (email) { return api('recover' + (CFG.resetRedirect ? '?redirect_to=' + encodeURIComponent(CFG.resetRedirect) : ''), { body: { email: email } }); },
     setPassword: function (token, pw) { return api('user', { method: 'PUT', token: token, body: { password: pw } }); },
     setPlan: function (plan) { return freshToken().then(function (tok) { return api('user', { method: 'PUT', token: tok, body: { data: { plan: plan } } }); }); },
+    /* Account deletion (App Store rule 5.1.1(v)): calls the SQL function public.delete_user() (see RELEASE_STATUS.md). */
+    deleteAccount: function () { return freshToken().then(function (tok) { return fetch(CFG.url.replace(/\/$/, '') + '/rest/v1/rpc/delete_user', { method: 'POST', headers: { 'apikey': CFG.anonKey, 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{}' }).then(function (r) { if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; } }, function () { var e = new Error('network'); e.net = true; throw e; }); }); },
     signOut: function () { var p = parent(); setParent(null); if (p && p.access_token && configured()) api('logout', { token: p.access_token }).catch(function () {}); }
   };
 
@@ -189,7 +191,12 @@ window.PGOnboard = (function () {
         '<button class="btn ob-wide" data-ob="plan" data-plan="premium"' + (ob.busy ? ' disabled' : '') + '>' + T('plan.pickP') + '</button></div></div>' +
       '<p class="ob-fine">' + T('plan.tbd') + '</p>' + msgs(), 'c-orange ob-planc');
   }
-  var VIEWS = { welcome: vWelcome, name: vName, age: vAge, likes: vLikes, enjoy: vEnjoy, grown: vGrown, gate: vGate, auth: vAuth, forgot: vForgot, reset: vReset, plan: vPlan };
+  function vDelete() {
+    var p = parent() || {};
+    return frame('<div class="ob-ico">🗑️</div><h1>' + T('del.t') + '</h1><p class="ob-sub">' + T('del.s', { email: p.email || '' }) + '</p>' + msgs() +
+      '<div class="ob-acts ob-col"><button class="btn ob-big ob-danger" data-ob="delete"' + (ob.busy ? ' disabled' : '') + '>' + T(ob.busy ? 'par.busy' : 'del.yes') + '</button><button class="btn soft ob-big" data-ob="finish">' + T('btn.cancel') + '</button></div>', 'c-pink');
+  }
+  var VIEWS = { welcome: vWelcome, name: vName, age: vAge, likes: vLikes, enjoy: vEnjoy, grown: vGrown, gate: vGate, auth: vAuth, forgot: vForgot, reset: vReset, plan: vPlan, del: vDelete };
   function paint() {
     H.app.innerHTML = (VIEWS[ob.step] || vWelcome)();
     document.title = t('app.name');
@@ -259,7 +266,7 @@ window.PGOnboard = (function () {
       case 'key':
         var g = ob.gate;
         if (d.k === 'c') g.typed = g.typed.slice(0, -1);
-        else if (d.k === 'ok') { if (+g.typed === g.ans && g.typed !== '') { ob.gate = null; go(ob.after === 'plan' && parent() ? 'plan' : 'auth'); return; } ob.err = 'gate.wrong'; newGate(); }
+        else if (d.k === 'ok') { if (+g.typed === g.ans && g.typed !== '') { ob.gate = null; go(ob.after === 'del' && parent() ? 'del' : ob.after === 'plan' && parent() ? 'plan' : 'auth'); return; } ob.err = 'gate.wrong'; newGate(); }
         else if (g.typed.length < 3) { g.typed += d.k; ob.err = ''; }
         paint(); break;
       case 'plan':
@@ -271,6 +278,12 @@ window.PGOnboard = (function () {
           var done = function () { ob.busy = false; if (plan === 'premium' && final !== 'premium') { ob.msg = 'plan.premSoon'; paint(); } else { if (H.chime) H.chime(); finish(); } };
           if (p && configured()) Auth.setPlan(final).then(done, done); else done();
         });
+        break;
+      case 'delete':
+        if (ob.busy) return;
+        ob.busy = true; ob.err = ''; paint();
+        Auth.deleteAccount().then(function () { ob.busy = false; Auth.signOut(); ob.step = 'auth'; ob.authTab = 'up'; ob.msg = 'del.done'; paint(); },
+          function (er) { ob.busy = false; ob.err = er.net ? 'par.err.net' : 'del.err'; paint(); });
         break;
       case 'finish': finish(); break;
     }
@@ -306,7 +319,7 @@ window.PGOnboard = (function () {
         (info ? '<p class="empty" style="margin-top:-6px">' + info + '</p>' : '') +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" data-obset="edit">✏️ ' + T('set.edit') + '</button><button class="btn soft" data-obset="replay">🔁 ' + T('set.replay') + '</button></div>' +
         '<div class="srow" style="margin-top:14px"><div><b>🔒 ' + T('set.parent') + '</b><small>' + (par ? T('set.signedAs', { email: par.email }) + ' · ' + T('set.plan', { plan: t(par.plan === 'premium' ? 'plan.prem' : 'plan.free') }) : T('set.notSigned')) + '</small></div>' +
-        (par ? '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn soft" data-obset="plan">' + T('set.changePlan') + '</button><button class="btn soft" data-obset="signout">' + T('set.signout') + '</button></div>'
+        (par ? '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn soft" data-obset="plan">' + T('set.changePlan') + '</button><button class="btn soft" data-obset="signout">' + T('set.signout') + '</button><button class="btn soft" data-obset="delete">' + T('set.delete') + '</button></div>'
              : '<button class="btn" data-obset="signin">' + T('set.signin') + '</button>') + '</div></div>';
     },
     settingsClick: function (act) {
@@ -314,6 +327,7 @@ window.PGOnboard = (function () {
       else if (act === 'replay') { start('replay', 'welcome'); paint(); }
       else if (act === 'signin') { ob.after = 'auth'; ob.authTab = 'in'; start('edit', 'gate'); paint(); }
       else if (act === 'plan') { ob.after = 'plan'; start('edit', 'gate'); paint(); }
+      else if (act === 'delete') { ob.after = 'del'; start('edit', 'gate'); paint(); }
       else if (act === 'signout') { Auth.signOut(); H.render(); }
     },
     _test: { show: function (step, extra) { if (!ob.draft) start('first'); ob.on = true; Object.assign(ob, extra || {}); ob.step = step; if (step === 'gate' && !ob.gate) newGate(); paint(); }, state: function () { return ob; } }

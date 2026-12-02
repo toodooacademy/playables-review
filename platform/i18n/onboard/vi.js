@@ -86,5 +86,11 @@ Object.assign(window.PG_I18N.vi, {
   "set.changePlan": "Đổi gói",
   "home.forYou": "Chọn riêng cho bạn",
   "home.forYouSub": "Những trò bạn thích",
-  "home.yourPick": "Bạn thích"
+  "home.yourPick": "Bạn thích",
+  "del.t": "Xóa tài khoản phụ huynh?",
+  "del.s": "Thao tác này xóa tài khoản {email} và gói của tài khoản. Trò chơi và tiến độ trên thiết bị này vẫn được giữ.",
+  "del.yes": "Xóa tài khoản",
+  "del.done": "Tài khoản phụ huynh đã được xóa.",
+  "del.err": "Chưa xóa được tài khoản. Vui lòng thử lại hoặc gửi email đến support@toodooacademy.com.",
+  "set.delete": "Xóa tài khoản"
 });

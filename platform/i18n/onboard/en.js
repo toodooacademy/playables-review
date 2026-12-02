@@ -86,5 +86,11 @@ Object.assign(window.PG_I18N.en, {
   "set.changePlan": "Change plan",
   "home.forYou": "Picked for you",
   "home.forYouSub": "Games you like",
-  "home.yourPick": "Your pick"
+  "home.yourPick": "Your pick",
+  "del.t": "Delete parent account?",
+  "del.s": "This deletes the account for {email} and its plan. Games and progress on this device stay.",
+  "del.yes": "Delete account",
+  "del.done": "The parent account is deleted.",
+  "del.err": "We couldn't delete the account. Please try again or email support@toodooacademy.com.",
+  "set.delete": "Delete account"
 });

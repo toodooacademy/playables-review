@@ -75,3 +75,4 @@
 .coll.liked{outline:3px solid var(--c);outline-offset:-3px}
 @media (min-width:700px){.ob-chips{grid-template-columns:repeat(3,1fr)}.ob-plans{grid-template-columns:1fr 1fr}.ob-ages{grid-template-columns:repeat(7,1fr);max-width:520px}}
 @media (prefers-reduced-motion:reduce){.ob *,.ob{animation:none!important;transition:none!important}}
+.btn.ob-danger{background:#d9486f;box-shadow:0 4px 0 #9e2f4e}

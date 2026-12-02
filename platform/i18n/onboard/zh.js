@@ -86,5 +86,11 @@ Object.assign(window.PG_I18N.zh, {
   "set.changePlan": "更改方案",
   "home.forYou": "为你精选",
   "home.forYouSub": "你喜欢的游戏",
-  "home.yourPick": "你喜欢"
+  "home.yourPick": "你喜欢",
+  "del.t": "删除家长账户？",
+  "del.s": "这会删除 {email} 的账户及其方案。这台设备上的游戏和进度会保留。",
+  "del.yes": "删除账户",
+  "del.done": "家长账户已删除。",
+  "del.err": "暂时无法删除账户。请再试一次，或发邮件到 support@toodooacademy.com。",
+  "set.delete": "删除账户"
 });
