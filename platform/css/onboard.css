@@ -1,0 +1,77 @@
+/* Kellen Games intro scenes + parent account (js/onboard.js). Uses the platform's CSS variables. */
+.ob{position:fixed;inset:0;z-index:55;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:14px 16px 28px;
+ background:radial-gradient(circle at 15% 8%,var(--pink-bg),transparent 42%),radial-gradient(circle at 88% 18%,var(--blue-bg),transparent 42%),radial-gradient(circle at 50% 105%,var(--mint-bg),transparent 55%),var(--bg)}
+.ob-sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ob-sky span{position:absolute;color:var(--gold);opacity:.75;animation:twinkle 3.2s ease-in-out infinite}
+.ob-sky .pl{position:absolute;border-radius:50%;opacity:.55;animation:obFloat 9s ease-in-out infinite}
+.ob-sky .p1{width:70px;height:70px;left:-18px;top:62%;background:radial-gradient(circle at 35% 30%,#ffd6e4,#ef6f98)}
+.ob-sky .p2{width:46px;height:46px;right:8%;top:9%;background:radial-gradient(circle at 35% 30%,#d8ecff,#4c8df0);animation-delay:-3s}
+.ob-sky .p3{width:28px;height:28px;right:16%;bottom:7%;background:radial-gradient(circle at 35% 30%,#fff1c2,#f2913a);animation-delay:-6s}
+@keyframes obFloat{50%{transform:translateY(-16px) rotate(8deg)}}
+.ob-top{position:relative;z-index:1;align-self:stretch;display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto;width:100%}
+.ob-dots{position:relative;z-index:1;display:flex;gap:8px;margin:14px 0 4px}
+.ob-dots i{width:10px;height:10px;border-radius:99px;background:var(--line);transition:all .3s}
+.ob-dots i.done{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.ob-dots i.on{width:30px;background:var(--accent)}
+.ob-card{position:relative;z-index:1;width:min(560px,100%);margin:auto 0;padding:26px 22px 22px;text-align:center;border-radius:32px;
+ border-top:8px solid var(--c,var(--accent));animation:obIn .55s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes obIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.ob-card h1{font-size:clamp(28px,7.4vw,38px);line-height:1.12;margin:6px 0 8px;font-weight:900}
+.ob-sub{color:var(--muted);font-weight:800;font-size:18px;margin:0 0 18px;line-height:1.35}
+.ob-ico{font-size:52px;line-height:1;margin-top:4px;animation:bob 3s ease-in-out infinite;display:inline-block}
+.ob-mascot{width:170px;max-width:52vw;margin:-2px auto 0;animation:bob 3.4s ease-in-out infinite}.ob-mascot svg{width:100%;height:auto;display:block}
+.ob-hero{padding-top:18px}
+.btn.ob-big{font-size:20px;padding:16px 26px;border-radius:18px;min-height:58px;min-width:150px}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.ob-wide{width:100%}
+.ob-acts{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:20px;flex-wrap:wrap}
+.ob-acts.ob-col{flex-direction:column;align-items:stretch}
+.ob-back{min-height:58px;font-size:17px;padding:14px 18px;border-radius:18px}
+.ob-input{width:100%;border:3px solid var(--line);background:var(--bg);border-radius:20px;padding:16px 18px;font-size:26px;font-weight:900;text-align:center;outline:none;color:var(--ink);transition:border-color .2s}
+.ob-input:focus{border-color:var(--c,var(--accent))}
+.ob-input.sm{font-size:18px;text-align:left;padding:14px 16px;border-radius:16px}
+.ob-note{margin-top:12px;font-size:15px;font-weight:800;color:var(--muted);background:var(--bg2);border-radius:14px;padding:10px 12px}
+.ob-err{margin-top:12px;color:#c43d67;font-weight:900;font-size:16px}
+.ob-msg{margin-top:12px;font-weight:800;font-size:15px;background:var(--blue-bg);border-radius:14px;padding:10px 12px;text-align:left}
+.ob-ages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:400px;margin:0 auto}
+.ob-age{aspect-ratio:1;border:0;border-radius:24px;font-size:34px;font-weight:900;background:var(--cb);color:var(--ink);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 40%,var(--line));transition:transform .15s,background .2s}
+.ob-age:active{transform:translateY(3px)}
+.ob-age.on{background:var(--c);color:#fff;transform:scale(1.08);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 65%,#000)}
+.ob-chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ob-chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;min-height:104px;border-radius:22px;border:3px solid transparent;background:var(--cb);font-size:16px;font-weight:900;line-height:1.2;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,var(--line));transition:transform .15s,border-color .2s}
+.ob-chip .ci{font-size:36px;line-height:1}
+.ob-chip .ck{position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ob-chip.on{border-color:var(--c);transform:translateY(-2px)}
+.ob-chip.on .ck{transform:scale(1)}
+.ob-picks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ob-picks .tag{font-size:14px;padding:6px 12px}
+.ob-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.ob-confetti i{position:absolute;top:-14px;width:10px;height:16px;border-radius:3px;opacity:0;animation:obConf 2.6s ease-in 1 both}
+@keyframes obConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),620px) rotate(540deg)}}
+.ob-jump{animation:obJump 1.2s cubic-bezier(.3,1.5,.5,1) both,bob 3.4s 1.2s ease-in-out infinite}
+@keyframes obJump{0%{transform:scale(.3) translateY(40px);opacity:0}60%{transform:scale(1.1) translateY(-14px);opacity:1}100%{transform:none}}
+.ob-yay{background:linear-gradient(90deg,var(--pink),var(--orange),var(--lavender));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ob-q{font-size:34px;font-weight:900;margin:2px 0 8px}
+.ob-typed{font-size:34px;font-weight:900;min-height:56px;line-height:52px;border-radius:16px;background:var(--bg2);max-width:220px;margin:0 auto 8px;letter-spacing:4px}
+.ob-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:12px auto 0}
+.ob-pad .btn{min-height:58px;font-size:24px;border-radius:16px}
+.ob-pad .btn.go{font-size:17px}
+.ob-link{min-height:48px}
+.ob-seg{display:flex;margin:0 auto 14px;width:max-content;max-width:100%}
+.ob-form{text-align:left}
+.ob-form label{display:block;font-weight:900;margin:12px 0 6px}
+.ob-form .btn{margin-top:16px}
+.ob-links{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.ob-a{border:0;background:none;color:var(--accent);font-weight:900;font-size:15px;padding:10px 4px;min-height:44px}
+.ob-plans{display:grid;grid-template-columns:1fr;gap:14px;text-align:left}
+.ob-plan{position:relative;border-radius:22px;padding:16px 16px 14px;background:var(--cb);border:3px solid transparent}
+.ob-plan.on{border-color:var(--c)}
+.ob-plan .pn{font-size:22px;font-weight:900}
+.ob-plan .pp{font-weight:900;color:var(--muted);margin:2px 0 6px}
+.ob-plan ul{list-style:none;padding:0;margin:0 0 12px;font-weight:800;line-height:1.6}
+.ob-ribbon{position:absolute;top:12px;right:12px;background:var(--lavender);color:#fff;font-size:12px;font-weight:900;padding:4px 10px;border-radius:99px}
+.ob-fine{font-size:13px;color:var(--muted);font-weight:800;margin:12px 0 0}
+.yourpick{position:absolute;top:8px;right:8px;font-size:11px;font-weight:900;background:var(--c);color:#fff;border-radius:99px;padding:3px 8px}
+.coll.liked{outline:3px solid var(--c);outline-offset:-3px}
+@media (min-width:700px){.ob-chips{grid-template-columns:repeat(3,1fr)}.ob-plans{grid-template-columns:1fr 1fr}.ob-ages{grid-template-columns:repeat(7,1fr);max-width:520px}}
+@media (prefers-reduced-motion:reduce){.ob *,.ob{animation:none!important;transition:none!important}}

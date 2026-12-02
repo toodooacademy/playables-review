@@ -123,7 +123,7 @@
   function hashSeed(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function todaysGames() {
     var inProg = R.games.filter(function (g) { return status(g) === 'progress'; }).sort(function (a, b) { return gp(b).last - gp(a).last; }).slice(0, 3);
-    var pool = R.games.filter(function (g) { return inProg.indexOf(g) < 0 && status(g) === 'new'; });
+    var pool = R.games.filter(function (g) { return inProg.indexOf(g) < 0 && status(g) === 'new' && ageOK(g); });
     if (pool.length < 5) pool = pool.concat(R.games.filter(function (g) { return inProg.indexOf(g) < 0 && pool.indexOf(g) < 0; }));
     var seed = hashSeed(S.today() + (prof() ? prof().id : ''));
     pool.sort(function (a, b) { return (hashSeed(a.id + seed) % 997) - (hashSeed(b.id + seed) % 997); });
@@ -166,6 +166,22 @@
   }
 
   /* ---------- screens ---------- */
+  /* Personalized from the intro: favorite collections first, a 'Picked for you' shelf, age filter (on-device only). */
+  function likes() { return window.PGOnboard ? PGOnboard.likes(prof()) : []; }
+  function liked(cid) { return likes().indexOf(cid) >= 0; }
+  function ageOK(g) { return !window.PGOnboard || PGOnboard.ageOK(g, prof()); }
+  function likedFirst(list) { var lk = likes(); return list.map(function (c, i) { return { c: c, k: lk.indexOf(c.id) < 0 ? 99 + i : lk.indexOf(c.id) }; }).sort(function (a, b) { return a.k - b.k; }).map(function (x) { return x.c; }); }
+  function forYou() {
+    var lk = likes(); if (!lk.length) return '';
+    var seed = hashSeed(S.today() + prof().id + 'fy');
+    var pool = R.games.filter(function (g) { return lk.indexOf(g.collection) >= 0 && ageOK(g) && status(g) !== 'done'; })
+      .sort(function (a, b) { return (hashSeed(a.id + seed) % 997) - (hashSeed(b.id + seed) % 997); });
+    var out = [], per = {};                                  // mix the chosen collections evenly
+    for (var pass = 0; pass < 8 && out.length < 8; pass++) pool.forEach(function (g) { if (out.length < 8 && out.indexOf(g) < 0 && (per[g.collection] || 0) <= pass) { out.push(g); per[g.collection] = (per[g.collection] || 0) + 1; } });
+    if (!out.length) return '';
+    return '<div class="sec-h" data-shelf="foryou"><h2>💖 ' + tt('home.forYou') + '</h2><small style="color:var(--muted);font-weight:800">' + tt('home.forYouSub') + '</small></div><div class="shelf" data-shelfrow="foryou">' +
+      out.map(function (g) { var q = gp(g), c = COLL[g.collection]; return '<div class="card grow mp c-' + c.color + '">' + thumb(g) + '<div class="gm"><div class="gt">' + esc(gTitle(g)) + '</div>' + tag(g) + '<div class="gp"><div class="bar"><i style="width:' + Math.round(q.done / q.total * 100) + '%"></i></div>' + tt('card.levels', q) + '</div></div>' + actionBtn(g) + '</div>'; }).join('') + '</div>';
+  }
   /* Game Bakery (Try it out): a home card that opens the game builder */
   function bakePromo() {
     var g = GAME['bake-your-game']; if (!g || !COLL[g.collection]) return '';
@@ -181,7 +197,8 @@
       '<div class="dots"><span style="left:46%;top:18%">✦</span><span style="left:58%;top:70%;animation-delay:.8s">✦</span><span style="left:70%;top:24%;animation-delay:1.4s">★</span></div>' + mascot('mascot') + '</section>';
     if (window.PGRewards) h += PGRewards.homeStrip();
     h += '<div class="sec-h"><h2>' + tt('home.collections') + '</h2><a class="link" href="#/discover">' + tt('home.seeAll') + ' →</a></div><div class="colls">' +
-      R.collections.map(function (c) { var cs = collStats(c.id); return '<a class="coll c-' + c.color + '" href="#/c/' + c.id + '"><span class="ci">' + c.icon + '</span>' + (c.trial ? '<span class="trialb">' + tt('coll.trial') + '</span>' : '') + '<b>' + tt('coll.' + c.id + '.name') + '</b><small>' + tt('coll.played', { done: cs.played, total: cs.games }) + '</small><div class="bar"><i style="width:' + cs.pct + '%"></i></div></a>'; }).join('') + '</div>';
+      likedFirst(R.collections).map(function (c) { var cs = collStats(c.id), lk = liked(c.id); return '<a class="coll c-' + c.color + (lk ? ' liked' : '') + '" href="#/c/' + c.id + '"><span class="ci">' + c.icon + '</span>' + (c.trial ? '<span class="trialb">' + tt('coll.trial') + '</span>' : '') + (lk ? '<span class="yourpick">💖 ' + tt('home.yourPick') + '</span>' : '') + '<b>' + tt('coll.' + c.id + '.name') + '</b><small>' + tt('coll.played', { done: cs.played, total: cs.games }) + '</small><div class="bar"><i style="width:' + cs.pct + '%"></i></div></a>'; }).join('') + '</div>';
+    h += forYou();
     h += bakePromo();
     h += shelf('most', '🏆') + shelf('popular', '🔥') + shelf('picks', '💖');
     h += '<div class="cols"><div><div class="sec-h"><h2>' + tt('home.today') + '</h2></div><div class="glist">' +
@@ -246,6 +263,7 @@
       '<div class="srow"><b>🌐 ' + tt('settings.language') + '</b><div class="seg">' + LANGS.map(function (l) { return '<button data-lang="' + l + '" class="' + (l === lang() ? 'on' : '') + '">' + esc(L[l]._meta.name) + '</button>'; }).join('') + '</div></div></div>';
     h += '<div class="card w"><h3>👥 ' + tt('settings.players') + '</h3>' + S.profiles().map(function (x) { return '<div class="prow">' + avHtml(x.avatar) + '<b>' + esc(x.name) + (x.id === p.id ? ' ✓' : '') + '</b><button class="btn soft" data-edit="' + x.id + '">' + tt('profile.edit') + '</button><button class="btn soft" data-remove="' + x.id + '">' + tt('profile.remove') + '</button></div>'; }).join('') +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" data-act="addprofile">＋ ' + tt('profile.add') + '</button><button class="btn soft" data-act="reset">' + tt('settings.reset') + '</button></div></div>';
+    if (window.PGOnboard) h += PGOnboard.settingsCard();
     h += '<div class="card w" id="avatars"><h3>🎭 ' + tt('settings.avatars') + '</h3><p class="empty" style="margin-top:-6px">' + tt('settings.avatarsHint') + ' <b><i class="coin" style="vertical-align:-3px"></i> ' + p.coins + '</b></p><div class="shop">' + C.avatars.map(function (a) {
       var own = !a.cost || p.unlocked.indexOf(a.id) >= 0, wearing = p.avatar === a.id, b;
       if (wearing) b = '<button class="btn" disabled>' + tt('avatar.using') + '</button>';
@@ -286,6 +304,7 @@
     document.documentElement.lang = lang();
     document.documentElement.dataset.theme = S.settings().theme === 'dark' ? 'dark' : 'light';
     document.title = t('app.name');
+    if (window.PGOnboard && PGOnboard.intercept()) { ui.playing = null; return; }   /* intro scenes + parent account (js/onboard.js) */
     var m;
     if (!p || r.indexOf('#/profiles') === 0) { var e = r.split('/')[2]; app.innerHTML = vPicker(e); bindPicker(); return; }
     if ((m = r.match(/^#\/play\/([\w-]+)/)) && GAME[m[1]]) {
@@ -317,7 +336,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-sort],[data-act],[data-lang],[data-settheme],[data-play],[data-coll],[data-pick],[data-edit],[data-remove],[data-wear],[data-unlock],[data-av]');
+    var el = e.target.closest('[data-sort],[data-act],[data-lang],[data-settheme],[data-play],[data-coll],[data-pick],[data-edit],[data-remove],[data-wear],[data-unlock],[data-av],[data-obset]');
     if (ui.menu && !(el && el.dataset.act === 'menu')) { ui.menu = false; var mm = $('#menu'); if (mm) mm.remove(); }
     if (!el) return;
     var d = el.dataset;
@@ -327,6 +346,7 @@
     if (d.play) { tick(); location.hash = '#/play/' + d.play; return; }
     if (d.coll) { ui.coll = d.coll; document.querySelectorAll('[data-coll]').forEach(function (b) { b.classList.toggle('on', b.dataset.coll === ui.coll); }); $('#results').innerHTML = discoverResults(); return; }
     if (d.pick) { S.setActive(d.pick); tick(); location.hash = '#/home'; render(); return; }
+    if (d.obset) { tick(); PGOnboard.settingsClick(d.obset); return; }
     if (d.av) { document.querySelectorAll('.avpick').forEach(function (b) { b.classList.toggle('on', b === el); }); return; }
     if (d.edit) { location.hash = '#/profiles/' + d.edit; return; }
     if (d.remove) { var rp = S.profiles().find(function (x) { return x.id === d.remove; }); ask(t('profile.confirmRemove', { name: rp.name }), function () { S.removeProfile(rp.id); render(); }); return; }
@@ -490,5 +510,6 @@
   }, 1000);
   window.addEventListener('pagehide', function () { if (pendingSec) { S.addSeconds(pendingSec); pendingSec = 0; } });
 
+  if (window.PGOnboard) PGOnboard.init({ t: t, esc: esc, mascot: mascot, chime: chime, tick: tick, render: render, app: app, langPill: langPill });
   render();
 })();
