@@ -721,6 +721,8 @@ window.PG_I18N["en"] = {
   "game.kitchen-memory-match.desc": "Flip the pantry cards and find the matching food, pair by pair, then trio by trio.",
   "game.egg-painting-studio.title": "Egg Painting Studio",
   "game.egg-painting-studio.desc": "Paint colorful bands and stamp dots, zigzags and hearts to copy the pretty egg.",
+  "game.heavy-friends.title": "Heavy Friends",
+  "game.heavy-friends.desc": "Pals try the seesaw two at a time. Remember who is heavier, then figure out who is the heaviest of all!",
   "game.magnet-mice.title": "Magnet Mice",
   "game.magnet-mice.desc": "Drag a magnet over the workshop table to pull the shiny metal things into the box. Wood and feathers stay put.",
   "game.pottery-wheel-pals.title": "Pottery Wheel Pals",
