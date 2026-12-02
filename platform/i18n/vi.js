@@ -772,5 +772,15 @@ window.PG_I18N["vi"] = {
   "game.recipe-step-puzzle.title": "Xếp Các Bước Nấu Ăn",
   "game.recipe-step-puzzle.desc": "Xếp các bước nấu ăn theo đúng thứ tự, từ lần khuấy đầu đến miếng ăn cuối.",
   "game.spice-rack-sort.title": "Xếp Giá Gia Vị",
-  "game.spice-rack-sort.desc": "Đổi chỗ các hũ gia vị cho đến khi mỗi kệ xếp từ nhỏ đến lớn hoặc theo màu cầu vồng."
+  "game.spice-rack-sort.desc": "Đổi chỗ các hũ gia vị cho đến khi mỗi kệ xếp từ nhỏ đến lớn hoặc theo màu cầu vồng.",
+  "game.bongo-bounce.title": "Bóng Nảy Trống",
+  "game.bongo-bounce.desc": "Chọn chỗ thả quả bóng Boppy, rồi để bạn ấy nảy qua những chiếc trống bongo nhiều màu và vào cốc.",
+  "game.vine-swing.title": "Đu Dây Rừng Xanh",
+  "game.vine-swing.desc": "Cho khỉ Momo đu trên dây leo rừng xanh và buông tay đúng lúc để nhảy sang gốc cây phía xa.",
+  "game.dolphin-hoops.title": "Cá Heo Chui Vòng",
+  "game.dolphin-hoops.desc": "Ngắm cú nhảy của cá heo Dilly để bạn ấy bay qua mọi chiếc vòng rồi lao xuống biển.",
+  "game.rubber-band-racer.title": "Xe Dây Thun",
+  "game.rubber-band-racer.desc": "Kéo dây thun ra sau, cho chiếc xe nhỏ lao qua đồi và dốc rồi dừng đúng trên tấm cờ.",
+  "game.balloon-zoom.title": "Bóng Bay Vút",
+  "game.balloon-zoom.desc": "Giữ để thổi bóng bay, rồi thả ra để bóng vút dọc sợi dây và rung chiếc chuông ở cuối."
 };

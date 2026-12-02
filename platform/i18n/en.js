@@ -772,5 +772,15 @@ window.PG_I18N["en"] = {
   "game.recipe-step-puzzle.title": "Recipe Step Puzzle",
   "game.recipe-step-puzzle.desc": "Put the cooking steps in the right order, from the first stir to the last bite.",
   "game.spice-rack-sort.title": "Spice Rack Sort",
-  "game.spice-rack-sort.desc": "Swap the spice jars until every shelf is lined up from small to big or in rainbow order."
+  "game.spice-rack-sort.desc": "Swap the spice jars until every shelf is lined up from small to big or in rainbow order.",
+  "game.bongo-bounce.title": "Bongo Bounce",
+  "game.bongo-bounce.desc": "Pick where Boppy the ball drops, then bounce off the colorful bongo drums and play a tune all the way into the cup.",
+  "game.vine-swing.title": "Vine Swing",
+  "game.vine-swing.desc": "Swing Momo the monkey on a jungle vine and let go at just the right moment to leap onto the far tree stump.",
+  "game.dolphin-hoops.title": "Dolphin Hoops",
+  "game.dolphin-hoops.desc": "Aim Dilly the dolphin's leap so she swims through every floating hoop before splashing back into the sea.",
+  "game.rubber-band-racer.title": "Band Racer",
+  "game.rubber-band-racer.desc": "Pull back the rubber band, let the little car zoom over hills and ramps and stop right on the flag mat.",
+  "game.balloon-zoom.title": "Balloon Zoom",
+  "game.balloon-zoom.desc": "Hold to blow up a balloon, then let go and zoom along the string to ring the bell at the end."
 };

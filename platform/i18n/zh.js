@@ -772,5 +772,15 @@ window.PG_I18N["zh"] = {
   "game.recipe-step-puzzle.title": "食谱步骤拼拼乐",
   "game.recipe-step-puzzle.desc": "把烹饪步骤排成正确的顺序，从第一下搅拌到最后一口。",
   "game.spice-rack-sort.title": "香料架整理",
-  "game.spice-rack-sort.desc": "交换香料瓶的位置，让每层架子从小到大或按彩虹顺序排好。"
+  "game.spice-rack-sort.desc": "交换香料瓶的位置，让每层架子从小到大或按彩虹顺序排好。",
+  "game.bongo-bounce.title": "邦戈弹弹鼓",
+  "game.bongo-bounce.desc": "选好小球波波掉下的位置，让她在彩色邦戈鼓上弹来弹去，奏出小曲，最后落进杯子里。",
+  "game.vine-swing.title": "藤蔓荡荡",
+  "game.vine-swing.desc": "让小猴莫莫在丛林藤蔓上荡起来，在最合适的时候松手，跳到远处的树桩上。",
+  "game.dolphin-hoops.title": "海豚穿圈圈",
+  "game.dolphin-hoops.desc": "瞄准海豚迪迪的跳跃，让她穿过每一个漂浮的圈圈，再扑通跳回大海。",
+  "game.rubber-band-racer.title": "橡皮筋小赛车",
+  "game.rubber-band-racer.desc": "向后拉橡皮筋，让小汽车冲过山坡和跳台，稳稳停在小旗垫子上。",
+  "game.balloon-zoom.title": "气球火箭",
+  "game.balloon-zoom.desc": "按住给气球吹气，松手后沿着绳子飞过去，敲响尽头的小铃铛。"
 };
