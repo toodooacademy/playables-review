@@ -702,5 +702,13 @@ window.PG_I18N["zh"] = {
   "game.opposite-owl.title": "反着来的猫头鹰",
   "game.opposite-owl.desc": "猫头鹰教授指向一个方向，但今天是“反着来”的日子！点相反的方向。看帽子的颜色就知道规则！",
   "game.block-twirl.title": "积木转转转",
-  "game.block-twirl.desc": "看一个积木形状，然后在它转动之后选出同样的形状。小心，镜像双胞胎很容易看错！"
+  "game.block-twirl.desc": "看一个积木形状，然后在它转动之后选出同样的形状。小心，镜像双胞胎很容易看错！",
+  "game.float-parade.title": "花车游行",
+  "game.float-parade.desc": "一队漂亮的花车缓缓驶过。记住顺序，然后说出哪辆车先来、在前面还是在后面！",
+  "game.twin-tally.title": "双重计数",
+  "game.twin-tally.desc": "两种小伙伴跳进来，有的又跳走了。同时记住两个数，然后说出每种有几个！",
+  "game.firefly-flash.title": "萤火虫闪一闪",
+  "game.firefly-flash.desc": "萤火虫只亮一小会儿。快速看一眼，然后说出你看到了几只！",
+  "game.quilt-patch.title": "拼布被子",
+  "game.quilt-patch.desc": "温暖的被子少了几块！记住每一块漂亮的布片，把正确的缝回原处。"
 };

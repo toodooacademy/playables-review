@@ -702,5 +702,13 @@ window.PG_I18N["en"] = {
   "game.opposite-owl.title": "Opposite Owl",
   "game.opposite-owl.desc": "Professor Owl points one way, but it is Opposite Day! Tap the other way. Watch the hat color for the rule!",
   "game.block-twirl.title": "Block Twirl",
-  "game.block-twirl.desc": "Look at a block shape, then pick the same shape after it twirls around. Careful, mirror twins are tricky!"
+  "game.block-twirl.desc": "Look at a block shape, then pick the same shape after it twirls around. Careful, mirror twins are tricky!",
+  "game.float-parade.title": "Float Parade",
+  "game.float-parade.desc": "A parade of pretty floats rolls by. Remember the order, then tell which float came first, before or after!",
+  "game.twin-tally.title": "Twin Tally",
+  "game.twin-tally.desc": "Two kinds of pals hop in and some hop away. Keep two counts at once, then tell how many of each are there!",
+  "game.firefly-flash.title": "Firefly Flash",
+  "game.firefly-flash.desc": "Fireflies blink on for a moment. Take a quick look, then tell how many you saw!",
+  "game.quilt-patch.title": "Quilt Patch",
+  "game.quilt-patch.desc": "A cozy quilt has patches missing! Remember each pretty patch and sew the right ones back in place."
 };

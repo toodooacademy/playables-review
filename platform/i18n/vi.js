@@ -702,5 +702,13 @@ window.PG_I18N["vi"] = {
   "game.opposite-owl.title": "Cú Làm Ngược",
   "game.opposite-owl.desc": "Giáo sư Cú chỉ một hướng, nhưng hôm nay là Ngày Ngược! Hãy chạm hướng còn lại. Nhìn màu mũ để biết luật!",
   "game.block-twirl.title": "Khối Xoay Vòng",
-  "game.block-twirl.desc": "Nhìn một hình khối, rồi chọn đúng hình đó sau khi nó xoay. Cẩn thận, hình soi gương rất dễ nhầm!"
+  "game.block-twirl.desc": "Nhìn một hình khối, rồi chọn đúng hình đó sau khi nó xoay. Cẩn thận, hình soi gương rất dễ nhầm!",
+  "game.float-parade.title": "Diễu Hành Hoa Xe",
+  "game.float-parade.desc": "Đoàn xe hoa xinh đẹp đi ngang qua. Nhớ thứ tự, rồi cho biết xe nào đến trước, trước hay sau!",
+  "game.twin-tally.title": "Đếm Đôi",
+  "game.twin-tally.desc": "Hai loại bạn nhỏ nhảy vào và vài bạn nhảy đi. Đếm cùng lúc hai số, rồi nói có bao nhiêu bạn mỗi loại!",
+  "game.firefly-flash.title": "Đom Đóm Lấp Lánh",
+  "game.firefly-flash.desc": "Đom đóm sáng lên trong chốc lát. Nhìn thật nhanh, rồi nói bạn thấy bao nhiêu con!",
+  "game.quilt-patch.title": "Mảnh Ghép Chăn Bông",
+  "game.quilt-patch.desc": "Chiếc chăn ấm bị mất vài mảnh! Nhớ từng mảnh xinh và khâu đúng mảnh vào chỗ trống."
 };
