@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Kellen Games – puzzle and brain games for kids ages 6–12</title>
+<meta name="description" content="Kellen Games is an iPhone app with 270+ original puzzle and brain games for kids ages 6–12. No ads, no tracking, and everything stays on the device.">
+<link rel="icon" href="img/orbit-icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Baloo 2';src:url(fonts/Baloo2.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Nunito';src:url(fonts/Nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{--red:#e8433f;--navy:#24305e;--cream:#fff4de;--paper:#fffaf0;--purple:#7c5cf0;--green:#3cb27d;--blue:#6fc8f5;--gold:#ffc93c;--ink:#2e3250;--muted:#5d6486}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--purple)}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;color:var(--navy)}
+h1{font-size:clamp(2.5rem,9vw,4.6rem);font-weight:800;color:var(--red);-webkit-text-stroke:8px var(--navy);paint-order:stroke fill;text-shadow:0 5px 0 var(--navy);letter-spacing:-.5px}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:700}
+.eyebrow{display:inline-block;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--purple);background:#ece6ff;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.top img{width:42px;height:42px}
+.top b{font-family:'Baloo 2';font-size:1.5rem;color:var(--navy);font-weight:800}
+.top a.skip{margin-left:auto;font-weight:800;text-decoration:none;font-size:.95rem}
+/* hero */
+.hero{position:relative;background:var(--cream);overflow:hidden;text-align:center;padding-bottom:30px}
+.hero:before{content:"";position:absolute;left:50%;top:62%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(rgba(232,67,63,.13) 0 5deg,rgba(255,244,222,0) 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%)}
+.hero .wrap{position:relative}
+.hero h1{margin:14px auto 18px;max-width:11em}
+.hero p.lead{max-width:34em;margin:0 auto 22px;font-size:1.15rem;color:var(--ink);font-weight:600}
+.store{display:inline-flex;align-items:center;gap:12px;background:#111;color:#fff;border-radius:16px;padding:10px 22px 10px 16px;text-decoration:none;border:2px solid #111;box-shadow:0 6px 0 rgba(36,48,94,.35);text-align:left}
+.store svg{width:30px;height:30px;fill:#fff;flex:none}
+.store small{display:block;font-size:.72rem;font-weight:700;opacity:.8;line-height:1.1}
+.store strong{display:block;font-family:'Baloo 2';font-size:1.25rem;line-height:1.1;font-weight:700}
+.store[aria-disabled=true]{cursor:default}
+.note{font-size:.9rem;color:var(--muted);margin-top:12px;font-weight:700}
+.hero-art{position:relative;margin:34px auto 0;width:min(340px,78vw)}
+.hero-art .orbi{position:absolute;right:-34px;top:-30px;width:96px;z-index:3;animation:float 5s ease-in-out infinite}
+.hero-art .kids{position:absolute;left:-84px;bottom:20px;width:120px;z-index:3}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art .orbi{animation:none}html{scroll-behavior:auto}}
+.phone{background:#1d2340;border-radius:15% / 7%;padding:8% 3% 3%;box-shadow:0 30px 50px rgba(36,48,94,.3),inset 0 0 0 3px #3a4170;position:relative}
+.phone:after{content:"";position:absolute;left:50%;top:2.4%;width:27%;height:3.2%;transform:translateX(-50%);background:#1d2340;border-radius:99px}
+.phone img{border-radius:4% 4% 12.5% 12.5% / 2% 2% 5.8% 5.8%;width:100%;height:auto;aspect-ratio:540/1168;object-fit:cover;background:#fff}
+.phone.sm{border-radius:14% / 6.8%}
+/* sections */
+section{padding:64px 0}
+section.alt{background:var(--cream)}
+.center{text-align:center}
+.sub{max-width:36em;margin:12px auto 0;color:var(--muted);font-weight:600}
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 18px;margin-top:10px;-webkit-overflow-scrolling:touch}
+.shots figure{flex:0 0 min(230px,62vw);scroll-snap-align:center;text-align:center}
+.shots figcaption{margin-top:14px;font-weight:800;color:var(--navy);font-family:'Baloo 2';font-size:1.1rem}
+@media(min-width:900px){.shots{justify-content:center;overflow:visible;flex-wrap:nowrap;gap:18px}.shots figure{flex:0 0 158px}.shots figcaption{font-size:.95rem}}
+.grid{display:grid;gap:18px;margin-top:34px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:3px solid var(--navy);border-radius:24px;padding:22px 22px 24px;box-shadow:0 6px 0 var(--navy)}
+.card .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:12px}
+.card p{color:var(--muted);font-weight:600;margin-top:6px}
+.c1 .ico{background:#ece6ff}.c2 .ico{background:#dff5e9}.c3 .ico{background:#ffe3e1}.c4 .ico{background:#dff1fd}.c5 .ico{background:#fff0c2}.c6 .ico{background:#ffe4f0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.chips span{background:#fff;border:3px solid var(--navy);border-radius:99px;padding:8px 20px;font-weight:900;color:var(--navy);box-shadow:0 4px 0 var(--navy)}
+.coll{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+@media(min-width:760px){.coll{grid-template-columns:repeat(3,1fr)}}
+.coll div{border-radius:20px;padding:16px;font-weight:800;color:var(--navy)}
+.coll small{display:block;font-weight:700;color:var(--muted)}
+/* parents */
+.parents{display:grid;gap:30px;align-items:center}
+@media(min-width:860px){.parents{grid-template-columns:1.1fr .9fr}}
+.ticks{list-style:none;margin-top:18px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-weight:700}
+.ticks li:before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;margin-top:1px}
+.pbox{background:var(--navy);color:#fff;border-radius:28px;padding:28px;position:relative}
+.pbox h3{color:#fff;margin-bottom:8px}
+.pbox p{color:#dfe3ff;font-weight:600}
+.pbox img{width:92px;position:absolute;right:16px;top:-46px}
+/* faq */
+.faq{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
+details{background:#fff;border:3px solid var(--navy);border-radius:18px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:900;color:var(--navy);position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--red);font-weight:900}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 18px;color:var(--muted);font-weight:600}
+/* cta */
+.cta{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta h2{color:#fff}
+.cta p{color:#dfe3ff;max-width:32em;margin:12px auto 24px;font-weight:600}
+.cta .orbi{width:110px;margin:0 auto 10px}
+.cta .store{background:#fff;color:#111;border-color:#fff}.cta .store svg{fill:#111}
+.cta .note{color:#b9c0ee}
+footer{background:#1a2248;color:#b9c0ee;padding:28px 0 40px;text-align:center;font-size:.92rem;font-weight:600}
+footer a{color:#fff;margin:0 8px}
+footer .legal{margin-top:10px;opacity:.9}
+.draft{background:#fff3b0;color:#5b4a00;text-align:center;font-weight:800;font-size:.85rem;padding:6px 10px}
+</style>
+</head>
+<body>
+<div class="draft">Draft preview – not public yet. This page is hidden from search engines.</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top"><img src="img/orbit-icon.svg" alt="" width="42" height="42"><b>Kellen Games</b><a class="skip" href="#parents">For parents</a></div>
+    <span class="eyebrow">For kids ages 6–12</span>
+    <h1>There&rsquo;s Always a New Puzzle to Play!</h1>
+    <p class="lead">Kellen Games is an iPhone app packed with 270+ original puzzle and brain games. Think, aim, remember and giggle your way through levels that get a little trickier, one gentle step at a time.</p>
+
+    <!-- APP STORE BUTTON: placeholder until the app is live.
+         To go live, replace the <span> below with:
+         <a class="store" href="https://apps.apple.com/app/id6841730799"> ...same inner markup... </a>
+         and remove the .note line. -->
+    <span class="store" role="button" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      <span><small>Coming soon to the</small><strong>App Store</strong></span>
+    </span>
+    <p class="note">Coming soon to the App Store. Free to download.</p>
+
+    <div class="hero-art">
+      <img class="orbi" src="img/orbi-happy.svg" alt="Orbi, the little planet mascot" width="120" height="120">
+      <div class="phone"><img src="img/app-home.jpg" alt="Kellen Games home screen showing a friendly greeting and game collections" width="540" height="1168"></div>
+    </div>
+  </div>
+</header>
+
+<section id="screens">
+  <div class="wrap center">
+    <span class="eyebrow">A peek inside</span>
+    <h2>Real games. Real fun.</h2>
+    <p class="sub">Every screen here is straight from the app. Tap, drag, tilt and solve &ndash; no reading marathon needed.</p>
+  </div>
+  <div class="shots" aria-label="App screenshots">
+    <figure><div class="phone sm"><img src="img/app-play-cloud.jpg" alt="Cloud Patchwork puzzle: drag cloud pieces into the holes" loading="lazy" width="540" height="1168"></div><figcaption>Cloud Patchwork</figcaption></figure>
+    <figure><div class="phone sm"><img src="img/app-play-marble.jpg" alt="Marble Meander: tilt leaf paddles to roll a marble into a teacup" loading="lazy" width="540" height="1168"></div><figcaption>Marble Meander</figcaption></figure>
+    <figure><div class="phone sm"><img src="img/app-collection.jpg" alt="The Think and Solve collection of puzzle games" loading="lazy" width="540" height="1168"></div><figcaption>Think &amp; Solve</figcaption></figure>
+    <figure><div class="phone sm"><img src="img/app-play-swing.jpg" alt="Swing Pip: let go of the vine at the right moment" loading="lazy" width="540" height="1168"></div><figcaption>Swing Pip</figcaption></figure>
+    <figure><div class="phone sm"><img src="img/app-rewards.jpg" alt="Rewards page with collectible stickers" loading="lazy" width="540" height="1168"></div><figcaption>Stickers &amp; rewards</figcaption></figure>
+    <figure><div class="phone sm"><img src="img/app-play-bloom.jpg" alt="Bloom Popper: pop the dewdrops on a glowing flower" loading="lazy" width="540" height="1168"></div><figcaption>Bloom Popper</figcaption></figure>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Why kids love it</span>
+      <h2>Play that grows with them</h2>
+      <p class="sub">Short games, big smiles, and plenty of &ldquo;one more try!&rdquo; moments.</p>
+    </div>
+    <div class="grid three">
+      <div class="card c1"><div class="ico">🧩</div><h3>270+ original games</h3><p>Puzzles, memory, aiming, quick-reflex and logic games, all made just for this app. New favorites are always waiting.</p></div>
+      <div class="card c2"><div class="ico">🪜</div><h3>Levels that step up gently</h3><p>Every level is only a little trickier than the last, so kids feel proud, not stuck. Earn up to 3 stars on each one.</p></div>
+      <div class="card c3"><div class="ico">🚫</div><h3>No ads</h3><p>Just games. No banners, no pop-ups and no videos that pull kids away from the fun.</p></div>
+      <div class="card c4"><div class="ico">🔒</div><h3>No tracking</h3><p>We don&rsquo;t follow kids around the internet. No analytics, no profiles, no sharing with anyone.</p></div>
+      <div class="card c5"><div class="ico">📱</div><h3>Data stays on the device</h3><p>Names, stars and progress are saved on the phone itself, and nowhere else.</p></div>
+      <div class="card c6"><div class="ico">🎵</div><h3>Original music, with a mute switch</h3><p>Cheerful tunes written for the app, plus an easy sound button for quiet places.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="collections">
+  <div class="wrap center">
+    <span class="eyebrow">Something for every kid</span>
+    <h2>Six worlds of games to explore</h2>
+    <div class="coll">
+      <div style="background:#ffe9d2">🎯 Aim &amp; Launch<small>Sling, bounce and aim</small></div>
+      <div style="background:#dbeafe">⚡ Quick Moves<small>Fast fingers, happy giggles</small></div>
+      <div style="background:#ffe0e8">🧠 Memory &amp; Focus<small>Watch, remember, find it</small></div>
+      <div style="background:#e6defe">🧩 Think &amp; Solve<small>Plan it, then solve it</small></div>
+      <div style="background:#dcf5e6">🕹️ Arcade Adventures<small>Classic-style fun</small></div>
+      <div style="background:#ffe3ef">🧁 Game Bakery<small>Bake a game of your own</small></div>
+    </div>
+    <h3 style="margin-top:46px">A little play, wherever you are</h3>
+    <div class="chips"><span>At home</span><span>After school</span><span>Road trips</span><span>Waiting rooms</span><span>Rainy days</span></div>
+  </div>
+</section>
+
+<section class="alt" id="parents">
+  <div class="wrap parents">
+    <div>
+      <span class="eyebrow">For parents &amp; grown-ups</span>
+      <h2>Screen time you can feel good about</h2>
+      <p class="sub" style="margin-left:0">Kellen Games is built around calm, kind play. Games are non-violent, there&rsquo;s nothing to buy, and there&rsquo;s no one for kids to chat with.</p>
+      <ul class="ticks">
+        <li>No ads and no tracking</li>
+        <li>No account or sign-up needed to play</li>
+        <li>Everything stays on the device, with no personal information collected</li>
+        <li>Designed with children&rsquo;s privacy rules, like COPPA, in mind</li>
+        <li>Friendly, non-violent games for ages 6&ndash;12</li>
+        <li>Learning-friendly skills: logic, memory, planning, aim and focus</li>
+        <li>Original music and sounds, with a one-tap mute</li>
+      </ul>
+    </div>
+    <div class="pbox">
+      <img src="img/orbi.svg" alt="" width="92" height="92">
+      <h3>Play together</h3>
+      <p>Hand over the phone and cheer them on, or take a turn yourself. Games are short, so they fit into the little pockets of a day.</p>
+      <p style="margin-top:12px">Read how we handle privacy in our <a style="color:#ffd966" href="../toodoo-games/privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Good to know</span><h2>Questions, answered</h2></div>
+    <div class="faq">
+      <details><summary>What ages is Kellen Games for?</summary><p>Kids ages 6 to 12. Games start easy and each level is a gentle step up, so younger kids can start slow and older kids can race ahead.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. Kellen Games is free to download and play, with no ads and nothing to buy in this version.</p></details>
+      <details><summary>Does my child need an account?</summary><p>No. Kids just open the app and play. There&rsquo;s no sign-up and no login.</p></details>
+      <details><summary>Where is my child&rsquo;s progress saved?</summary><p>On your phone. Stars and progress are saved on the device after every level and never sent anywhere. Deleting the app also removes the saved progress.</p></details>
+      <details><summary>Do the games need internet?</summary><p>No. The games are built into the app, so they work on a plane, in the car or anywhere else.</p></details>
+      <details><summary>Can we turn the music off?</summary><p>Yes. There&rsquo;s a sound button right in the game bar. All the music is original, written for the app.</p></details>
+      <details><summary>Which languages are included?</summary><p>English, Vietnamese and Chinese.</p></details>
+      <details><summary>Who is Orbi?</summary><p>Orbi is the little planet who zooms around the app cheering kids on. Look for the orbit ring and the tiny star on top!</p></details>
+      <details><summary>When can we download it?</summary><p>Kellen Games is coming soon to the App Store for iPhone. Check back here for the download link.</p></details>
+      <details><summary>How do I ask a question?</summary><p>Email <a href="mailto:support@toodooacademy.com">support@toodooacademy.com</a> and a real person will write back.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="get">
+  <div class="wrap">
+    <img class="orbi" src="img/orbi-happy.svg" alt="" width="110" height="110">
+    <h2>Ready to explore?</h2>
+    <p>270+ original puzzle and brain games, made for curious kids ages 6&ndash;12.</p>
+    <span class="store" role="button" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      <span><small>Coming soon to the</small><strong>App Store</strong></span>
+    </span>
+    <p class="note">Coming soon to the App Store. Free to download.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="../toodoo-games/privacy.html">Privacy policy</a><a href="../toodoo-games/support.html">Support</a><a href="mailto:support@toodooacademy.com">Contact</a>
+    <div class="legal">&copy; 2026 Kellen Games. Apple and the App Store are trademarks of Apple Inc.</div>
+  </div>
+</footer>
+</body>
+</html>
