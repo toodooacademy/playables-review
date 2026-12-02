@@ -273,6 +273,10 @@ const K=(()=>{const c=S.ctx;const K={};
  K.starsFor=(used,par)=>used<=par?3:used<=par+1?2:1;
  K.wood=(x,y,w,h,r=6)=>{const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#c98a4a');g.addColorStop(1,'#8a5226');c.fillStyle=g;S.rr(x,y,w,h,r);c.fill();c.strokeStyle='#5a3214';c.lineWidth=2;c.stroke();c.strokeStyle='rgba(255,230,180,.35)';c.beginPath();c.moveTo(x+r,y+3);c.lineTo(x+w-r,y+3);c.stroke()};
  K.arrow=(x,y,ang,len=18,col='#fff',w=4)=>{c.save();c.translate(x,y);c.rotate(ang);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-len/2,0);c.lineTo(len/2,0);c.moveTo(len/2-len*.35,-len*.3);c.lineTo(len/2,0);c.lineTo(len/2-len*.35,len*.3);c.stroke();c.restore()};
+ /* robust grid solve: score(a,p)->num; picks the cell whose 3x3 neighbourhood minimum is best (survives small finger jitter), else the plain best */
+ K.robust=(a0,a1,na,p0,p1,np,score,need=1)=>{const g=[];for(let i=0;i<na;i++){g.push([]);for(let j=0;j<np;j++)g[i].push(score(a0+(a1-a0)*i/(na-1),p0+(p1-p0)*j/(np-1)))}
+  let best=null,bs=-1e9,raw=null,rs=-1e9;for(let i=0;i<na;i++)for(let j=0;j<np;j++){const v=g[i][j];if(v>rs){rs=v;raw=[i,j]}let m=v;for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const r=g[i+di];m=Math.min(m,r&&r[j+dj]!==undefined?r[j+dj]:v)}if(m+v*.001>bs){bs=m+v*.001;best=[i,j]}}
+  const[i,j]=bs>=need?best:raw;return{a:a0+(a1-a0)*i/(na-1),p:p0+(p1-p0)*j/(np-1),v:g[i][j],safe:bs>=need}};
  return K})();
 
 /*META{"OUT":"acorn-express.html","ID":"aw06acorn","TITLE":"Acorn Express","DESC":"Tap to fly Hazel from one spinning acorn cup to the next, all the way to the treehouse.",
@@ -281,18 +285,20 @@ const K=(()=>{const c=S.ctx;const K={};
 const G=(()=>{
  /* cups: [dx from previous, y frac, kind, a, b, c]  kinds: s=spin(speed,phase) w=swing(center,amp,speed) m=move(spin speed, amp y, speed) f=fixed(angle) ; br: branches [x1,y1,x2,y2] abs x, y frac */
  const LV=[
-  {cups:[[0,.62,'s',.025,0],[170,.5,'s',-.025,1],[170,.62,'s',.03,2],[170,.45,'f',0]]},
-  {cups:[[0,.6,'w',-.3,.7,.03],[175,.42,'w',.2,.8,.035],[170,.62,'s',.04,0],[180,.45,'w',-.2,.9,.04],[170,.55,'f',0]]},
-  {cups:[[0,.6,'s',.03,0],[170,.5,'m',.035,.14,.025],[175,.4,'w',.3,.9,.04],[175,.6,'m',-.04,.16,.03],[170,.48,'s',.045,1],[170,.5,'f',0]]},
-  {cups:[[0,.62,'s',.035,0],[180,.42,'w',.6,.7,.045],[170,.6,'s',-.05,2],[180,.4,'m',.04,.12,.03],[170,.6,'w',-.25,1,.05],[175,.45,'f',0]],br:[[260,.32,300,.36],[620,.66,660,.62]]},
-  {cups:[[0,.6,'w',-.2,.8,.05],[175,.42,'s',.055,0],[175,.62,'m',-.05,.16,.035],[180,.38,'w',.25,1,.055],[170,.6,'s',-.06,1],[180,.45,'m',.05,.14,.04],[170,.52,'f',0]],br:[[240,.3,285,.33],[430,.72,470,.7],[780,.3,820,.28]]}];
+  {r:50,cups:[[0,.62,'s',.016,0],[170,.5,'s',-.016,1],[170,.62,'s',.015,2],[170,.45,'f',0]]},
+  {r:46,cups:[[0,.6,'w',.8,.5,.024],[175,.42,'w',2.15,.5,.024],[170,.62,'s',.02,0],[180,.45,'w',1.9,.5,.026],[170,.55,'f',0]]},
+  {r:44,cups:[[0,.6,'s',.02,0],[170,.5,'m',.022,.08,.018],[175,.4,'w',2.15,.55,.026],[175,.6,'m',-.024,.09,.02],[170,.48,'s',.026,1],[170,.5,'f',0]]},
+  {r:42,cups:[[0,.62,'s',.024,0],[180,.42,'w',2.15,.5,.028],[170,.6,'s',-.028,2],[180,.4,'m',.022,.08,.02],[170,.6,'w',.9,.55,.03],[175,.45,'f',0]],br:[[260,.32,300,.36],[620,.66,660,.62]]},
+  {r:40,cups:[[0,.6,'w',.8,.5,.03],[175,.42,'s',.03,0],[175,.62,'m',-.028,.09,.022],[180,.38,'w',2.25,.5,.032],[170,.6,'s',-.032,1],[180,.45,'m',.03,.08,.024],[170,.52,'f',0]],br:[[240,.3,285,.33],[430,.72,470,.7],[780,.3,820,.28]]}];
  let C,cups,cur,hz,state,miss,t0,camX,trail,caught;
  const GR=.12,SP=9.2;
  function cupAt(i,f){const c=cups[i];let a,y=c.y;if(c.k==='s')a=c.a*f+c.b;else if(c.k==='w')a=-Math.PI/2+c.a+Math.sin(f*c.c)*c.b;else if(c.k==='m'){a=c.a*f;y=c.y+Math.sin(f*c.c)*c.b*S.H}else a=-Math.PI/2;return{x:c.x,y,a}}
  function adv(b,f){b.vy+=GR;b.x+=b.vx;b.y+=b.vy;b.age++;for(const r of C.br||[]){if(K.segD(b.x,b.y,r[0],r[1]*S.H,r[2],r[3]*S.H)<14)return{k:'bonk'}}
-  for(let i=cur+1;i<cups.length;i++){const c=cupAt(i,f);if(K.d(b.x,b.y,c.x,c.y)<27)return{k:'catch',i}}if(b.y>S.H+40||b.age>300)return{k:'fall'};return null}
+  for(let i=cur+1;i<cups.length;i++){const c=cupAt(i,f);if(K.d(b.x,b.y,c.x,c.y)<(C.r||27))return{k:'catch',i}}if(b.y>S.H+40||b.age>300)return{k:'fall'};return null}
  function simulate(f0,n=300){const c=cupAt(cur,f0),b={x:c.x+Math.cos(c.a)*20,y:c.y+Math.sin(c.a)*20,vx:Math.cos(c.a)*SP,vy:Math.sin(c.a)*SP,age:0},pts=[];for(let k=0;k<n;k++){const e=adv(b,f0+k);pts.push([b.x,b.y]);if(e)return{e,pts}}return{e:{k:'fall'},pts}}
  const G={levels:LV.length,emojis:'🐿️🌰🌳⭐',dbg:()=>[cur,miss,state],sim:f=>simulate(f),
+ an(){const o=cur,res=[];for(let i=0;i<cups.length-1;i++){cur=i;const ok=[];for(let k=0;k<700;k++)ok.push(simulate(k).e.k==='catch'?1:0);const runs=[];let st=-1;for(let k=0;k<=700;k++){if(ok[k]&&st<0)st=k;if(!ok[k]&&st>=0){runs.push(k-st);st=-1}}runs.sort((a,b)=>b-a);let th=null;{const o2=cur;cur=i;const c0=cupAt(i,0);let bd=1e9;for(let t=-3.1;t<1.2;t+=.002){const b={x:c0.x+Math.cos(t)*20,y:c0.y+Math.sin(t)*20,vx:Math.cos(t)*SP,vy:Math.sin(t)*SP,age:0};let e=null;for(let k=0;k<300&&!e;k++)e=adv(b,0);if(e&&e.k==='catch'&&e.i===i+1){const d=Math.abs(t+Math.PI/2);if(bd>1e8||true){if(th===null)th=[];th.push(+(t+Math.PI/2).toFixed(3))}}}cur=o2;if(th){const cl=[];let a0=th[0],pv=th[0];for(const v of th.slice(1)){if(v-pv>.02){cl.push([a0,pv]);a0=v}pv=v}cl.push([a0,pv]);th=cl}}
+ res.push([th,runs[0]||0,runs.length>1?runs[Math.floor(runs.length/2)]:runs[0]||0,runs.length])}cur=o;return res},
   init(lv){C=LV[lv];let x=70;cups=C.cups.map((c,i)=>{x+=c[0];return{x,y:c[1]*S.H,k:c[2],a:c[3],b:c[4],c:c[5]}});cups[0].x=70;let xx=70;for(let i=1;i<cups.length;i++){xx+=C.cups[i][0];cups[i].x=xx}
    cur=0;state='sit';miss=0;camX=0;trail=[];hz=null;caught=0},
   step(){if(K.bot())G.bot();const tx=cur>=0?cupAt(cur,S.frame).x-110:0;camX+=((hz&&state==='fly'?hz.x-150:tx)-camX)*.07;
@@ -303,7 +309,7 @@ const G=(()=>{
    if(state==='home'&&S.frame-t0>60){state='done';S.win(miss===0?3:miss<=2?2:1)}
    if(caught)caught--},
   down(x,y){if(state!=='sit'||S.done)return;const c=cupAt(cur,S.frame);hz={x:c.x+Math.cos(c.a)*20,y:c.y+Math.sin(c.a)*20,vx:Math.cos(c.a)*SP,vy:Math.sin(c.a)*SP,age:0,rot:0};state='fly';S.boing(380,.1);S.noise(.12,.06,0,800);S.shake(2)},
-  bot(){if(state!=='sit'||S.gq.length)return;const r=simulate(S.frame+1);if(r.e.k==='catch')K.botTap(180,S.H/2)},
+  bot(){if(state!=='sit'||S.gq.length)return;const f=S.frame+1,ok=k=>simulate(k).e.k==='catch';if(!ok(f)||ok(f-1))return;let n=0;while(n<400&&ok(f+n))n++;let best=n;for(let k=f+n;k<f+420;){while(k<f+420&&!ok(k))k++;let m=0;while(k+m<f+420&&ok(k+m))m++;best=Math.max(best,m);k+=m+1}if(n>=best*.6)K.botTap(180,S.H/2)},
   tut(lv){const c=cups&&cups[0]?cupAt(0,0):{x:70,y:S.H*.6};if(lv===0)return{id:'a',text:'Hazel the squirrel rides the Acorn Express! The cup <b>spins</b>. <b>Tap</b> when it points at the next cup to fly there.',path:[[200,S.H*.7]],dur:1000};
    if(lv===1)return{id:'b',text:'These cups <b>swing</b> back and forth. Tap at just the right moment!',path:[[200,S.H*.7]],dur:1000};
    if(lv===2)return{id:'c',text:'Some cups <b>bob up and down</b> too. Wait for a good line, then tap.',path:[[200,S.H*.7]],dur:1000};
