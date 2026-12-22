@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../native/native-audio.js"></script>
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Grand Pastry &amp; Bakery Studio – Kellen Games</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#2d1c12;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;color:#3d2314}
+#app{position:fixed;inset:0;overflow:hidden;background:#2d1c12}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* Parisian Patisserie Top HUD */
+#hud{position:absolute;top:0;left:0;right:0;z-index:10;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none;display:flex;flex-direction:column;gap:6px;max-width:520px;margin:0 auto}
+#topbar{display:flex;align-items:center;gap:8px;background:rgba(255,249,239,0.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(202,152,88,0.48);border-radius:20px;padding:6px 8px;box-shadow:0 6px 20px rgba(45,24,10,0.28);pointer-events:auto}
+.hbtn{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(186,132,68,0.42);background:linear-gradient(180deg,#fffef9,#f6e5ca);color:#5e3418;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(64,34,12,0.16);transition:transform .12s}
+.hbtn:active{transform:scale(0.92)}
+#titleWrap{flex:1;min-width:0;padding:0 2px}
+#recipeName{font:800 14px/1.15 Georgia,"Times New Roman",serif;color:#3d200e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recipeSub{font:700 11px/1.2 system-ui,sans-serif;color:#9e5d2c;display:flex;align-items:center;gap:6px}
+
+/* 4-Station Ribbon */
+#steps{display:flex;gap:5px;justify-content:center;pointer-events:none}
+.sp{flex:1;text-align:center;font:800 10px/1 system-ui,sans-serif;padding:5px 4px;border-radius:12px;background:rgba(48,28,16,0.72);color:rgba(255,244,226,0.76);border:1px solid rgba(255,222,174,0.24);backdrop-filter:blur(6px);transition:all .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp.active{background:linear-gradient(180deg,#f6b44e,#d47520);color:#fff;border-color:#ffe7b0;box-shadow:0 3px 10px rgba(212,117,32,0.46)}
+.sp.done{background:rgba(66,130,78,0.9);color:#f2fff2;border-color:rgba(196,248,200,0.52)}
+
+/* Patisserie Instruction Parchment Banner */
+#banner{margin:2px auto 0;max-width:356px;width:100%;background:linear-gradient(180deg,rgba(255,252,243,0.95),rgba(249,238,218,0.94));border:1.5px solid rgba(202,152,88,0.56);border-radius:16px;padding:8px 14px;box-shadow:0 6px 18px rgba(36,18,6,0.26);text-align:center;pointer-events:none;transition:transform .25s,opacity .25s}
+#bannerStep{font:800 10px/1.1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:#b85f1b;margin-bottom:2px}
+#bannerText{font:700 13px/1.28 system-ui,sans-serif;color:#3e2210}
+
+/* Bottom Interactive Patisserie Tray */
+#trayWrap{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 10px max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;pointer-events:none}
+#tray{background:linear-gradient(180deg,rgba(66,38,22,0.92),rgba(44,24,13,0.95));border:1.5px solid rgba(230,184,122,0.44);border-radius:22px;padding:10px 8px;box-shadow:0 -6px 24px rgba(18,8,2,0.46);backdrop-filter:blur(10px);pointer-events:auto;transition:transform .25s,opacity .25s}
+#tray.hidden{opacity:0;transform:translateY(24px);pointer-events:none}
+
+/* Ingredient Picker Grid */
+.ingGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ingBtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,rgba(255,248,236,0.95),rgba(244,228,200,0.92));border:1.5px solid rgba(206,158,96,0.55);border-radius:14px;padding:5px 4px 6px;cursor:pointer;box-shadow:0 3px 8px rgba(24,10,2,0.28);transition:transform .14s,opacity .2s,border-color .2s;min-height:72px}
+.ingBtn:active{transform:scale(0.94)}
+.ingBtn img{width:44px;height:44px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(40,18,6,0.22))}
+.ingBtn span{font:800 10.5px/1.1 system-ui,sans-serif;color:#422411;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ingBtn.picked{opacity:0.42;border-color:#68b36b;background:linear-gradient(180deg,#e9f8ea,#d4eed7);pointer-events:none}
+.ingBtn.picked::after{content:"✓";position:absolute;top:4px;right:6px;font:900 13px/1 system-ui,sans-serif;color:#2f7d36}
+.ingBtn.wrong{animation:wiggle .35s ease}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Action Bar (Whisk / Shape / Oven / Display) */
+.actBar{display:flex;align-items:center;gap:10px;padding:2px 4px}
+.actInfo{flex:1;min-width:0;color:#fff5e4}
+.actTitle{font:800 13px/1.2 system-ui,sans-serif;color:#ffe2a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actDesc{font:600 11px/1.25 system-ui,sans-serif;color:rgba(255,244,226,0.86);margin-top:2px}
+.ctaBtn{flex:none;border:none;border-radius:16px;padding:11px 16px;font:800 13px/1 system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#f5a63a,#d16b16);box-shadow:0 4px 14px rgba(209,107,22,0.45),inset 0 1px 0 rgba(255,242,210,0.5);cursor:pointer;transition:transform .12s,filter .15s}
+.ctaBtn:active{transform:scale(0.95)}
+.ctaBtn.green{background:linear-gradient(180deg,#4eb363,#2e8541);box-shadow:0 4px 14px rgba(46,133,65,0.45),inset 0 1px 0 rgba(220,255,225,0.45)}
+
+/* Finishing Garnish Row */
+.finRow{display:flex;gap:7px;margin-bottom:8px}
+.finBtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(180deg,rgba(255,248,236,0.95),rgba(244,228,200,0.92));border:1.5px solid rgba(206,158,96,0.58);border-radius:14px;padding:6px 4px;cursor:pointer;transition:transform .12s,opacity .2s}
+.finBtn:active{transform:scale(0.94)}
+.finBtn .ico{font-size:20px;line-height:1}
+.finBtn span{font:800 10.5px/1.1 system-ui,sans-serif;color:#422411;text-align:center}
+.finBtn.done{background:linear-gradient(180deg,#e9f8ea,#d4eed7);border-color:#5eb066}
+
+/* Modals (Recipe Card, Picker, Notes) */
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(28,15,8,0.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.card{width:100%;max-width:360px;max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,#fffdf8,#f8ebd5);border:2px solid rgba(204,152,86,0.65);border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 48px rgba(18,8,2,0.5);text-align:center;color:#3d2210}
+.starsRow{font-size:28px;letter-spacing:6px;margin-bottom:4px}
+.card h2{margin:2px 0 4px;font:800 20px/1.18 Georgia,"Times New Roman",serif;color:#3a1d0c}
+.sub{font:700 12px/1.3 system-ui,sans-serif;color:#9b5b2a;margin-bottom:10px}
+.cardPastry{width:118px;height:118px;object-fit:contain;margin:2px auto 8px;display:block;filter:drop-shadow(0 8px 14px rgba(56,28,8,0.28))}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.badge{font:800 11px/1 system-ui,sans-serif;padding:5px 9px;border-radius:999px;background:rgba(220,152,66,0.2);color:#7c4316;border:1px solid rgba(204,142,68,0.42)}
+.tipBox{text-align:left;background:rgba(255,255,255,0.72);border:1px solid rgba(204,156,94,0.42);border-radius:14px;padding:10px 12px;margin-bottom:10px;font:600 12px/1.4 system-ui,sans-serif;color:#4a2b16}
+.tipBox b{display:block;font:800 10.5px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#b45c18;margin-bottom:3px}
+.btnRow{display:flex;gap:8px;margin-top:8px}
+.mbtn{flex:1;border:none;border-radius:14px;padding:11px 12px;font:800 13px/1 system-ui,sans-serif;cursor:pointer}
+.mbtn.primary{background:linear-gradient(180deg,#f5a63a,#d16b16);color:#fff;box-shadow:0 4px 12px rgba(209,107,22,0.38)}
+.mbtn.ghost{background:rgba(130,78,36,0.12);color:#5c3317;border:1px solid rgba(160,104,54,0.32)}
+
+/* 12-Recipe Picker Grid */
+#pickerList{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:left;margin:10px 0}
+.pItem{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.82);border:1.5px solid rgba(204,156,94,0.42);border-radius:14px;padding:7px 8px;cursor:pointer;transition:transform .12s,border-color .15s}
+.pItem:active{transform:scale(0.96)}
+.pItem.cur{border-color:#d47520;background:#fff7e6;box-shadow:0 3px 10px rgba(212,117,32,0.2)}
+.pItem img{width:40px;height:40px;object-fit:contain;flex:none}
+.pMeta{min-width:0;flex:1}
+.pTitle{font:800 11.5px/1.18 Georgia,serif;color:#3d200e;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pTag{font:700 10px/1.2 system-ui,sans-serif;color:#9b5b2a;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <div id="hud">
+    <div id="topbar">
+      <button class="hbtn" id="bPick" title="Pastry Menu">📖</button>
+      <div id="titleWrap">
+        <div id="recipeName">Flaky Butter Croissants</div>
+        <div id="recipeSub"><span id="recipeIdx">Recipe 1/12</span><span>·</span><span id="recipeOrigin">French Viennoiserie</span></div>
+      </div>
+      <button class="hbtn" id="bInfo" title="Recipe Notes">📋</button>
+      <button class="hbtn" id="bSound" title="Sound">🔊</button>
+    </div>
+
+    <div id="steps">
+      <div class="sp active" id="st0">1. Mix</div>
+      <div class="sp" id="st1">2. Shape</div>
+      <div class="sp" id="st2">3. Bake</div>
+      <div class="sp" id="st3">4. Glaze</div>
+    </div>
+
+    <div id="banner">
+      <div id="bannerStep">MEASURE &amp; MIX</div>
+      <div id="bannerText">Tap the authentic recipe ingredients into the copper bowl</div>
+    </div>
+  </div>
+
+  <div id="trayWrap">
+    <div id="tray"></div>
+  </div>
+
+  <!-- Gourmet Pastry Recipe Card Modal -->
+  <div class="modal" id="winModal">
+    <div class="card">
+      <div class="starsRow" id="winStars">⭐⭐⭐</div>
+      <img class="cardPastry" id="winImg" alt="">
+      <h2 id="winTitle">Flaky Butter Croissants</h2>
+      <div class="sub" id="winSub">Patisserie Masterpiece · French Viennoiserie</div>
+      <div class="badges" id="winBadges"></div>
+      <div class="tipBox"><b id="winTipLabel">Master Baker's Tip</b><span id="winTip"></span></div>
+      <div class="btnRow">
+        <button class="mbtn ghost" id="bAgain">Bake Again</button>
+        <button class="mbtn primary" id="bNext">Next Recipe →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-Recipe Picker Modal -->
+  <div class="modal" id="pickModal">
+    <div class="card">
+      <h2 id="pickTitle">Patisserie Menu</h2>
+      <div class="sub" id="pickSub">12 Authentic Handcrafted Baking Recipes</div>
+      <div id="pickerList"></div>
+      <div class="btnRow">
+        <button class="mbtn ghost" id="bClosePick">Back to Bakery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe Info Modal -->
+  <div class="modal" id="infoModal">
+    <div class="card">
+      <h2 id="infoTitle">Baker's Notebook</h2>
+      <div class="sub" id="infoSub">Authentic Ingredients &amp; Craft</div>
+      <div class="tipBox"><b id="infoIngLabel">Ingredients</b><span id="infoIngs"></span></div>
+      <div class="tipBox"><b id="infoTipLabel">Pastry Technique</b><span id="infoTip"></span></div>
+      <div class="btnRow">
+        <button class="mbtn primary" id="bCloseInfo">Got It!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---- Language Detection (EN / VI / ZH) ---- */
+function detectLang(){
+  var q = new URLSearchParams(location.search).get('lang');
+  if(q && /^(en|vi|zh)/.test(q)) return q.slice(0,2);
+  try{
+    var saved = localStorage.getItem('pg_lang') || localStorage.getItem('lang');
+    if(saved && /^(en|vi|zh)/.test(saved)) return saved.slice(0,2);
+  }catch(e){}
+  var nav = (navigator.language || 'en').toLowerCase();
+  if(nav.indexOf('vi') === 0) return 'vi';
+  if(nav.indexOf('zh') === 0) return 'zh';
+  return 'en';
+}
+var LANG = detectLang();
+
+var UI = {
+  en: {
+    steps: ['1. Mix','2. Shape','3. Bake','4. Glaze'],
+    recipeOf: function(i,n){ return 'Recipe '+(i+1)+'/'+n; },
+    mixStep: 'MEASURE & MIX',
+    mixPick: function(left){ return 'Tap the authentic recipe ingredients into the copper bowl ('+left+' left)'; },
+    mixWhiskStep: 'WHISK & FOLD',
+    mixWhiskText: 'Swirl inside the copper bowl or tap Whisk to blend a silky dough',
+    whiskBtn: 'Whisk Bowl 🥄',
+    whiskTitle: 'Blend Smooth Dough',
+    whiskDesc: 'Swirl in circles or tap Whisk to aerate evenly',
+    shapeStep: 'SHAPE & FILL',
+    rollText: 'Swipe across the marble bench to roll & fold smooth pastry layers',
+    pipeText: 'Trace the golden rings with the piping bag for delicate swirls',
+    fillText: 'Swipe across the pastry shell to spoon rich filling & fruit',
+    rollBtn: 'Roll & Fold',
+    pipeBtn: 'Pipe Swirl',
+    fillBtn: 'Spoon & Fill',
+    bakeStep: 'STONE-DECK OVEN',
+    bakeText: 'Hold Warm Hearth or swirl the tray to rise and bake golden-brown!',
+    bakeDone: 'Golden crust & warm aroma — moving to the Patisserie Counter!',
+    bakeBtn: 'Warm Hearth 🔥',
+    bakeTitle: 'Golden-Zone Oven',
+    bakeDesc: 'Tap or hold Warm Hearth — calm golden heat, never burns',
+    glazeStep: 'GLAZE & PATISSERIE DISPLAY',
+    glazeText: 'Add finishing glazes, powdered sugar, and fresh garnish!',
+    glazeReady: 'Patisserie masterpiece ready — tap Present Pastry!',
+    serveBtn: 'Present Pastry ✨',
+    serveTitle: 'Patisserie Showcase',
+    serveDesc: 'Tap finishing touches above, then present your creation',
+    finGlaze: 'Drizzle Glaze',
+    finDust: 'Sugar Dust',
+    finCream: 'Pipe Cream',
+    finGarnish: 'Fresh Garnish',
+    winSub: 'Patisserie Masterpiece',
+    winTipLabel: "Master Baker's Tip",
+    again: 'Bake Again',
+    next: 'Next Recipe →',
+    pickTitle: 'Patisserie Menu',
+    pickSub: '12 Authentic Handcrafted Baking Recipes',
+    closePick: 'Back to Bakery',
+    infoTitle: "Baker's Notebook",
+    infoSub: 'Authentic Ingredients & Craft',
+    infoIngLabel: 'Ingredients',
+    infoTipLabel: 'Pastry Technique',
+    gotIt: 'Got It!',
+    wrongHint: 'Not in this recipe — check the glowing ingredients!',
+    badgeFlaky: 'Golden Crust',
+    badgeCraft: 'Hand-Shaped',
+    badgeArtisan: 'Artisan Finish',
+    bakedBadge: 'Baked'
+  },
+  vi: {
+    steps: ['1. Trộn','2. Tạo hình','3. Nướng','4. Phủ kem'],
+    recipeOf: function(i,n){ return 'Công thức '+(i+1)+'/'+n; },
+    mixStep: 'ĐONG & TRỘN BỘT',
+    mixPick: function(left){ return 'Chạm đúng nguyên liệu vào tô đồng (còn '+left+' món)'; },
+    mixWhiskStep: 'ĐÁNH & NHÀO BỘT',
+    mixWhiskText: 'Xoay vòng trong tô đồng hoặc bấm Đánh Bột cho mịn',
+    whiskBtn: 'Đánh Bột 🥄',
+    whiskTitle: 'Trộn Bột Mịn Màng',
+    whiskDesc: 'Xoay vòng hoặc bấm Đánh Bột để hòa quyện đều',
+    shapeStep: 'CÁN & TẠO HÌNH',
+    rollText: 'Vuốt qua bàn đá cẩm thạch để cán và gấp lớp bột mịn',
+    pipeText: 'Vẽ theo vòng vàng bằng túi bắt kem thật khéo léo',
+    fillText: 'Vuốt nhẹ để phết nhân kem và xếp trái cây tươi ngon',
+    rollBtn: 'Cán & Gấp',
+    pipeBtn: 'Bắt Kem',
+    fillBtn: 'Phết Nhân',
+    bakeStep: 'LÒ ĐÁ NƯỚNG BÁNH',
+    bakeText: 'Giữ nút Nhiệt Vàng hoặc xoay khay cho bánh nở vàng ươm!',
+    bakeDone: 'Bánh chín vàng thơm lừng — chuyển sang quầy trưng bày!',
+    bakeBtn: 'Nhiệt Vàng 🔥',
+    bakeTitle: 'Lò Nướng Vùng Vàng',
+    bakeDesc: 'Chạm hoặc giữ Nhiệt Vàng — nhiệt êm dịu, không sợ cháy',
+    glazeStep: 'PHỦ SỐT & TRƯNG BÀY',
+    glazeText: 'Rưới sốt bóng, rắc đường bột và trang trí trái cây tươi!',
+    glazeReady: 'Tuyệt phẩm bánh ngọt đã sẵn sàng — bấm Trưng Bày!',
+    serveBtn: 'Trưng Bày ✨',
+    serveTitle: 'Quầy Bánh Pháp',
+    serveDesc: 'Chọn lớp phủ yêu thích phía trên rồi trưng bày bánh',
+    finGlaze: 'Rưới Sốt',
+    finDust: 'Rắc Đường',
+    finCream: 'Bắt Kem',
+    finGarnish: 'Trang Trí',
+    winSub: 'Tuyệt Phẩm Tiệm Bánh',
+    winTipLabel: 'Mẹo Làm Bánh Thực Tế',
+    again: 'Nướng Lại',
+    next: 'Món Tiếp →',
+    pickTitle: 'Thực Đơn Tiệm Bánh',
+    pickSub: '12 Công Thức Bánh Nướng Thủ Công',
+    closePick: 'Về Bếp Bánh',
+    infoTitle: 'Sổ Tay Thợ Bánh',
+    infoSub: 'Nguyên Liệu & Kỹ Thuật Chuẩn',
+    infoIngLabel: 'Nguyên Liệu',
+    infoTipLabel: 'Kỹ Thuật Nướng',
+    gotIt: 'Đã Hiểu!',
+    wrongHint: 'Không có trong công thức này — thử nguyên liệu khác nhé!',
+    badgeFlaky: 'Vỏ Vàng Giòn',
+    badgeCraft: 'Tạo Hình Khéo',
+    badgeArtisan: 'Trang Trí Đẹp',
+    bakedBadge: 'Đã nướng'
+  },
+  zh: {
+    steps: ['1. 搅拌','2. 塑形','3. 烘烤','4. 装饰'],
+    recipeOf: function(i,n){ return '第 '+(i+1)+'/'+n+' 道食谱'; },
+    mixStep: '称量与搅拌',
+    mixPick: function(left){ return '点击正确的烘焙原料放入铜碗（还剩 '+left+' 样）'; },
+    mixWhiskStep: '搅打与揉合',
+    mixWhiskText: '在铜碗中画圈搅拌或点击搅拌按钮，做出丝滑面团',
+    whiskBtn: '搅拌面糊 🥄',
+    whiskTitle: '均匀搅打面团',
+    whiskDesc: '画圈滑动或点击按钮，让面糊细腻蓬松',
+    shapeStep: '擀皮与塑形',
+    rollText: '在大理石台面上来回滑动，擀平并折叠酥皮层次',
+    pipeText: '沿金色圆环滑动裱花袋，挤出精致花纹',
+    fillText: '轻滑糕点壳，铺上丝滑卡仕达与新鲜水果',
+    rollBtn: '擀平折叠',
+    pipeBtn: '挤出花纹',
+    fillBtn: '铺放内馅',
+    bakeStep: '石板烘焙烤炉',
+    bakeText: '按住暖炉加热或轻旋烤盘，看糕点蓬松烤至金黄！',
+    bakeDone: '外皮金黄香气四溢——准备移至法式甜品台！',
+    bakeBtn: '暖炉烘烤 🔥',
+    bakeTitle: '黄金温区石炉',
+    bakeDesc: '点击或长按加热——温和金黄火候，绝不烤焦',
+    glazeStep: '淋面与甜品陈列',
+    glazeText: '淋上丝滑糖釉、撒上糖霜，并点缀新鲜水果！',
+    glazeReady: '法式甜品杰作完成——点击呈上糕点！',
+    serveBtn: '呈上糕点 ✨',
+    serveTitle: '法式甜品陈列台',
+    serveDesc: '点击上方装饰点缀，再展示你的烘焙杰作',
+    finGlaze: '淋上糖釉',
+    finDust: '撒糖霜',
+    finCream: '挤奶油',
+    finGarnish: '鲜果点缀',
+    winSub: '甜品大师杰作',
+    winTipLabel: '真实烘焙小贴士',
+    again: '再烤一次',
+    next: '下一道食谱 →',
+    pickTitle: '甜品工坊菜单',
+    pickSub: '12 道经典手工烘焙食谱',
+    closePick: '返回烘焙台',
+    infoTitle: '烘焙师笔记',
+    infoSub: '正宗原料与手工技法',
+    infoIngLabel: '主要原料',
+    infoTipLabel: '烘焙技巧',
+    gotIt: '知道了！',
+    wrongHint: '这道食谱不用这个原料哦，再试试看！',
+    badgeFlaky: '金黄酥脆',
+    badgeCraft: '匠心塑形',
+    badgeArtisan: '精致装饰',
+    bakedBadge: '已烘焙'
+  }
+}[LANG];
+
+/* ---- Ingredient Catalog ---- */
+var BASE = '../assets/games/grand-pastry-bakery/';
+var INGS = {
+  butter:     { img: BASE+'ing/butter.png',     en:'Cultured Butter',  vi:'Bơ Lạt Pháp',      zh:'发酵黄油' },
+  eggs:       { img: BASE+'ing/eggs.png',       en:'Farm Eggs',        vi:'Trứng Gà Tươi',    zh:'农场鲜蛋' },
+  flour:      { img: BASE+'ing/flour.png',      en:'Pastry Flour',     vi:'Bột Mì Mịn',       zh:'低筋面粉' },
+  strawberry: { img: BASE+'ing/strawberry.png', en:'Strawberries',     vi:'Dâu Tây Tươi',     zh:'新鲜草莓' },
+  blueberry:  { img: BASE+'ing/blueberry.png',  en:'Blueberries',      vi:'Việt Quất',        zh:'野生蓝莓' },
+  raspberry:  { img: BASE+'ing/raspberry.png',  en:'Raspberries',      vi:'Phúc Bồn Tử',      zh:'红树莓' },
+  chocolate:  { img: BASE+'ing/chocolate.png',  en:'Dark Chocolate',   vi:'Sô-cô-la Đen',     zh:'黑巧克力' },
+  vanilla:    { img: BASE+'ing/vanilla.png',    en:'Vanilla Bean',     vi:'Vani Tự Nhiên',    zh:'香草荚' },
+  cinnamon:   { img: BASE+'ing/cinnamon.png',   en:'Cinnamon',         vi:'Quế Thơm',         zh:'肉桂棒' },
+  honey:      { img: BASE+'ing/honey.png',      en:'Wildflower Honey', vi:'Mật Ong Rừng',     zh:'花蜜' },
+  lemon:      { img: BASE+'ing/lemon.png',      en:'Fresh Lemon',      vi:'Chanh Vàng',       zh:'新鲜柠檬' },
+  cream:      { img: BASE+'ing/cream.png',      en:'Whipped Cream',    vi:'Kem Tươi Đánh',    zh:'打发淡奶油' },
+  almonds:    { img: BASE+'ing/almonds.png',    en:'Sliced Almonds',   vi:'Hạnh Nhân Lát',    zh:'杏仁片' },
+  sugar:      { img: BASE+'ing/sugar.png',      en:'Powdered Sugar',   vi:'Đường Bột Mịn',    zh:'细糖霜' },
+  orchard:    { img: BASE+'ing/orchard.png',    en:'Orchard Fruit',    vi:'Táo & Đào Chín',   zh:'果园桃苹果' },
+  rosemary:   { img: BASE+'ing/rosemary.png',   en:'Fresh Rosemary',   vi:'Hương Thảo Tươi',  zh:'新鲜迷迭香' }
+};
+
+/* ---- 12 Authentic Baking Recipes ---- */
+var RECIPES = [
+  {
+    id:'croissant', pastry:BASE+'pastry/croissant.png', mode:'roll', glazeColor:'#d98b2b', garnish:'almonds',
+    name:{ en:'Flaky Butter Croissants', vi:'Bánh Sừng Bò Bơ Pháp', zh:'法式黄油可颂' },
+    origin:{ en:'French Viennoiserie', vi:'Bánh Ngọt Pháp', zh:'法式维也纳酥点' },
+    ings:['flour','butter','eggs','sugar'], distractors:['rosemary','blueberry'],
+    tip:{
+      en:'Keep butter chilled while folding dough so gentle steam puffs up dozens of crisp, honeycomb layers in the stone oven.',
+      vi:'Giữ bơ luôn lạnh khi gấp bột để hơi nước làm bánh phồng thành hàng chục lớp giòn tan trong lò.',
+      zh:'折叠面团时保持黄油冰凉，烘烤时水汽会撑起层层酥脆蜂窝。'
+    }
+  },
+  {
+    id:'berry-tart', pastry:BASE+'pastry/berry-tart.png', mode:'fill', glazeColor:'#e86a5a', garnish:'strawberry',
+    name:{ en:'Fresh Berry Custard Tart', vi:'Bánh Tart Kem Trứng Quả Mọng', zh:'鲜果卡仕达塔' },
+    origin:{ en:'Classic Patisserie', vi:'Tiệm Bánh Cổ Điển', zh:'经典法式甜品' },
+    ings:['flour','butter','vanilla','strawberry','blueberry'], distractors:['rosemary'],
+    tip:{
+      en:'Blind-bake the fluted tart shell until pale golden before filling with silky vanilla bean pastry cream so the crust stays crisp.',
+      vi:'Nướng sơ vỏ bánh tart đến khi vàng nhẹ trước khi cho kem vani để đáy bánh luôn giòn rụm.',
+      zh:'先将花边塔壳盲烤至微金黄，再填入香草卡仕达酱，塔底才更酥脆。'
+    }
+  },
+  {
+    id:'cinnamon-roll', pastry:BASE+'pastry/cinnamon-roll.png', mode:'roll', glazeColor:'#fff6e8', garnish:'cinnamon',
+    name:{ en:'Warm Glazed Cinnamon Rolls', vi:'Bánh Cuộn Quế Phủ Kem', zh:'暖心糖霜肉桂卷' },
+    origin:{ en:'Morning Bakehouse', vi:'Lò Bánh Buổi Sáng', zh:'晨间烘焙坊' },
+    ings:['flour','butter','cinnamon','sugar','eggs'], distractors:['lemon'],
+    tip:{
+      en:'Brush the warm cinnamon spirals with vanilla cream glaze right out of the oven so it melts softly into every swirl.',
+      vi:'Phết lớp kem vani khi bánh cuộn quế vừa ra lò còn ấm để sốt tan nhẹ vào từng vòng xoắn.',
+      zh:'肉桂卷刚出炉趁热淋上香草糖霜，会温柔融进每一圈漩涡。'
+    }
+  },
+  {
+    id:'strawberry-cake', pastry:BASE+'pastry/strawberry-cake.png', mode:'pipe', glazeColor:'#fff8f2', garnish:'strawberry',
+    name:{ en:'Strawberry Cream Layer Cake', vi:'Bánh Kem Dâu Tây Nhiều Tầng', zh:'草莓奶油千层蛋糕' },
+    origin:{ en:'Patisserie Celebration', vi:'Bánh Tiệc Ngọt', zh:'庆典甜品蛋糕' },
+    ings:['flour','eggs','cream','strawberry','vanilla'], distractors:['rosemary'],
+    tip:{
+      en:'Whip cold cream just to soft clouds and fold gently between cooled sponge layers with sweet sliced strawberries.',
+      vi:'Đánh kem lạnh vừa bông mềm rồi phết nhẹ giữa các lớp bánh bông lan nguội cùng dâu tây tươi.',
+      zh:'将冷藏淡奶油打发至轻盈云朵状，夹在放凉的海绵蛋糕与鲜草莓之间。'
+    }
+  },
+  {
+    id:'chocolate-eclair', pastry:BASE+'pastry/chocolate-eclair.png', mode:'pipe', glazeColor:'#452214', garnish:'almonds',
+    name:{ en:'Dark Chocolate Éclairs', vi:'Bánh Su Kem Dài Sô-cô-la', zh:'黑巧克力闪电泡芙' },
+    origin:{ en:'Parisian Choux', vi:'Bánh Su Paris', zh:'巴黎泡芙经典' },
+    ings:['flour','butter','eggs','chocolate','vanilla'], distractors:['orchard'],
+    tip:{
+      en:'Pipe smooth even strips of choux dough and bake without opening the oven early so steam creates a light hollow center for cream.',
+      vi:'Bắt bột su thành dải đều tay và nướng kín hơi để bánh rỗng ruột hoàn hảo cho nhân kem vani.',
+      zh:'均匀挤出泡芙面糊，烘烤前期别急着开炉门，蒸汽会撑出饱满空心。'
+    }
+  },
+  {
+    id:'blueberry-muffin', pastry:BASE+'pastry/blueberry-muffin.png', mode:'fill', glazeColor:'#f4d38b', garnish:'blueberry',
+    name:{ en:'Wild Blueberry Streusel Muffins', vi:'Bánh Muffin Việt Quất Vụn Bơ', zh:'野生蓝莓酥粒玛芬' },
+    origin:{ en:'Hearth Bakery', vi:'Lò Bánh Gia Đình', zh:'暖炉烘焙屋' },
+    ings:['flour','butter','eggs','blueberry','lemon'], distractors:['chocolate'],
+    tip:{
+      en:'Toss blueberries in a spoonful of flour before folding into batter so they stay evenly suspended from top to bottom.',
+      vi:'Áo việt quất qua một chút bột mì trước khi trộn để quả không bị chìm xuống đáy bánh.',
+      zh:'将蓝莓裹一层薄面粉再拌入面糊，烤好后蓝莓会均匀分布不会沉底。'
+    }
+  },
+  {
+    id:'braided-brioche', pastry:BASE+'pastry/braided-brioche.png', mode:'roll', glazeColor:'#d88a28', garnish:'almonds',
+    name:{ en:'Golden Braided Brioche', vi:'Bánh Mì Hoa Cúc Tết Bím', zh:'金黄编辫布里欧修' },
+    origin:{ en:'French Boulangerie', vi:'Tiệm Bánh Mì Pháp', zh:'法式手工面包房' },
+    ings:['flour','butter','eggs','honey','vanilla'], distractors:['raspberry'],
+    tip:{
+      en:'Braid three even ropes of butter-rich dough and brush with warm egg-honey wash for a glowing satin golden crust.',
+      vi:'Tết đều ba dải bột giàu bơ rồi phết lớp trứng mật ong để mặt bánh bóng mượt vàng óng.',
+      zh:'将三条黄油面团编成均匀麻花辫，刷上蜂蜜蛋液即可烤出绸缎般金黄光泽。'
+    }
+  },
+  {
+    id:'lemon-meringue', pastry:BASE+'pastry/lemon-meringue.png', mode:'pipe', glazeColor:'#fff7d6', garnish:'lemon',
+    name:{ en:'Zesty Lemon Meringue Tart', vi:'Bánh Tart Chanh Kem Meringue', zh:'清新柠檬蛋白霜塔' },
+    origin:{ en:'French Tartlet', vi:'Bánh Tart Chanh Pháp', zh:'法式柠香甜塔' },
+    ings:['flour','butter','eggs','lemon','sugar'], distractors:['cinnamon'],
+    tip:{
+      en:'Pipe glossy meringue right to the edge of the warm lemon curd so the swirling peaks toast golden without shrinking.',
+      vi:'Bắt lớp meringue kín sát viền vỏ bánh trên nền sốt chanh ấm để chóp kem nướng vàng đều thật đẹp.',
+      zh:'将蛋白霜紧密挤至塔壳边缘，烘烤时尖峰会焦糖化金黄且不易回缩。'
+    }
+  },
+  {
+    id:'apple-galette', pastry:BASE+'pastry/apple-galette.png', mode:'roll', glazeColor:'#d6872c', garnish:'almonds',
+    name:{ en:'Rustic Honey Apple Galette', vi:'Bánh Táo Mật Ong Vỏ Gấp', zh:'乡村蜂蜜苹果派' },
+    origin:{ en:'Orchard Pastry', vi:'Bánh Vườn Quả', zh:'果园乡村酥派' },
+    ings:['flour','butter','orchard','honey','cinnamon'], distractors:['blueberry'],
+    tip:{
+      en:'Fan thinly sliced apples in overlapping petals and pleat the flaky butter crust gently around the edge—no tart pan needed.',
+      vi:'Xếp lát táo mỏng theo hình cánh hoa rồi gấp nếp viền vỏ bơ mộc mạc, không cần khuôn vẫn thật đẹp.',
+      zh:'将薄苹果片叠成花瓣状，随手折起黄油派皮边缘，无需模具也很迷人。'
+    }
+  },
+  {
+    id:'raspberry-macarons', pastry:BASE+'pastry/raspberry-macarons.png', mode:'pipe', glazeColor:'#e86d8a', garnish:'raspberry',
+    name:{ en:'Parisian Raspberry Macarons', vi:'Bánh Macaron Phúc Bồn Tử Paris', zh:'巴黎树莓马卡龙' },
+    origin:{ en:'Confiserie', vi:'Bánh Ngọt Cao Cấp', zh:'巴黎精致糖果坊' },
+    ings:['almonds','eggs','sugar','raspberry','vanilla'], distractors:['rosemary'],
+    tip:{
+      en:'Let piped almond shells rest until dry to the touch before baking so smooth domes rise with delicate ruffled feet.',
+      vi:'Để mặt bánh macaron se khô nhẹ trước khi nướng để bánh nở vòm mịn và có chân ren đặc trưng.',
+      zh:'挤好杏仁面糊后静置晾干表皮再入炉，就能烤出光滑圆顶和精致蕾丝裙边。'
+    }
+  },
+  {
+    id:'peach-crumble', pastry:BASE+'pastry/peach-crumble.png', mode:'fill', glazeColor:'#e09234', garnish:'orchard',
+    name:{ en:'Caramelized Peach Crumble', vi:'Đào Nướng Vụn Bơ Mật Ong', zh:'焦糖蜜桃酥粒烤杯' },
+    origin:{ en:'Orchard Hearth', vi:'Bếp Lò Mùa Hè', zh:'果园暖心烤点' },
+    ings:['orchard','butter','flour','cinnamon','honey'], distractors:['chocolate'],
+    tip:{
+      en:'Pinch cold butter into flour and spice until pea-sized crumbs form—they bake into a golden crunch over bubbling peaches.',
+      vi:'Bóp bơ lạnh cùng bột và quế thành vụn nhỏ để khi nướng tạo lớp phủ giòn rụm trên đào chín.',
+      zh:'把冰黄油与面粉肉桂搓成豌豆大酥粒，烤后在冒泡蜜桃上香脆迷人。'
+    }
+  },
+  {
+    id:'sourdough-boule', pastry:BASE+'pastry/sourdough-boule.png', mode:'roll', glazeColor:'#c98134', garnish:'rosemary',
+    name:{ en:'Artisan Rosemary Sourdough Boule', vi:'Bánh Mì Men Tự Nhiên Hương Thảo', zh:'迷迭香手工酸种欧包' },
+    origin:{ en:'Country Boulangerie', vi:'Lò Bánh Mì Thủ Công', zh:'乡村石炉面包坊' },
+    ings:['flour','rosemary','honey','butter'], distractors:['strawberry','chocolate'],
+    tip:{
+      en:'Score a curved leaf slash across the flour-dusted dough right before baking so the loaf blooms tall with a crackling crust.',
+      vi:'Khứa nhẹ đường cong hình lá trên mặt bột rắc phấn trước khi nướng để ổ bánh nở cao và giòn vỏ.',
+      zh:'入炉前在撒满面粉的面团上划出优雅叶纹，烘烤时欧包会饱满绽放。'
+    }
+  }
+];
+
+/* ---- Image Loader ---- */
+var IMGS = {};
+function loadImg(key, src){
+  var im = new Image();
+  im.src = src;
+  IMGS[key] = im;
+}
+loadImg('bg0', BASE+'bg-pastry-bench.jpg');
+loadImg('bg1', BASE+'bg-brick-oven.jpg');
+loadImg('bg2', BASE+'bg-display.jpg');
+loadImg('bowl', BASE+'mixing-bowl.png');
+loadImg('dough', BASE+'dough-ball.png');
+loadImg('tray', BASE+'baking-tray.png');
+loadImg('stand', BASE+'cake-stand.png');
+loadImg('pin', BASE+'ing/rollingpin.png');
+loadImg('bag', BASE+'ing/pipingbag.png');
+Object.keys(INGS).forEach(function(k){ loadImg('ing_'+k, INGS[k].img); });
+RECIPES.forEach(function(r){ loadImg('p_'+r.id, r.pastry); });
+
+/* ---- Synthesized WebAudio Bakery Soundscape ---- */
+var soundOn = true;
+var ac = null;
+function ensureAC(){
+  if(!soundOn) return null;
+  if(!ac){
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if(Ctx) try{ ac = new Ctx(); }catch(e){}
+  }
+  if(ac && ac.state === 'suspended') try{ ac.resume(); }catch(e){}
+  return ac;
+}
+function playTone(freq, dur, type, vol, slideTo){
+  var ctx = ensureAC(); if(!ctx) return;
+  var now = ctx.currentTime;
+  var osc = ctx.createOscillator();
+  var g = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, now);
+  if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(vol || 0.08, now + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + dur + 0.02);
+}
+function playNoise(dur, freq, vol){
+  var ctx = ensureAC(); if(!ctx) return;
+  var len = Math.floor(ctx.sampleRate * dur);
+  var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  var d = buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.exp(-i/(len*0.45));
+  var src = ctx.createBufferSource(); src.buffer = buf;
+  var flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = freq || 1200; flt.Q.value = 1.2;
+  var g = ctx.createGain(); g.gain.value = vol || 0.06;
+  src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+  src.start();
+}
+function sfxDrop(){ playTone(420, 0.14, 'triangle', 0.09, 640); playNoise(0.08, 900, 0.04); }
+function sfxWrong(){ playTone(210, 0.16, 'sine', 0.06, 175); }
+function sfxWhisk(){ playNoise(0.11, 1600, 0.045); playTone(320 + Math.random()*90, 0.09, 'sine', 0.035, 420); }
+function sfxRoll(){ playNoise(0.14, 700, 0.05); playTone(250, 0.1, 'triangle', 0.03, 290); }
+function sfxPipe(){ playNoise(0.12, 2200, 0.04); playTone(520 + Math.random()*120, 0.12, 'sine', 0.04, 680); }
+function sfxOvenTick(){ playNoise(0.09, 500, 0.035); playTone(280 + bakeProgress*1.8, 0.08, 'sine', 0.025); }
+function sfxOvenChime(){
+  [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx){
+    setTimeout(function(){ playTone(f, 0.42, 'triangle', 0.08); }, idx * 90);
+  });
+}
+function sfxHarp(){
+  [392, 493.88, 587.33, 783.99, 987.77, 1174.66].forEach(function(f, idx){
+    setTimeout(function(){ playTone(f, 0.55, 'sine', 0.075); }, idx * 75);
+  });
+}
+
+/* ---- Progress Persistence ---- */
+var STORE_KEY = 'kg_grand_pastry_bakery_v1';
+var completed = {};
+try{
+  var raw = localStorage.getItem(STORE_KEY);
+  if(raw) completed = JSON.parse(raw) || {};
+}catch(e){}
+function saveDone(id){
+  completed[id] = 3;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(completed)); }catch(e){}
+  try{
+    if(window.parent && window.parent !== window){
+      window.parent.postMessage({ type:'pg_progress', game:'grand-pastry-bakery', level:lv+1, completed:Object.keys(completed).length, total:RECIPES.length }, '*');
+    }
+  }catch(e){}
+}
+
+/* ---- Canvas & State ---- */
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var W = 390, H = 844, DPR = 2;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+}
+resize();
+window.addEventListener('resize', resize);
+
+var lv = 0;
+var station = 0; // 0=Mix, 1=Shape, 2=Bake, 3=Glaze
+var pickedIngs = [];
+var flyingIngs = [];
+var mixPhase = 'pick'; // 'pick' | 'whisk'
+var whiskProgress = 0;
+var whiskAngle = 0;
+
+var shapeProgress = 0;
+var pipeDots = [];
+var toolPos = { x: 0, y: 0, active: false };
+
+var bakeProgress = 0;
+var holdingHeat = false;
+var ovenGlow = 0;
+var bakeDone = false;
+
+var finishes = { glaze:false, dust:false, cream:false, garnish:false };
+var dustMotes = [];
+var glazeRibbons = [];
+var garnishDrops = [];
+var served = false;
+
+var fxPop = [];
+var steamParts = [];
+for(var si=0;si<18;si++){
+  steamParts.push({ x:(Math.random()-0.5)*90, y:Math.random()*130, vy:20+Math.random()*18, r:12+Math.random()*16, a:0.25+Math.random()*0.25, ph:Math.random()*6.28 });
+}
+
+/* ---- DOM Elements ---- */
+var elName = document.getElementById('recipeName');
+var elIdx = document.getElementById('recipeIdx');
+var elOrigin = document.getElementById('recipeOrigin');
+var elBannerStep = document.getElementById('bannerStep');
+var elBannerText = document.getElementById('bannerText');
+var elTray = document.getElementById('tray');
+var elSteps = [0,1,2,3].map(function(i){ return document.getElementById('st'+i); });
+
+function curRecipe(){ return RECIPES[lv]; }
+
+function spawnPop(x, y, color, count){
+  for(var i=0;i<(count||12);i++){
+    var ang = Math.random()*6.283;
+    var spd = 45 + Math.random()*130;
+    fxPop.push({ x:x, y:y, vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd - 40, r:3+Math.random()*4.5, a:1, color:color || '#ffe39a' });
+  }
+}
+
+function updateStepsUI(){
+  for(var i=0;i<4;i++){
+    var el = elSteps[i];
+    el.textContent = (i < station ? '✓ ' : '') + UI.steps[i];
+    el.className = 'sp' + (i === station ? ' active' : (i < station ? ' done' : ''));
+  }
+}
+
+function setBanner(stepTxt, bodyTxt){
+  elBannerStep.textContent = stepTxt;
+  elBannerText.textContent = bodyTxt;
+}
+
+/* ---- Build Bottom Tray UI per Station ---- */
+function renderTray(){
+  var r = curRecipe();
+  elTray.classList.remove('hidden');
+  if(station === 0){
+    if(mixPhase === 'pick'){
+      var left = r.ings.length - pickedIngs.length;
+      setBanner(UI.mixStep, UI.mixPick(left));
+      // Combine recipe ingredients + distractors in stable shuffled order per recipe
+      var pool = r.ings.concat(r.distractors).slice(0, 6);
+      pool.sort(function(a,b){
+        var ha = (a.charCodeAt(0)*31 + lv*17) % 97;
+        var hb = (b.charCodeAt(0)*31 + lv*17) % 97;
+        return ha - hb;
+      });
+      var html = '<div class="ingGrid">';
+      pool.forEach(function(k){
+        var isPicked = pickedIngs.indexOf(k) !== -1;
+        html += '<button class="ingBtn'+(isPicked?' picked':'')+'" data-ing="'+k+'">'
+             +  '<img src="'+INGS[k].img+'" alt="">'
+             +  '<span>'+INGS[k][LANG]+'</span></button>';
+      });
+      html += '</div>';
+      elTray.innerHTML = html;
+      elTray.querySelectorAll('.ingBtn').forEach(function(btn){
+        btn.addEventListener('click', function(){ onPickIng(btn.getAttribute('data-ing'), btn); });
+      });
+    } else {
+      setBanner(UI.mixWhiskStep, UI.mixWhiskText);
+      elTray.innerHTML = '<div class="actBar"><div class="actInfo"><div class="actTitle">'+UI.whiskTitle+' · '+Math.round(whiskProgress)+'%</div><div class="actDesc">'+UI.whiskDesc+'</div></div><button class="ctaBtn" id="bWhisk">'+UI.whiskBtn+'</button></div>';
+      document.getElementById('bWhisk').addEventListener('click', function(){ advanceWhisk(24); });
+    }
+  } else if(station === 1){
+    var txt = r.mode === 'roll' ? UI.rollText : (r.mode === 'pipe' ? UI.pipeText : UI.fillText);
+    var bTxt = r.mode === 'roll' ? UI.rollBtn : (r.mode === 'pipe' ? UI.pipeBtn : UI.fillBtn);
+    setBanner(UI.shapeStep, txt);
+    elTray.innerHTML = '<div class="actBar"><div class="actInfo"><div class="actTitle">'+r.name[LANG]+' · '+Math.round(shapeProgress)+'%</div><div class="actDesc">'+txt+'</div></div><button class="ctaBtn" id="bShape">'+bTxt+'</button></div>';
+    document.getElementById('bShape').addEventListener('click', function(){ advanceShape(22); });
+  } else if(station === 2){
+    setBanner(UI.bakeStep, bakeDone ? UI.bakeDone : UI.bakeText);
+    elTray.innerHTML = '<div class="actBar"><div class="actInfo"><div class="actTitle">'+UI.bakeTitle+' · '+Math.round(bakeProgress)+'%</div><div class="actDesc">'+UI.bakeDesc+'</div></div><button class="ctaBtn" id="bBake">'+UI.bakeBtn+'</button></div>';
+    var bb = document.getElementById('bBake');
+    bb.addEventListener('pointerdown', function(){ holdingHeat = true; advanceBake(14); });
+    bb.addEventListener('pointerup', function(){ holdingHeat = false; });
+    bb.addEventListener('pointerleave', function(){ holdingHeat = false; });
+    bb.addEventListener('click', function(){ advanceBake(12); });
+  } else {
+    var finCount = (finishes.glaze?1:0)+(finishes.dust?1:0)+(finishes.cream?1:0)+(finishes.garnish?1:0);
+    setBanner(UI.glazeStep, finCount >= 2 ? UI.glazeReady : UI.glazeText);
+    elTray.innerHTML =
+      '<div class="finRow">'
+      + '<button class="finBtn'+(finishes.glaze?' done':'')+'" data-fin="glaze"><div class="ico">🍯</div><span>'+UI.finGlaze+'</span></button>'
+      + '<button class="finBtn'+(finishes.dust?' done':'')+'" data-fin="dust"><div class="ico">❄️</div><span>'+UI.finDust+'</span></button>'
+      + '<button class="finBtn'+(finishes.cream?' done':'')+'" data-fin="cream"><div class="ico">🧁</div><span>'+UI.finCream+'</span></button>'
+      + '<button class="finBtn'+(finishes.garnish?' done':'')+'" data-fin="garnish"><div class="ico">🍓</div><span>'+UI.finGarnish+'</span></button>'
+      + '</div>'
+      + '<div class="actBar"><div class="actInfo"><div class="actTitle">'+r.name[LANG]+'</div><div class="actDesc">'+UI.serveDesc+'</div></div>'
+      + '<button class="ctaBtn '+(finCount>=1?'green':'')+'" id="bServe">'+UI.serveBtn+'</button></div>';
+    elTray.querySelectorAll('.finBtn').forEach(function(b){
+      b.addEventListener('click', function(){ applyFinish(b.getAttribute('data-fin')); });
+    });
+    document.getElementById('bServe').addEventListener('click', servePastry);
+  }
+}
+
+function onPickIng(k, btn){
+  var r = curRecipe();
+  if(r.ings.indexOf(k) === -1){
+    sfxWrong();
+    btn.classList.remove('wrong');
+    void btn.offsetWidth;
+    btn.classList.add('wrong');
+    setBanner(UI.mixStep, UI.wrongHint);
+    return;
+  }
+  if(pickedIngs.indexOf(k) !== -1) return;
+  pickedIngs.push(k);
+  sfxDrop();
+  var rect = btn.getBoundingClientRect();
+  flyingIngs.push({
+    key: 'ing_'+k,
+    sx: rect.left + rect.width/2,
+    sy: rect.top + rect.height/2,
+    tx: W*0.5 + (Math.random()-0.5)*36,
+    ty: H*0.53 + (Math.random()-0.5)*16,
+    t: 0
+  });
+  spawnPop(W*0.5, H*0.53, '#fff5dc', 10);
+  if(pickedIngs.length >= r.ings.length){
+    setTimeout(function(){
+      if(station === 0 && mixPhase === 'pick'){
+        mixPhase = 'whisk';
+        renderTray();
+      }
+    }, 360);
+  }
+  renderTray();
+}
+
+function advanceWhisk(delta){
+  if(station !== 0 || mixPhase !== 'whisk') return;
+  whiskProgress = Math.min(100, whiskProgress + delta);
+  whiskAngle += 0.85;
+  sfxWhisk();
+  spawnPop(W*0.5 + Math.cos(whiskAngle)*36, H*0.53 + Math.sin(whiskAngle)*22, '#fff5d8', 5);
+  var titleEl = elTray.querySelector('.actTitle');
+  if(titleEl) titleEl.textContent = UI.whiskTitle + ' · ' + Math.round(whiskProgress) + '%';
+  if(whiskProgress >= 100){
+    sfxOvenChime();
+    spawnPop(W*0.5, H*0.53, '#ffd97d', 20);
+    setTimeout(function(){ enterStation(1); }, 350);
+  }
+}
+
+function advanceShape(delta, px, py){
+  if(station !== 1) return;
+  var r = curRecipe();
+  shapeProgress = Math.min(100, shapeProgress + delta);
+  if(r.mode === 'pipe') sfxPipe(); else sfxRoll();
+  var tx = px || (W*0.5 + (Math.random()-0.5)*85);
+  var ty = py || (H*0.53 + (Math.random()-0.5)*50);
+  pipeDots.push({ x:tx, y:ty, r:10+Math.random()*6, c: r.mode==='pipe' ? '#fff7e6' : r.glazeColor });
+  spawnPop(tx, ty, '#fff4d8', 6);
+  var titleEl = elTray.querySelector('.actTitle');
+  if(titleEl) titleEl.textContent = r.name[LANG] + ' · ' + Math.round(shapeProgress) + '%';
+  if(shapeProgress >= 100){
+    sfxOvenChime();
+    spawnPop(W*0.5, H*0.53, '#ffda78', 22);
+    setTimeout(function(){ enterStation(2); }, 380);
+  }
+}
+
+function advanceBake(delta){
+  if(station !== 2 || bakeDone) return;
+  bakeProgress = Math.min(100, bakeProgress + delta);
+  ovenGlow = Math.min(1, ovenGlow + 0.35);
+  sfxOvenTick();
+  var titleEl = elTray.querySelector('.actTitle');
+  if(titleEl) titleEl.textContent = UI.bakeTitle + ' · ' + Math.round(bakeProgress) + '%';
+  if(bakeProgress >= 100){
+    bakeDone = true;
+    holdingHeat = false;
+    sfxOvenChime();
+    spawnPop(W*0.5, H*0.52, '#ffcf6b', 28);
+    setBanner(UI.bakeStep, UI.bakeDone);
+    setTimeout(function(){ enterStation(3); }, 650);
+  }
+}
+
+function applyFinish(type){
+  if(station !== 3) return;
+  var r = curRecipe();
+  finishes[type] = true;
+  sfxPipe();
+  var cx = W*0.5, cy = H*0.48;
+  if(type === 'glaze'){
+    glazeRibbons = [];
+    for(var i=0;i<7;i++) glazeRibbons.push({ x:cx-58+i*19, y:cy-28+(i%2)*14, h:40+Math.random()*28, c:r.glazeColor });
+    spawnPop(cx, cy, r.glazeColor, 14);
+  } else if(type === 'dust'){
+    for(var d=0;d<36;d++) dustMotes.push({ x:cx+(Math.random()-0.5)*135, y:cy-75-Math.random()*50, ty:cy+(Math.random()-0.5)*85, r:1.8+Math.random()*2.5, a:0.9 });
+    spawnPop(cx, cy-20, '#ffffff', 16);
+  } else if(type === 'cream'){
+    spawnPop(cx, cy-26, '#fffaf0', 16);
+  } else if(type === 'garnish'){
+    garnishDrops = [
+      { x:cx-76, y:cy+34, rot:-0.25, sc:0.9 },
+      { x:cx+78, y:cy+30, rot:0.28, sc:0.88 },
+      { x:cx-52, y:cy+58, rot:-0.12, sc:0.78 },
+      { x:cx+54, y:cy+56, rot:0.16, sc:0.8 }
+    ];
+    spawnPop(cx, cy+20, '#ff8e72', 16);
+  }
+  renderTray();
+}
+
+function servePastry(){
+  if(station !== 3) return;
+  served = true;
+  var r = curRecipe();
+  saveDone(r.id);
+  sfxHarp();
+  spawnPop(W*0.5, H*0.46, '#ffe27a', 36);
+  document.getElementById('winImg').src = r.pastry;
+  document.getElementById('winTitle').textContent = r.name[LANG];
+  document.getElementById('winSub').textContent = UI.winSub + ' · ' + r.origin[LANG];
+  document.getElementById('winTipLabel').textContent = UI.winTipLabel;
+  document.getElementById('winTip').textContent = r.tip[LANG];
+  document.getElementById('bAgain').textContent = UI.again;
+  document.getElementById('bNext').textContent = UI.next;
+  document.getElementById('winBadges').innerHTML =
+    '<span class="badge">🥐 '+UI.badgeFlaky+'</span>'
+    + '<span class="badge">✨ '+UI.badgeCraft+'</span>'
+    + '<span class="badge">⭐ '+UI.badgeArtisan+'</span>';
+  document.getElementById('winModal').classList.add('open');
+}
+
+function enterStation(st){
+  station = st;
+  holdingHeat = false;
+  updateStepsUI();
+  renderTray();
+}
+
+function loadRecipe(index){
+  lv = ((index % RECIPES.length) + RECIPES.length) % RECIPES.length;
+  var r = curRecipe();
+  station = 0;
+  pickedIngs = [];
+  flyingIngs = [];
+  mixPhase = 'pick';
+  whiskProgress = 0;
+  whiskAngle = 0;
+  shapeProgress = 0;
+  pipeDots = [];
+  bakeProgress = 0;
+  holdingHeat = false;
+  ovenGlow = 0;
+  bakeDone = false;
+  finishes = { glaze:false, dust:false, cream:false, garnish:false };
+  dustMotes = [];
+  glazeRibbons = [];
+  garnishDrops = [];
+  served = false;
+
+  elName.textContent = r.name[LANG];
+  elIdx.textContent = UI.recipeOf(lv, RECIPES.length);
+  elOrigin.textContent = r.origin[LANG];
+  document.getElementById('winModal').classList.remove('open');
+  document.getElementById('pickModal').classList.remove('open');
+  document.getElementById('infoModal').classList.remove('open');
+  updateStepsUI();
+  renderTray();
+}
+
+/* ---- Canvas Pointer Interaction ---- */
+var pointerDown = false;
+var lastPx = 0, lastPy = 0;
+canvas.addEventListener('pointerdown', function(e){
+  pointerDown = true;
+  lastPx = e.clientX; lastPy = e.clientY;
+  toolPos = { x:e.clientX, y:e.clientY, active:true };
+  if(station === 0 && mixPhase === 'whisk') advanceWhisk(8);
+  else if(station === 1) advanceShape(9, e.clientX, e.clientY);
+  else if(station === 2){ holdingHeat = true; advanceBake(7); }
+});
+canvas.addEventListener('pointermove', function(e){
+  if(!pointerDown) return;
+  var dx = e.clientX - lastPx, dy = e.clientY - lastPy;
+  var dist = Math.hypot(dx, dy);
+  toolPos = { x:e.clientX, y:e.clientY, active:true };
+  if(dist > 14){
+    lastPx = e.clientX; lastPy = e.clientY;
+    if(station === 0 && mixPhase === 'whisk') advanceWhisk(dist * 0.22);
+    else if(station === 1) advanceShape(dist * 0.2, e.clientX, e.clientY);
+    else if(station === 2) advanceBake(dist * 0.14);
+  }
+});
+window.addEventListener('pointerup', function(){
+  pointerDown = false;
+  holdingHeat = false;
+  toolPos.active = false;
+});
+
+/* ---- Modals & Topbar Buttons ---- */
+document.getElementById('bSound').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '🔊' : '🔇';
+});
+document.getElementById('bPick').addEventListener('click', function(){
+  document.getElementById('pickTitle').textContent = UI.pickTitle;
+  document.getElementById('pickSub').textContent = UI.pickSub;
+  document.getElementById('bClosePick').textContent = UI.closePick;
+  var list = document.getElementById('pickerList');
+  list.innerHTML = RECIPES.map(function(r, idx){
+    var done = completed[r.id] ? ' · ⭐⭐⭐' : '';
+    return '<div class="pItem'+(idx===lv?' cur':'')+'" data-idx="'+idx+'">'
+         + '<img src="'+r.pastry+'" alt="">'
+         + '<div class="pMeta"><div class="pTitle">'+(idx+1)+'. '+r.name[LANG]+'</div>'
+         + '<div class="pTag">'+r.origin[LANG]+done+'</div></div></div>';
+  }).join('');
+  list.querySelectorAll('.pItem').forEach(function(it){
+    it.addEventListener('click', function(){ loadRecipe(parseInt(it.getAttribute('data-idx'),10)); });
+  });
+  document.getElementById('pickModal').classList.add('open');
+});
+document.getElementById('bClosePick').addEventListener('click', function(){
+  document.getElementById('pickModal').classList.remove('open');
+});
+document.getElementById('bInfo').addEventListener('click', function(){
+  var r = curRecipe();
+  document.getElementById('infoTitle').textContent = UI.infoTitle;
+  document.getElementById('infoSub').textContent = r.name[LANG] + ' · ' + r.origin[LANG];
+  document.getElementById('infoIngLabel').textContent = UI.infoIngLabel;
+  document.getElementById('infoIngs').textContent = r.ings.map(function(k){ return INGS[k][LANG]; }).join(' · ');
+  document.getElementById('infoTipLabel').textContent = UI.infoTipLabel;
+  document.getElementById('infoTip').textContent = r.tip[LANG];
+  document.getElementById('bCloseInfo').textContent = UI.gotIt;
+  document.getElementById('infoModal').classList.add('open');
+});
+document.getElementById('bCloseInfo').addEventListener('click', function(){
+  document.getElementById('infoModal').classList.remove('open');
+});
+document.getElementById('bAgain').addEventListener('click', function(){ loadRecipe(lv); });
+document.getElementById('bNext').addEventListener('click', function(){ loadRecipe(lv + 1); });
+
+/* ---- Drawing Helpers ---- */
+function drawCover(img){
+  if(!img || !img.complete || !img.naturalWidth) return;
+  var sc = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+  var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+  ctx.drawImage(img, (W - dw)/2, (H - dh)/2, dw, dh);
+}
+function drawCentered(img, cx, cy, sz, rot, alpha){
+  if(!img || !img.complete || !img.naturalWidth) return;
+  ctx.save();
+  ctx.translate(cx, cy);
+  if(rot) ctx.rotate(rot);
+  if(alpha !== undefined) ctx.globalAlpha = alpha;
+  ctx.drawImage(img, -sz/2, -sz/2, sz, sz);
+  ctx.restore();
+}
+
+/* ---- Main Render Loop ---- */
+var lastT = performance.now();
+function loop(now){
+  var dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  var t = now / 1000;
+  var r = curRecipe();
+
+  if(station === 2 && holdingHeat && !bakeDone){
+    advanceBake(dt * 34);
+  }
+  ovenGlow = Math.max(0.25, ovenGlow - dt * 0.4);
+
+  ctx.save();
+  ctx.scale(DPR, DPR);
+  ctx.clearRect(0, 0, W, H);
+
+  // 1. Illustrated Station Backdrop
+  var bgKey = station <= 1 ? 'bg0' : (station === 2 ? 'bg1' : 'bg2');
+  drawCover(IMGS[bgKey]);
+
+  var cx = W * 0.5;
+  var cy = H * 0.52;
+
+  // 2. Station-Specific Illustrated Scene
+  if(station === 0){
+    // Soft contact shadow under copper mixing bowl
+    ctx.save();
+    var sh = ctx.createRadialGradient(cx, cy+58, 12, cx, cy+58, 118);
+    sh.addColorStop(0, 'rgba(42,20,8,0.42)');
+    sh.addColorStop(1, 'rgba(42,20,8,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.ellipse(cx, cy+58, 116, 40, 0, 0, 6.28); ctx.fill();
+    ctx.restore();
+
+    // Copper mixing bowl
+    drawCentered(IMGS.bowl, cx, cy + 10, Math.min(W*0.64, 250));
+
+    // Inside-bowl batter & picked ingredients
+    if(pickedIngs.length > 0){
+      var fillR = 44 + (pickedIngs.length / r.ings.length) * 26;
+      ctx.save();
+      var bg = ctx.createRadialGradient(cx, cy-4, 8, cx, cy-4, fillR);
+      bg.addColorStop(0, mixPhase === 'whisk' ? '#fff4d4' : '#f9e5b8');
+      bg.addColorStop(1, '#e0bc7c');
+      ctx.fillStyle = bg;
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath(); ctx.ellipse(cx, cy-8, fillR, fillR*0.62, 0, 0, 6.28); ctx.fill();
+
+      // Swirling whisk ribbons when mixing
+      if(mixPhase === 'whisk'){
+        ctx.strokeStyle = 'rgba(255,252,240,0.75)';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        for(var sw=0;sw<3;sw++){
+          var a0 = whiskAngle + sw * 2.09;
+          ctx.beginPath();
+          ctx.arc(cx, cy-8, 18 + sw*12, a0, a0 + 1.4);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // Show picked ingredient sprites nestled inside bowl before whisking completes
+      var showAlpha = mixPhase === 'pick' ? 1 : Math.max(0, 1 - whiskProgress / 80);
+      if(showAlpha > 0.02){
+        pickedIngs.forEach(function(k, idx){
+          var ang = (idx / Math.max(1, pickedIngs.length)) * 6.28 + whiskAngle * 0.4;
+          var rad = 22 * (1 - whiskProgress / 130);
+          drawCentered(IMGS['ing_'+k], cx + Math.cos(ang)*rad, cy - 10 + Math.sin(ang)*rad*0.6, 52, ang*0.15, showAlpha);
+        });
+      }
+    }
+
+    // Flying ingredients arcing into the bowl
+    for(var fi=flyingIngs.length-1;fi>=0;fi--){
+      var f = flyingIngs[fi];
+      f.t += dt * 3.1;
+      if(f.t >= 1){ flyingIngs.splice(fi, 1); continue; }
+      var u = f.t;
+      var fx = f.sx + (f.tx - f.sx)*u;
+      var fy = f.sy + (f.ty - f.sy)*u - Math.sin(u * Math.PI)*95;
+      drawCentered(IMGS[f.key], fx, fy, 64*(1 - u*0.25), u*0.5);
+    }
+
+    // Progress ring around bowl during whisking
+    if(mixPhase === 'whisk'){
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,244,218,0.35)';
+      ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(cx, cy+2, 118, -Math.PI/2, Math.PI*1.5); ctx.stroke();
+      ctx.strokeStyle = '#f5a63a';
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(cx, cy+2, 118, -Math.PI/2, -Math.PI/2 + (whiskProgress/100)*6.283); ctx.stroke();
+      ctx.restore();
+    }
+  } else if(station === 1){
+    // Station 1: Shape & Fill on Flour-Dusted Marble Bench
+    ctx.save();
+    var dsh = ctx.createRadialGradient(cx, cy+36, 15, cx, cy+36, 130);
+    dsh.addColorStop(0, 'rgba(54,28,10,0.32)');
+    dsh.addColorStop(1, 'rgba(54,28,10,0)');
+    ctx.fillStyle = dsh;
+    ctx.beginPath(); ctx.ellipse(cx, cy+36, 128, 48, 0, 0, 6.28); ctx.fill();
+    ctx.restore();
+
+    // Dough transforms smoothly into the shaped pastry silhouette
+    var prog = shapeProgress / 100;
+    if(r.mode === 'roll'){
+      // Dough stretches wider as you roll, then reveals shaped pastry
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1 + prog*0.32, 1 - prog*0.08);
+      drawCentered(IMGS.dough, 0, 0, 210, 0, Math.max(0.15, 1 - prog*0.7));
+      ctx.restore();
+      if(prog > 0.25){
+        drawCentered(IMGS['p_'+r.id], cx, cy, 195 + prog*35, 0, Math.min(0.95, (prog - 0.25) * 1.25));
+      }
+    } else {
+      // Pipe / Fill mode: show pale unbaked pastry shell + glowing guide rings
+      drawCentered(IMGS['p_'+r.id], cx, cy, 220, 0, 0.45 + prog*0.52);
+      // Glowing guide rings
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = 'rgba(245,166,58,'+(0.85 - prog*0.5).toFixed(2)+')';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(cx, cy, 78, 0, 6.28); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Piped / filled accents
+    pipeDots.slice(-26).forEach(function(d){
+      ctx.save();
+      ctx.fillStyle = d.c;
+      ctx.globalAlpha = 0.82;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.28); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.beginPath(); ctx.arc(d.x - d.r*0.25, d.y - d.r*0.25, d.r*0.35, 0, 6.28); ctx.fill();
+      ctx.restore();
+    });
+
+    // Illustrated Rolling Pin or Piping Bag tool floating or following finger
+    var toolImg = r.mode === 'pipe' ? IMGS.bag : IMGS.pin;
+    var tx = toolPos.active ? toolPos.x + 28 : cx + Math.sin(t*2.4)*64;
+    var ty = toolPos.active ? toolPos.y - 34 : cy - 52 + Math.cos(t*2.4)*14;
+    drawCentered(toolImg, tx, ty, 126, r.mode === 'pipe' ? -0.35 : Math.sin(t*3)*0.12);
+
+    // Circular craft progress ring
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,244,218,0.4)';
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(cx, cy, 124, -Math.PI/2, Math.PI*1.5); ctx.stroke();
+    ctx.strokeStyle = '#e58822';
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy, 124, -Math.PI/2, -Math.PI/2 + prog*6.283); ctx.stroke();
+    ctx.restore();
+  } else if(station === 2){
+    // Station 2: Stone-Deck Bakery Oven
+    var progB = bakeProgress / 100;
+
+    // Warm golden oven hearth glow pulsing around tray
+    ctx.save();
+    var og = ctx.createRadialGradient(cx, cy, 35, cx, cy, 195);
+    og.addColorStop(0, 'rgba(255,176,64,'+(0.28 + ovenGlow*0.24).toFixed(3)+')');
+    og.addColorStop(0.65, 'rgba(232,102,28,'+(0.14 + ovenGlow*0.14).toFixed(3)+')');
+    og.addColorStop(1, 'rgba(232,102,28,0)');
+    ctx.fillStyle = og;
+    ctx.beginPath(); ctx.arc(cx, cy, 195, 0, 6.28); ctx.fill();
+    ctx.restore();
+
+    // Parchment-lined baking tray
+    drawCentered(IMGS.tray, cx, cy + 16, Math.min(W*0.76, 300));
+
+    // Hero pastry rising & browning on the parchment tray!
+    var riseScale = 0.84 + progB * 0.24 + (holdingHeat ? Math.sin(t*14)*0.012 : 0);
+    ctx.save();
+    ctx.translate(cx, cy + 4);
+    ctx.scale(riseScale, riseScale);
+    // Warm golden-brown baking progression (pale dough -> rich caramelized golden pastry)
+    if(ctx.filter !== undefined){
+      var bri = (1.16 - progB * 0.16).toFixed(2);
+      var sat = (0.55 + progB * 0.55).toFixed(2);
+      ctx.filter = 'brightness('+bri+') saturate('+sat+')';
+    }
+    drawCentered(IMGS['p_'+r.id], 0, 0, 215);
+    ctx.restore();
+
+    // Golden-Zone Oven Heat Arc around the tray
+    ctx.save();
+    ctx.strokeStyle = 'rgba(46,22,8,0.48)';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy+8, 134, Math.PI*0.82, Math.PI*2.18); ctx.stroke();
+    var arcGrad = ctx.createLinearGradient(cx-130, cy, cx+130, cy);
+    arcGrad.addColorStop(0, '#ffd466');
+    arcGrad.addColorStop(0.65, '#f29224');
+    arcGrad.addColorStop(1, '#5ec468');
+    ctx.strokeStyle = arcGrad;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(cx, cy+8, 134, Math.PI*0.82, Math.PI*0.82 + progB * Math.PI*1.36);
+    ctx.stroke();
+    ctx.restore();
+
+    // Warm rising oven steam wisps
+    for(var s=0;s<steamParts.length;s++){
+      var stp = steamParts[s];
+      stp.y += stp.vy * dt * (0.7 + progB);
+      if(stp.y > 140){ stp.y = 0; stp.x = (Math.random()-0.5)*95; }
+      var al = Math.sin((stp.y/140)*Math.PI) * stp.a * (0.35 + progB*0.55);
+      var sx = cx + stp.x + Math.sin(t*1.9 + stp.ph)*10;
+      var sy = cy - 18 - stp.y;
+      var sr = stp.r * (0.85 + stp.y/150);
+      var stg = ctx.createRadialGradient(sx, sy, 1, sx, sy, sr);
+      stg.addColorStop(0, 'rgba(255,248,232,'+al.toFixed(3)+')');
+      stg.addColorStop(1, 'rgba(255,248,232,0)');
+      ctx.fillStyle = stg;
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, 6.28); ctx.fill();
+    }
+  } else {
+    // Station 3: Glaze, Dust & Patisserie Display Counter
+    var dy = H * 0.49;
+
+    // Soft ambient sunlight halo behind cake stand
+    ctx.save();
+    var halo = ctx.createRadialGradient(cx, dy-12, 20, cx, dy-12, 165);
+    halo.addColorStop(0, 'rgba(255,244,210,0.45)');
+    halo.addColorStop(1, 'rgba(255,244,210,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, dy-12, 165, 0, 6.28); ctx.fill();
+    ctx.restore();
+
+    // Vintage porcelain cake stand pedestal
+    drawCentered(IMGS.stand, cx, dy + 44, Math.min(W*0.74, 290));
+
+    // Hero baked pastry resting on the porcelain stand
+    drawCentered(IMGS['p_'+r.id], cx, dy - 16, Math.min(W*0.58, 232));
+
+    // Glaze drizzle ribbons
+    if(finishes.glaze){
+      ctx.save();
+      ctx.lineCap = 'round';
+      glazeRibbons.forEach(function(gl){
+        ctx.strokeStyle = gl.c;
+        ctx.globalAlpha = 0.72;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(gl.x, gl.y);
+        ctx.quadraticCurveTo(gl.x + 8, gl.y + gl.h*0.5, gl.x - 4, gl.y + gl.h);
+        ctx.stroke();
+        // Gloss highlight
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(gl.x-1, gl.y+2);
+        ctx.quadraticCurveTo(gl.x+6, gl.y+gl.h*0.5, gl.x-5, gl.y+gl.h-4);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Whipped cream rosette garnish
+    if(finishes.cream){
+      drawCentered(IMGS.ing_cream, cx, dy - 78, 66);
+    }
+
+    // Fresh fruit / almond / rosemary garnish around cake pedestal
+    if(finishes.garnish){
+      var gImg = IMGS['ing_' + r.garnish];
+      garnishDrops.forEach(function(gd){
+        drawCentered(gImg, gd.x, gd.y, 62 * gd.sc, gd.rot);
+      });
+    }
+
+    // Falling & settled powdered sugar snow motes
+    if(finishes.dust){
+      ctx.save();
+      dustMotes.forEach(function(m){
+        if(m.y < m.ty) m.y += dt * 110;
+        ctx.fillStyle = 'rgba(255,255,255,'+m.a+')';
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.28); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    // Gentle warm patisserie steam wisps
+    for(var s2=0;s2<10;s2++){
+      var sp2 = steamParts[s2];
+      sp2.y += sp2.vy * dt * 0.7;
+      if(sp2.y > 125){ sp2.y = 0; sp2.x = (Math.random()-0.5)*76; }
+      var al2 = Math.sin((sp2.y/125)*Math.PI) * sp2.a * 0.42;
+      var sx2 = cx + sp2.x + Math.sin(t*1.6 + sp2.ph)*8;
+      var sy2 = dy - 56 - sp2.y;
+      var g2 = ctx.createRadialGradient(sx2, sy2, 1, sx2, sy2, sp2.r);
+      g2.addColorStop(0, 'rgba(255,252,244,'+al2.toFixed(3)+')');
+      g2.addColorStop(1, 'rgba(255,252,244,0)');
+      ctx.fillStyle = g2;
+      ctx.beginPath(); ctx.arc(sx2, sy2, sp2.r, 0, 6.28); ctx.fill();
+    }
+  }
+
+  // 3. Celebratory Flour / Sparkle Burst Particles
+  for(var f2=fxPop.length-1;f2>=0;f2--){
+    var p = fxPop[f2];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 210 * dt;
+    p.a -= dt * 1.55;
+    if(p.a <= 0){ fxPop.splice(f2, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = p.a;
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.restore();
+  requestAnimationFrame(loop);
+}
+
+/* ---- Clean QA Test Hooks ---- */
+window.__BAKERY = {
+  loadRecipe: loadRecipe,
+  enterStation: enterStation,
+  applyFinish: applyFinish,
+  servePastry: servePastry,
+  getState: function(){
+    return {
+      lv: lv,
+      recipeId: curRecipe().id,
+      recipeCount: RECIPES.length,
+      station: station,
+      mixPhase: mixPhase,
+      pickedCount: pickedIngs.length,
+      whiskProgress: whiskProgress,
+      shapeProgress: shapeProgress,
+      bakeProgress: bakeProgress,
+      bakeDone: bakeDone,
+      finishes: finishes,
+      served: served
+    };
+  }
+};
+
+loadRecipe(0);
+requestAnimationFrame(loop);
+})();
+</script>
+<script src="../js/bridge.js"></script>
+</body>
+</html>

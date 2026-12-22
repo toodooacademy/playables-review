@@ -792,5 +792,20 @@ window.PG_I18N["zh"] = {
   "game.pancake-flip.title": "翻转煎饼",
   "game.pancake-flip.desc": "向后拉再一弹，让每张煎饼在空中转个圈，金黄的一面朝上落到盘子里。",
   "game.free-kick-fox.title": "狐狸任意球",
-  "game.free-kick-fox.desc": "向后拉来瞄准，选好弧度，把球绕过毛茸茸的绵羊墙踢进球门。"
+  "game.free-kick-fox.desc": "向后拉来瞄准，选好弧度，把球绕过毛茸茸的绵羊墙踢进球门。",
+  /* ---- flagship ---- */
+  "game.clover-kingdom-run.title": "四叶草王国大冒险",
+  "game.clover-kingdom-run.desc": "穿梭四大童话世界，顶开雕花四叶草宝箱砖，踩着弹弹的四叶草软垫，收集星币，一路奔向童话城堡！",
+  "game.nova-wing-vanguard.title": "新星之翼先锋",
+  "game.nova-wing-vanguard.desc": "驾驶星际战机穿越四大星域，升级等离子炮，清除失控水晶无人机并挑战星际首领。",
+  "game.chefs-table-atelier.title": "主厨餐桌工坊",
+  "game.chefs-table-atelier.desc": "切配新鲜蔬菜，在铸铁锅中煎炒慢炖，撒上香草调味并摆盘，一步步完成12道地道世界食谱。",
+  "game.sunlit-harvest-farm.title": "阳光丰收农场",
+  "game.sunlit-harvest-farm.desc": "翻松沃土、播下传家蔬果种子、用铜水壶细心浇水，在春夏秋 15 关里收获满满的集市木箱。",
+  "game.grand-pastry-bakery.title": "法式烘焙甜品工坊",
+  "game.grand-pastry-bakery.desc": "搅拌黄油面团、擀制酥脆层次、在暖光石炉中烤至金黄，并亲手装饰12道经典法式甜品食谱。",
+  "game.starlight-kart-rally.title": "星光卡丁车大赛",
+  "game.starlight-kart-rally.desc": "驾驶水獭卡丁车驰骋四大杯赛12条风景赛道，施展漂移冲刺、收集星币并激活星棱晶技能。",
+  "game.coral-reef-odyssey.title": "珊瑚礁奇遇",
+  "game.coral-reef-odyssey.desc": "驾驶探索小潜艇畅游四大手绘海底世界，发射声呐唤醒巨蚌与符文门，护送小海龟回家。",
 };

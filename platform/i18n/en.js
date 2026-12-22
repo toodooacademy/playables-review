@@ -792,5 +792,20 @@ window.PG_I18N["en"] = {
   "game.pancake-flip.title": "Pancake Flip",
   "game.pancake-flip.desc": "Pull back and flick the pan so each pancake does a twirl in the air and lands golden side up on the plate.",
   "game.free-kick-fox.title": "Free-Kick Fox",
-  "game.free-kick-fox.desc": "Pull back to aim, pick a curl, and bend the ball around the fluffy sheep wall into the goal."
+  "game.free-kick-fox.desc": "Pull back to aim, pick a curl, and bend the ball around the fluffy sheep wall into the goal.",
+  /* ---- flagship ---- */
+  "game.clover-kingdom-run.title": "Clover Kingdom Run",
+  "game.clover-kingdom-run.desc": "Leap across four storybook worlds, bump carved clover treasure blocks, bounce on springy clover cushions, and gather Star Coins to reach the castle!",
+  "game.nova-wing-vanguard.title": "Nova Wing Vanguard",
+  "game.nova-wing-vanguard.desc": "Pilot your starfighter across 4 cosmic sectors, upgrade plasma cannons, and clear rogue crystal drones and bosses.",
+  "game.chefs-table-atelier.title": "Chef's Table Atelier",
+  "game.chefs-table-atelier.desc": "Chop fresh veggies, sear in a glowing skillet, season with herbs, and plate 12 authentic world recipes step by step.",
+  "game.sunlit-harvest-farm.title": "Sunlit Harvest Farm",
+  "game.sunlit-harvest-farm.desc": "Till rich garden soil, plant heirloom veggies, pour water with your copper can, and harvest 15 seasonal market crates.",
+  "game.grand-pastry-bakery.title": "Grand Pastry & Bakery Studio",
+  "game.grand-pastry-bakery.desc": "Mix butter dough, roll flaky layers, bake golden pastries in a glowing stone oven, and glaze 12 authentic patisserie recipes.",
+  "game.starlight-kart-rally.title": "Starlight Kart Rally",
+  "game.starlight-kart-rally.desc": "Race your otter kart across 12 scenic tracks in 4 Grand Cups with drift boosts, star-coins, and Star-Prism powers.",
+  "game.coral-reef-odyssey.title": "Coral Reef Odyssey",
+  "game.coral-reef-odyssey.desc": "Steer your explorer mini-sub across 4 illustrated ocean worlds, ping sonar to open giant clams and rune gates, and guide baby sea turtles home.",
 };

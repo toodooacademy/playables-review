@@ -792,5 +792,20 @@ window.PG_I18N["vi"] = {
   "game.pancake-flip.title": "Lật Bánh Kếp",
   "game.pancake-flip.desc": "Kéo lùi và búng chảo để mỗi chiếc bánh kếp xoay một vòng trên không rồi rơi xuống đĩa với mặt vàng ươm hướng lên.",
   "game.free-kick-fox.title": "Cáo Sút Phạt",
-  "game.free-kick-fox.desc": "Kéo lùi để ngắm, chọn độ cong và sút quả bóng vòng qua hàng rào cừu xù vào khung thành."
+  "game.free-kick-fox.desc": "Kéo lùi để ngắm, chọn độ cong và sút quả bóng vòng qua hàng rào cừu xù vào khung thành.",
+  /* ---- flagship ---- */
+  "game.clover-kingdom-run.title": "Vương Quốc Cỏ Ba Lá",
+  "game.clover-kingdom-run.desc": "Nhảy qua bốn thế giới cổ tích, húc khối kho báu cỏ ba lá chạm khắc, bật trên đệm cỏ ba lá đàn hồi và thu thập Xu Sao để tới lâu đài!",
+  "game.nova-wing-vanguard.title": "Phi Đội Cánh Nova",
+  "game.nova-wing-vanguard.desc": "Lái chiến cơ qua 4 vùng ngân hà, nâng cấp pháo plasma và chinh phục các đội drone pha lê cùng vệ binh trùm.",
+  "game.chefs-table-atelier.title": "Xưởng Bếp Trưởng",
+  "game.chefs-table-atelier.desc": "Cắt thái rau củ tươi, áp chảo vàng thơm, nêm thảo mộc và bày đĩa 12 công thức chuẩn vị thế giới từng bước một.",
+  "game.sunlit-harvest-farm.title": "Nông Trại Mùa Thu Hoạch",
+  "game.sunlit-harvest-farm.desc": "Xới đất màu mỡ, gieo hạt rau củ cổ điển, tưới nước bằng bình đồng và thu hoạch 15 thùng rau chợ làng qua ba mùa.",
+  "game.grand-pastry-bakery.title": "Xưởng Bánh Ngọt Pháp",
+  "game.grand-pastry-bakery.desc": "Trộn bột bơ mịn, cán lớp bánh giòn, nướng vàng thơm trong lò đá và phủ kem 12 công thức bánh ngọt chuẩn Pháp.",
+  "game.starlight-kart-rally.title": "Đua Xe Ánh Sao",
+  "game.starlight-kart-rally.desc": "Lái xe đua rái cá qua 12 đường đua rực rỡ trong 4 Cúp Lớn với cú lết tăng tốc, xu sao và kỹ năng Ngọc Lăng Kính.",
+  "game.coral-reef-odyssey.title": "Hành Trình Rạn San Hô",
+  "game.coral-reef-odyssey.desc": "Lái tàu ngầm thám hiểm qua 4 vùng biển minh họa, phát sonar mở trai khổng lồ cùng cổng cổ ngữ và dẫn rùa con về nhà.",
 };

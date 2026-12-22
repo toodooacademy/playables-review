@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../native/native-audio.js"></script>
+<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Sunlit Harvest Farm – Kellen Games</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a5226;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;color:#3d2415}
+#app{position:fixed;inset:0;overflow:hidden;background:#3a5226}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* Sleek Minimal Top HUD so 75%+ of the screen is open sunlit farmstead */
+#hud{position:absolute;top:0;left:0;right:0;z-index:10;padding:max(8px,env(safe-area-inset-top)) 10px 0;pointer-events:none;display:flex;flex-direction:column;gap:5px;max-width:480px;margin:0 auto}
+#topbar{display:flex;align-items:center;gap:6px;background:rgba(255,248,236,0.90);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(186,136,72,0.52);border-radius:18px;padding:4px 7px;box-shadow:0 4px 16px rgba(34,20,6,0.22);pointer-events:auto}
+.hbtn{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(176,124,60,0.42);background:linear-gradient(180deg,#fffdf8,#f4e0be);color:#5c3317;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 5px rgba(58,32,10,0.14);transition:transform .12s}
+.hbtn:active{transform:scale(0.92)}
+#titleWrap{flex:1;min-width:0;padding:0 2px}
+#levelTitle{font:800 13.5px/1.12 Georgia,"Times New Roman",serif;color:#3b1f0d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#levelSub{font:700 10.5px/1.18 system-ui,sans-serif;color:#865022;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#starPill{flex:none;display:flex;align-items:center;gap:3px;background:linear-gradient(180deg,#fff4d2,#f5d88c);border:1.5px solid rgba(194,136,40,0.52);border-radius:12px;padding:3px 8px;font:800 11.5px/1 system-ui,sans-serif;color:#6e3f0e}
+
+/* Compact Floating Village Market Order Badges */
+#orderStrip{display:inline-flex;align-self:center;align-items:center;gap:5px;background:rgba(44,28,14,0.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(238,198,136,0.42);border-radius:14px;padding:4px 8px;box-shadow:0 4px 12px rgba(20,12,4,0.24);pointer-events:auto;max-width:100%;overflow-x:auto}
+#orderCrateIcon{width:22px;height:22px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35))}
+#orderItems{display:flex;align-items:center;gap:5px;min-width:0}
+.oChip{display:flex;align-items:center;gap:3px;background:rgba(255,248,236,0.14);border:1px solid rgba(255,228,180,0.28);border-radius:10px;padding:2px 6px 2px 4px;transition:all .22s;flex:none;cursor:pointer}
+.oChip.done{background:rgba(78,156,70,0.88);border-color:rgba(202,250,185,0.75)}
+.oChip img{width:21px;height:21px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.3))}
+.oChip span{font:800 11.5px/1 system-ui,sans-serif;color:#fff7e8}
+
+/* Low-Profile Wooden Bottom Tool & Seed Tray */
+#dockWrap{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 10px max(8px,env(safe-area-inset-bottom));pointer-events:none;max-width:480px;margin:0 auto}
+#dock{background:linear-gradient(180deg,rgba(58,36,19,0.88),rgba(38,22,11,0.93));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid rgba(228,182,116,0.42);border-radius:20px;padding:6px 7px;box-shadow:0 -4px 20px rgba(18,10,2,0.36);pointer-events:auto;display:flex;flex-direction:column;gap:5px}
+#toolRow{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tBtn{display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 7px;border-radius:12px;border:1.5px solid rgba(255,224,174,0.24);background:linear-gradient(180deg,rgba(255,244,224,0.14),rgba(255,232,196,0.06));color:#fff5e4;cursor:pointer;transition:all .16s}
+.tBtn:active{transform:scale(0.95)}
+.tBtn.active{background:linear-gradient(180deg,#f6b74c,#cf7418);border-color:#ffe7aa;box-shadow:0 2px 10px rgba(235,148,38,0.48),inset 0 1px 0 rgba(255,255,255,0.42);color:#fff}
+.tBtn.pulse{animation:softPulse 1.6s ease-in-out infinite}
+.tBtn img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35))}
+.tBtn .tLbl{font:800 11px/1.1 system-ui,sans-serif}
+
+#seedRow{display:flex;gap:5px;justify-content:center;overflow-x:auto}
+.sBtn{flex:1;min-width:58px;max-width:92px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 4px 3px;border-radius:12px;border:1.5px solid rgba(255,224,174,0.22);background:linear-gradient(180deg,rgba(255,249,235,0.14),rgba(255,238,208,0.06));color:#ffefd6;cursor:pointer;transition:all .16s;position:relative}
+.sBtn:active{transform:scale(0.94)}
+.sBtn.active{background:linear-gradient(180deg,#7cc254,#4c8f30);border-color:#d8ffba;box-shadow:0 2px 10px rgba(96,174,62,0.48);color:#fff}
+.sBtn.pulse{animation:softPulse 1.6s ease-in-out infinite}
+.sBtn img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.32))}
+.sBtn .sName{font:800 9.5px/1.05 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sBtn .sBadge{position:absolute;top:2px;right:3px;min-width:16px;height:15px;padding:0 3px;border-radius:7px;background:#f4b338;color:#3d200a;font:800 9.5px/15px system-ui,sans-serif;text-align:center}
+.sBtn .sBadge.met{background:#5bb84c;color:#fff}
+
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,102,0.62)}50%{box-shadow:0 0 0 5px rgba(255,214,102,0)}}
+
+/* Modals (Almanac Level Picker & Harvest Celebration) */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(28,16,8,0.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.card{width:100%;max-width:366px;max-height:86vh;overflow-y:auto;background:linear-gradient(180deg,#fffaf0,#f6e6c8);border:2px solid #c9924a;border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 48px rgba(18,8,2,0.55);color:#3d2210;position:relative}
+.cardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cardTitle{font:800 19px/1.2 Georgia,"Times New Roman",serif;color:#3d200e}
+.closeBtn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(168,116,56,0.45);background:#fff7e8;color:#5c3317;font:800 16px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.seasonHead{font:800 12px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#8e4f1d;margin:10px 0 6px;display:flex;align-items:center;gap:6px}
+.lvlGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.lvlCell{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;border-radius:14px;border:1.5px solid rgba(180,126,62,0.4);background:linear-gradient(180deg,#fffdf8,#f2dfc0);cursor:pointer;transition:transform .12s}
+.lvlCell:active{transform:scale(0.94)}
+.lvlCell.cur{background:linear-gradient(180deg,#ffcb63,#e0861e);border-color:#fff2c6;color:#fff;box-shadow:0 3px 10px rgba(217,121,28,0.4)}
+.lvlNum{font:800 15px/1 system-ui,sans-serif}
+.lvlStars{font:700 10px/1.2 system-ui,sans-serif;color:#d68816;margin-top:3px;letter-spacing:1px}
+.lvlCell.cur .lvlStars{color:#fff7d6}
+
+/* Celebration Card */
+#winBody{text-align:center}
+#winCrateWrap{position:relative;width:180px;height:142px;margin:4px auto 6px}
+#winCrateImg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:154px;height:122px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(56,28,8,0.32))}
+#winVeggies{position:absolute;left:0;right:0;top:4px;height:86px;display:flex;align-items:center;justify-content:center}
+#winVeggies img{width:54px;height:54px;object-fit:contain;margin:0 -8px;filter:drop-shadow(0 3px 5px rgba(42,20,6,0.35))}
+#winStars{font-size:32px;letter-spacing:6px;color:#e89b1c;text-shadow:0 2px 6px rgba(186,112,12,0.35);margin:2px 0 4px}
+#winSub{font:700 13.5px/1.35 system-ui,sans-serif;color:#6e401c;margin:0 0 10px}
+#winUpgrade{display:none;margin:0 auto 12px;padding:8px 12px;border-radius:14px;background:linear-gradient(180deg,#e9f8dc,#d2efc0);border:1.5px solid #76b852;color:#2b5c1c;font:800 12.5px/1.3 system-ui,sans-serif}
+.winBtns{display:flex;gap:8px;margin-top:6px}
+.btnSec{flex:1;padding:11px 12px;border-radius:16px;border:1.5px solid rgba(176,120,58,0.5);background:#fff8eb;color:#5c3317;font:800 14px/1 system-ui,sans-serif;cursor:pointer}
+.btnPri{flex:1.5;padding:11px 14px;border-radius:16px;border:1.5px solid #ffe4a6;background:linear-gradient(180deg,#f5b23e,#cf7016);color:#fff;font:800 14px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(207,112,22,0.42)}
+.btnPri:active,.btnSec:active{transform:scale(0.96)}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+
+  <div id="hud">
+    <div id="topbar">
+      <button class="hbtn" id="btnAlmanac" aria-label="Farm Almanac">📖</button>
+      <div id="titleWrap">
+        <div id="levelTitle">First Garden Patch</div>
+        <div id="levelSub">Spring Meadow · Level 1/15</div>
+      </div>
+      <div id="starPill"><span>✨</span><span id="starCount">0</span></div>
+      <button class="hbtn" id="btnMute" aria-label="Toggle Sound">🔊</button>
+    </div>
+
+    <div id="orderStrip">
+      <img id="orderCrateIcon" src="../assets/games/sunlit-harvest-farm/sprites/crate.png" alt="">
+      <div id="orderItems"></div>
+    </div>
+  </div>
+
+  <div id="dockWrap">
+    <div id="dock">
+      <div id="toolRow">
+        <button class="tBtn active" data-tool="trowel" id="toolTrowel">
+          <img src="../assets/games/sunlit-harvest-farm/sprites/trowel.png" alt="">
+          <span class="tLbl" id="lblTrowel">Till</span>
+        </button>
+        <button class="tBtn" data-tool="water" id="toolWater">
+          <img src="../assets/games/sunlit-harvest-farm/sprites/wateringCan.png" alt="">
+          <span class="tLbl" id="lblWater">Water</span>
+        </button>
+        <button class="tBtn" data-tool="basket" id="toolBasket">
+          <img src="../assets/games/sunlit-harvest-farm/sprites/basket.png" alt="">
+          <span class="tLbl" id="lblBasket">Harvest</span>
+        </button>
+      </div>
+      <div id="seedRow"></div>
+    </div>
+  </div>
+
+  <!-- 15-Level Seasonal Farm Almanac -->
+  <div class="modal" id="almanacModal">
+    <div class="card">
+      <div class="cardHead">
+        <div class="cardTitle" id="almanacTitle">Farm Almanac · 15 Days</div>
+        <button class="closeBtn" id="closeAlmanac">✕</button>
+      </div>
+      <div id="almanacBody"></div>
+    </div>
+  </div>
+
+  <!-- Harvest Celebration Overlay -->
+  <div class="modal" id="winModal">
+    <div class="card">
+      <div id="winBody">
+        <div class="cardTitle" id="winHeading">Market Crate Complete!</div>
+        <div id="winCrateWrap">
+          <div id="winVeggies"></div>
+          <img id="winCrateImg" src="../assets/games/sunlit-harvest-farm/sprites/crate.png" alt="">
+        </div>
+        <div id="winStars">★★★</div>
+        <div id="winSub">Fresh veggies delivered to the cozy village market!</div>
+        <div id="winUpgrade"></div>
+        <div class="winBtns">
+          <button class="btnSec" id="btnReplay">Replay</button>
+          <button class="btnPri" id="btnNext">Next Day →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ==================== I18N (EN / VI / ZH) ==================== */
+  var LANG = 'en';
+  try {
+    var qs = new URLSearchParams(location.search);
+    var ql = qs.get('lang') || localStorage.getItem('pg_lang') || localStorage.getItem('lang') || 'en';
+    if (ql.startsWith('vi')) LANG = 'vi';
+    else if (ql.startsWith('zh')) LANG = 'zh';
+  } catch (e) {}
+
+  var STR = {
+    en: {
+      gameTitle: 'Sunlit Harvest Farm',
+      seasons: { spring: 'Spring Meadow', summer: 'Summer Orchard', autumn: 'Autumn Harvest' },
+      levelOf: 'Level {n}/15',
+      toolTill: 'Till',
+      toolWater: 'Water',
+      toolHarvest: 'Harvest',
+      clearTag: '+ Plot',
+      expandedToast: 'New Field Plot Cleared! ✨',
+      almanacTitle: 'Farm Almanac · 15 Days',
+      winHeading: 'Market Cart Full!',
+      winSub: 'Your fresh farmstead harvest is brimming with sunlit village flavor!',
+      winReplay: 'Replay',
+      winNext: 'Next Day →',
+      winDone: 'Play Again 🌻',
+      goldenToast: 'Golden Hybrid! +2',
+      butterflyToast: 'Flutter Boost! ✨',
+      weedToast: 'Field Tidied! ✨',
+      scarecrowToast: 'Happy Harvest! 🌾',
+      barnToast: 'Cozy Farmstead! 🏡',
+      upgrades: {
+        5: 'Unlocked: Copper Rain Spout — extra-lush watering shimmer!',
+        10: 'Unlocked: Sunbeam Compost — Golden Hybrid veggies appear!',
+        15: 'Grand Harvest Ribbon — Master of All Three Seasons!'
+      },
+      crops: {
+        carrot: 'Carrots', lettuce: 'Lettuce', radish: 'Radishes', strawberry: 'Berries',
+        tomato: 'Tomatoes', corn: 'Sweet Corn', pepper: 'Peppers', sunflower: 'Sunflowers',
+        eggplant: 'Eggplants', pumpkin: 'Pumpkins'
+      },
+      levels: [
+        'First Garden Patch', 'Morning Salad Meadow', 'Sunny Berry Field', 'Heirloom Vine Plots', 'Spring Village Market',
+        'Golden Cornfield', 'Sunlit Salsa Field', 'Sunflower Meadow', 'Orchard Rainbow Plots', 'Midsummer Harvest',
+        'First Pumpkin Field', 'Twilight Soup Plots', 'Amber Market Field', 'Cozy Harvest Farmstead', 'Grand Autumn Jubilee'
+      ]
+    },
+    vi: {
+      gameTitle: 'Nông Trại Mùa Thu Hoạch',
+      seasons: { spring: 'Đồng Xuân', summer: 'Vườn Hè', autumn: 'Mùa Thu Vàng' },
+      levelOf: 'Màn {n}/15',
+      toolTill: 'Xới Đất',
+      toolWater: 'Tưới Nước',
+      toolHarvest: 'Thu Hoạch',
+      clearTag: '+ Đất',
+      expandedToast: 'Mở Rộng Luống Mới! ✨',
+      almanacTitle: 'Sổ Tay Nông Trại · 15 Màn',
+      winHeading: 'Đầy Xe Rau Chợ Làng!',
+      winSub: 'Những loại rau củ tươi ngon đã sẵn sàng gửi ra chợ làng!',
+      winReplay: 'Chơi Lại',
+      winNext: 'Ngày Tiếp Theo →',
+      winDone: 'Chơi Lại 🌻',
+      goldenToast: 'Rau Vàng Đặc Biệt! +2',
+      butterflyToast: 'Bướm Giúp Lớn Nhanh! ✨',
+      weedToast: 'Cánh Đồng Sạch Đẹp! ✨',
+      scarecrowToast: 'Chúc Mùa Vụ Bội Thu! 🌾',
+      barnToast: 'Nông Trại Ấm Áp! 🏡',
+      upgrades: {
+        5: 'Mở khóa: Vòi Sen Đồng — tưới mát lan tỏa rực rỡ!',
+        10: 'Mở khóa: Phân Bón Nắng Vàng — rau quả Vàng xuất hiện!',
+        15: 'Huy Chương Đại Thu Hoạch — Bậc Thầy Cả Ba Mùa!'
+      },
+      crops: {
+        carrot: 'Cà Rốt', lettuce: 'Xà Lách', radish: 'Củ Cải Đỏ', strawberry: 'Dâu Tây',
+        tomato: 'Cà Chua', corn: 'Ngô Ngọt', pepper: 'Ớt Chuông', sunflower: 'Hướng Dương',
+        eggplant: 'Cà Tím', pumpkin: 'Bí Ngô'
+      },
+      levels: [
+        'Luống Vườn Đầu Tiên', 'Đồng Salad Buổi Sáng', 'Cánh Đồng Dâu Nắng', 'Luống Cà Chua Cổ', 'Chợ Làng Mùa Xuân',
+        'Cánh Đồng Ngô Vàng', 'Vườn Salsa Nắng Hè', 'Đồng Hoa Hướng Dương', 'Luống Vườn Cầu Vồng', 'Thu Hoạch Giữa Hè',
+        'Cánh Đồng Bí Ngô', 'Luống Súp Hoàng Hôn', 'Chợ Thu Hổ Phách', 'Nông Trại Mùa Gặt', 'Đại Hội Mùa Thu'
+      ]
+    },
+    zh: {
+      gameTitle: '阳光丰收农场',
+      seasons: { spring: '春日草甸', summer: '盛夏果园', autumn: '金秋丰收' },
+      levelOf: '第 {n}/15 关',
+      toolTill: '翻土',
+      toolWater: '浇水',
+      toolHarvest: '采收',
+      clearTag: '+ 开垦',
+      expandedToast: '新田地开垦成功！✨',
+      almanacTitle: '四季农书 · 15 关',
+      winHeading: '木车满载丰收！',
+      winSub: '新鲜脆嫩的阳光蔬果已装车送往村庄集市！',
+      winReplay: '再玩一次',
+      winNext: '下一天 →',
+      winDone: '再次畅玩 🌻',
+      goldenToast: '黄金优品！+2',
+      butterflyToast: '蝴蝶助力成长！✨',
+      weedToast: '田地更整洁！✨',
+      scarecrowToast: '祝你丰收满满！🌾',
+      barnToast: '温馨阳光农庄！🏡',
+      upgrades: {
+        5: '解锁：铜雨花洒 — 水润光辉更丰沛！',
+        10: '解锁：阳光堆肥 — 珍稀黄金蔬果现身！',
+        15: '金秋大丰收绶带 — 三季农场大师！'
+      },
+      crops: {
+        carrot: '胡萝卜', lettuce: '奶油生菜', radish: '樱桃萝卜', strawberry: '甜草莓',
+        tomato: '传家番茄', corn: '甜玉米', pepper: '彩椒', sunflower: '向日葵',
+        eggplant: '紫茄子', pumpkin: '金南瓜'
+      },
+      levels: [
+        '第一块田地', '清晨沙拉草甸', '阳光草莓田', '传家番茄垄', '春日乡村集市',
+        '金色玉米田', '盛夏彩椒田', '向日葵花田', '果园彩虹田', '仲夏丰收日',
+        '初秋南瓜田', '暮色浓汤垄', '琥珀集市田', '暖心丰收农庄', '金秋盛大庆典'
+      ]
+    }
+  };
+  function T(key){ return STR[LANG][key] || STR.en[key] || key; }
+
+  /* ==================== CROP & LEVEL DEFINITIONS ==================== */
+  var CROPS = {
+    carrot:     { id:'carrot',     color:'#ee7c24', growSec:5.2, tall:1.0 },
+    lettuce:    { id:'lettuce',    color:'#6dbb46', growSec:4.8, tall:0.94 },
+    radish:     { id:'radish',     color:'#d9384e', growSec:4.6, tall:0.98 },
+    strawberry: { id:'strawberry', color:'#e03a3e', growSec:5.6, tall:0.96 },
+    tomato:     { id:'tomato',     color:'#df3324', growSec:5.8, tall:1.06 },
+    corn:       { id:'corn',       color:'#ebb924', growSec:6.0, tall:1.12 },
+    pepper:     { id:'pepper',     color:'#eb5e28', growSec:5.8, tall:1.0 },
+    sunflower:  { id:'sunflower',  color:'#f4bd1f', growSec:6.2, tall:1.16 },
+    eggplant:   { id:'eggplant',   color:'#6f389c', growSec:6.0, tall:1.04 },
+    pumpkin:    { id:'pumpkin',    color:'#e3721b', growSec:6.6, tall:1.06 }
+  };
+
+  // starterCount = plots already cleared earth; remaining plots in the field are expandable Wild Meadow plots with wooden stakes & rope!
+  var LEVELS = [
+    // Spring (1-5): 9-plot farmstead field (6 starter + 3 expandable meadow plots -> 7 starter + 2 expandable)
+    { id:1,  season:'spring', cols:3, rows:3, starter:6,  weeds:false, butterflies:false, golden:0,    orders:[{crop:'carrot',need:3},{crop:'lettuce',need:2}] },
+    { id:2,  season:'spring', cols:3, rows:3, starter:6,  weeds:false, butterflies:false, golden:0,    orders:[{crop:'lettuce',need:3},{crop:'radish',need:3}] },
+    { id:3,  season:'spring', cols:3, rows:3, starter:6,  weeds:false, butterflies:true,  golden:0,    orders:[{crop:'strawberry',need:3},{crop:'carrot',need:3}] },
+    { id:4,  season:'spring', cols:3, rows:3, starter:7,  weeds:true,  butterflies:true,  golden:0,    orders:[{crop:'tomato',need:3},{crop:'radish',need:3},{crop:'lettuce',need:2}] },
+    { id:5,  season:'spring', cols:3, rows:3, starter:7,  weeds:true,  butterflies:true,  golden:0.12, orders:[{crop:'tomato',need:3},{crop:'strawberry',need:3},{crop:'carrot',need:3}] },
+    // Summer (6-10): 12-plot open orchard field (9 starter + 3 expandable meadow plots)
+    { id:6,  season:'summer', cols:3, rows:3, starter:7,  weeds:true,  butterflies:true,  golden:0.14, orders:[{crop:'corn',need:3},{crop:'pepper',need:3}] },
+    { id:7,  season:'summer', cols:3, rows:4, starter:9,  weeds:true,  butterflies:true,  golden:0.15, orders:[{crop:'tomato',need:3},{crop:'pepper',need:3},{crop:'corn',need:3}] },
+    { id:8,  season:'summer', cols:3, rows:4, starter:9,  weeds:true,  butterflies:true,  golden:0.18, orders:[{crop:'sunflower',need:4},{crop:'strawberry',need:4},{crop:'carrot',need:3}] },
+    { id:9,  season:'summer', cols:3, rows:4, starter:10, weeds:true,  butterflies:true,  golden:0.20, orders:[{crop:'pepper',need:3},{crop:'eggplant',need:3},{crop:'tomato',need:3},{crop:'lettuce',need:3}] },
+    { id:10, season:'summer', cols:3, rows:4, starter:10, weeds:true,  butterflies:true,  golden:0.25, orders:[{crop:'sunflower',need:4},{crop:'corn',need:4},{crop:'strawberry',need:4}] },
+    // Autumn (11-15): 12-to-16-plot grand harvest farmstead!
+    { id:11, season:'autumn', cols:3, rows:4, starter:10, weeds:true,  butterflies:true,  golden:0.26, orders:[{crop:'pumpkin',need:4},{crop:'carrot',need:4},{crop:'eggplant',need:3}] },
+    { id:12, season:'autumn', cols:4, rows:4, starter:12, weeds:true,  butterflies:true,  golden:0.28, orders:[{crop:'pumpkin',need:3},{crop:'tomato',need:4},{crop:'radish',need:4},{crop:'corn',need:3}] },
+    { id:13, season:'autumn', cols:4, rows:4, starter:12, weeds:true,  butterflies:true,  golden:0.30, orders:[{crop:'eggplant',need:4},{crop:'pepper',need:4},{crop:'sunflower',need:4},{crop:'lettuce',need:3}] },
+    { id:14, season:'autumn', cols:4, rows:4, starter:13, weeds:true,  butterflies:true,  golden:0.32, orders:[{crop:'pumpkin',need:4},{crop:'strawberry',need:4},{crop:'corn',need:4},{crop:'tomato',need:4}] },
+    { id:15, season:'autumn', cols:4, rows:4, starter:14, weeds:true,  butterflies:true,  golden:0.36, orders:[{crop:'pumpkin',need:4},{crop:'sunflower',need:4},{crop:'tomato',need:4},{crop:'carrot',need:4},{crop:'pepper',need:4}] }
+  ];
+
+  /* ==================== PERSISTENCE ==================== */
+  var STORE_KEY = 'pg_sunlit_harvest_farm_v1';
+  var savedStars = {};
+  try { savedStars = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) {}
+  function saveStars(lvlId, stars){
+    if (!savedStars[lvlId] || stars > savedStars[lvlId]) {
+      savedStars[lvlId] = stars;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(savedStars)); } catch (e) {}
+    }
+  }
+
+  /* ==================== COZY WEBAUDIO SOUNDSCAPE ==================== */
+  var audioCtx = null;
+  var muted = false;
+  try { muted = localStorage.getItem('pg_muted') === '1'; } catch (e) {}
+  function ensureAudio(){
+    if (muted) return null;
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function(){});
+    return audioCtx;
+  }
+  function playTill(){
+    var ctx = ensureAudio(); if (!ctx) return;
+    var now = ctx.currentTime;
+    var buf = ctx.createBuffer(1, ctx.sampleRate * 0.09, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.38));
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var filt = ctx.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 420; filt.Q.value = 1.2;
+    var g = ctx.createGain(); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    src.connect(filt); filt.connect(g); g.connect(ctx.destination);
+    src.start(now);
+  }
+  function playPlant(){
+    var ctx = ensureAudio(); if (!ctx) return;
+    var now = ctx.currentTime;
+    var o = ctx.createOscillator(); var g = ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(340, now);
+    o.frequency.exponentialRampToValueAtTime(520, now + 0.07);
+    g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.095);
+  }
+  function playWater(){
+    var ctx = ensureAudio(); if (!ctx) return;
+    var now = ctx.currentTime;
+    [587, 740, 880].forEach(function(f, idx){
+      var o = ctx.createOscillator(); var g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f + Math.random()*30, now + idx * 0.045);
+      o.frequency.exponentialRampToValueAtTime(f * 1.22, now + idx * 0.045 + 0.07);
+      g.gain.setValueAtTime(0.07, now + idx * 0.045);
+      g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.09);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + idx * 0.045); o.stop(now + idx * 0.045 + 0.095);
+    });
+  }
+  var harvestCombo = 0, harvestComboTimer = 0;
+  var PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+  function playHarvest(isGolden){
+    var ctx = ensureAudio(); if (!ctx) return;
+    var now = ctx.currentTime;
+    var f = PENTA[harvestCombo % PENTA.length];
+    harvestCombo = (harvestCombo + 1) % PENTA.length;
+    harvestComboTimer = 1.6;
+    var o = ctx.createOscillator(); var g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f, now);
+    o.frequency.exponentialRampToValueAtTime(f * 1.03, now + 0.16);
+    g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.24);
+    if (isGolden) {
+      var o2 = ctx.createOscillator(); var g2 = ctx.createGain();
+      o2.type = 'triangle';
+      o2.frequency.setValueAtTime(f * 1.5, now + 0.05);
+      g2.gain.setValueAtTime(0.11, now + 0.05); g2.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      o2.connect(g2); g2.connect(ctx.destination); o2.start(now + 0.05); o2.stop(now + 0.36);
+    }
+  }
+  function playSparkle(){
+    var ctx = ensureAudio(); if (!ctx) return;
+    var now = ctx.currentTime;
+    [880, 1174.66, 1318.5].forEach(function(f, i){
+      var o = ctx.createOscillator(); var g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.055);
+      g.gain.setValueAtTime(0.09, now + i * 0.055); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.18);
+      o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.2);
+    });
+  }
+  function playFanfare(){
+    var ctx = ensureAudio(); if (!ctx) return;
+    var now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function(f, i){
+      var o = ctx.createOscillator(); var g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.09);
+      g.gain.setValueAtTime(0.12, now + i * 0.09); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.42);
+      o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.45);
+    });
+  }
+
+  /* ==================== OFFLINE ASSET LOADER ==================== */
+  var ASSET_BASE = '../assets/games/sunlit-harvest-farm/';
+  var IMGS = {};
+  var ASSET_LIST = [
+    ['bg_spring', 'bg-spring.jpg'],
+    ['bg_summer', 'bg-summer.jpg'],
+    ['bg_autumn', 'bg-autumn.jpg'],
+    ['carrot', 'sprites/carrot.png'],
+    ['lettuce', 'sprites/lettuce.png'],
+    ['radish', 'sprites/radish.png'],
+    ['strawberry', 'sprites/strawberry.png'],
+    ['tomato', 'sprites/tomato.png'],
+    ['corn', 'sprites/corn.png'],
+    ['pepper', 'sprites/pepper.png'],
+    ['sunflower', 'sprites/sunflower.png'],
+    ['eggplant', 'sprites/eggplant.png'],
+    ['pumpkin', 'sprites/pumpkin.png'],
+    ['sprout', 'sprites/sprout.png'],
+    ['leafy', 'sprites/leafy.png'],
+    ['flower', 'sprites/flower.png'],
+    ['trowel', 'sprites/trowel.png'],
+    ['wateringCan', 'sprites/wateringCan.png'],
+    ['basket', 'sprites/basket.png'],
+    ['crate', 'sprites/crate.png'],
+    ['cart', 'sprites/cart.png'],
+    ['scarecrow', 'sprites/scarecrow.png'],
+    ['butterfly', 'sprites/butterfly.png'],
+    ['weed', 'sprites/weed.png']
+  ];
+  ASSET_LIST.forEach(function(pair){
+    var im = new Image();
+    im.src = ASSET_BASE + pair[1];
+    IMGS[pair[0]] = im;
+  });
+
+  function drawSprite(key, x, y, size, rot, shadow, alpha){
+    var im = IMGS[key];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    ctx.save();
+    if (alpha !== undefined) ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    if (rot) ctx.rotate(rot);
+    if (shadow) {
+      ctx.shadowColor = 'rgba(24,14,4,0.38)';
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 4;
+    }
+    ctx.drawImage(im, -size/2, -size/2, size, size);
+    ctx.restore();
+  }
+
+  /* ==================== GAME STATE ==================== */
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 390, H = 844, DPR = 2;
+
+  var currentLevelIdx = 0;
+  var L = LEVELS[0];
+  var plots = [];
+  var plotBoxes = [];      // Individual 3/4-perspective plot rectangles sitting directly in the meadow!
+  var steppingStones = []; // Cozy stone walkway between field clusters
+  var collected = {};
+  var cartStack = [];      // Harvested veggie sprites visually stacking inside the wooden harvest cart!
+  var sparkleStars = 0;
+  var activeTool = 'trowel';
+  var activeSeed = 'carrot';
+  var levelComplete = false;
+
+  // Interactive farmstead prop positions
+  var scarecrowPos = { x: 46, y: 298, wobble: 0 };
+  var cartPos = { x: 326, y: 656, bounce: 0 };
+  var barnHit = { x: 88, y: 185, r: 64 };
+
+  // Visual FX
+  var particles = [];
+  var flyingVeggies = [];
+  var toolAnims = [];
+  var toasts = [];
+  var ambientFlakes = [];
+  var butterflies = [];
+  var eventCooldown = 4.0;
+  var simTime = 0;
+
+  var pointerDown = false;
+  var lastTouchedPlot = -1;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    computeFieldLayout();
+  }
+  window.addEventListener('resize', resize);
+
+  /* ==================== OPEN-FIELD 3/4 PERSPECTIVE LAYOUT ==================== */
+  function computeFieldLayout(){
+    var cols = L.cols, rows = L.rows;
+    // Leave upper ~38% completely open for the barn, silo, windmill, well, cherry blossoms/sunflowers!
+    var fieldTop = Math.round(H * 0.365);
+    var fieldBot = Math.round(H - 138);
+    var fieldH = Math.max(250, fieldBot - fieldTop);
+
+    // Slight organic width & spacing so plots sit right in the grassy pasture with grassy walkways between rows/clusters
+    var gapX = cols >= 4 ? 10 : 14;
+    var gapY = rows >= 4 ? 12 : 18;
+    // Add an extra grassy walkway aisle in the middle row for 3x4 / 4x4 so it feels like real separate field beds!
+    var aisleY = rows >= 4 ? 14 : 10;
+
+    var maxW = Math.min(W - 32, cols === 4 ? 364 : 332);
+    var cellW = Math.floor((maxW - gapX * (cols - 1)) / cols);
+    cellW = Math.min(cellW, cols === 4 ? 78 : 94);
+    // 3/4 overhead foreshortening: plots are slightly wider than tall (ratio ~0.78) for true ground perspective!
+    var cellH = Math.round(cellW * 0.78);
+    var totalH = rows * cellH + (rows - 1) * gapY + aisleY;
+    if (totalH > fieldH - 16) {
+      var sc = (fieldH - 16) / totalH;
+      cellW = Math.floor(cellW * sc);
+      cellH = Math.floor(cellH * sc);
+      totalH = rows * cellH + (rows - 1) * gapY + aisleY;
+    }
+
+    var totalW = cols * cellW + (cols - 1) * gapX;
+    // Slightly left-of-center so the winding dirt farm lane & wooden harvest cart breathe on the right!
+    var startX = Math.round((W - totalW) * 0.44);
+    var startY = Math.round(fieldTop + Math.max(10, (fieldH - totalH) * 0.45));
+
+    plotBoxes = [];
+    steppingStones = [];
+    var midRow = Math.floor(rows / 2);
+
+    for (var r = 0; r < rows; r++) {
+      var rowAisle = (r >= midRow) ? aisleY : 0;
+      // Subtle organic row stagger (tiny 3-4px offset) so it feels hand-dug into a real meadow, not a rigid UI table
+      var rowShift = ((r % 2 === 1) ? 4 : -2);
+      for (var c = 0; c < cols; c++) {
+        var px = startX + c * (cellW + gapX) + rowShift;
+        var py = startY + r * (cellH + gapY) + rowAisle;
+        plotBoxes.push({ x: px, y: py, w: cellW, h: cellH, cx: px + cellW / 2, cy: py + cellH / 2 });
+      }
+    }
+
+    // Place cozy flat stepping stones along the grassy walkway between upper & lower beds
+    var aisleCenterY = startY + midRow * (cellH + gapY) - gapY * 0.5 + aisleY * 0.5;
+    for (var s = 0; s < cols + 1; s++) {
+      steppingStones.push({
+        x: startX + 12 + (totalW - 24) * (s / cols),
+        y: aisleCenterY + (s % 2 === 0 ? -2 : 2),
+        rx: 9 + (s % 3) * 2,
+        ry: 4.5 + (s % 2),
+        rot: (s % 2 === 0 ? 0.12 : -0.1)
+      });
+    }
+
+    // Position cozy interactive scarecrow near upper-left pasture fence & wooden harvest cart beside the dirt lane!
+    scarecrowPos.x = Math.max(36, startX - 4);
+    scarecrowPos.y = Math.max(210, startY - 26);
+    cartPos.x = Math.min(W - 44, startX + totalW - 8);
+    cartPos.y = Math.min(H - 146, startY + totalH + 10);
+    barnHit = { x: W * 0.24, y: H * 0.19, r: 58 };
+  }
+
+  function plotCenter(idx){
+    var b = plotBoxes[idx];
+    return b ? { x: b.cx, y: b.cy } : { x: W/2, y: H/2 };
+  }
+
+  function hitPlot(px, py){
+    for (var i = 0; i < plotBoxes.length; i++) {
+      var b = plotBoxes[i];
+      if (px >= b.x - 4 && px <= b.x + b.w + 4 && py >= b.y - 12 && py <= b.y + b.h + 4) return i;
+    }
+    return -1;
+  }
+
+  function initAmbient(){
+    ambientFlakes = [];
+    for (var i = 0; i < 20; i++) {
+      ambientFlakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.85,
+        vx: -9 - Math.random() * 13,
+        vy: 10 + Math.random() * 16,
+        sz: 3 + Math.random() * 4,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 2.0,
+        ph: Math.random() * 6.28
+      });
+    }
+  }
+
+  /* ==================== LEVEL LIFECYCLE ==================== */
+  function loadLevel(idx){
+    currentLevelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    L = LEVELS[currentLevelIdx];
+    levelComplete = false;
+    sparkleStars = 0;
+    collected = {};
+    cartStack = [];
+    L.orders.forEach(function(o){ collected[o.crop] = 0; });
+
+    plots = [];
+    var total = L.cols * L.rows;
+    for (var i = 0; i < total; i++) {
+      var isWild = (i >= L.starter);
+      plots.push({
+        state: isWild ? 'wild' : 'dry', // 'wild' | 'dry' | 'tilled' | 'planted'
+        crop: null,
+        watered: false,
+        moisture: 0,
+        growth: 0,
+        golden: false,
+        weed: false,
+        bounce: 0,
+        shimmer: 0,
+        tuftSeed: (i * 37 + 13) % 100
+      });
+    }
+
+    particles = [];
+    flyingVeggies = [];
+    toolAnims = [];
+    toasts = [];
+    butterflies = [];
+    eventCooldown = 5.0;
+
+    activeTool = 'trowel';
+    activeSeed = L.orders[0].crop;
+    computeFieldLayout();
+    initAmbient();
+
+    document.getElementById('winModal').classList.remove('open');
+    document.getElementById('almanacModal').classList.remove('open');
+
+    renderHUD();
+    renderSeedRow();
+    updateToolButtons();
+  }
+
+  /* ==================== HUD & DOCK ==================== */
+  function renderHUD(){
+    var sName = STR[LANG].seasons[L.season] || L.season;
+    document.getElementById('levelTitle').textContent = (STR[LANG].levels[currentLevelIdx] || ('Level ' + L.id));
+    document.getElementById('levelSub').textContent = sName + ' · ' + T('levelOf').replace('{n}', L.id);
+    document.getElementById('starCount').textContent = sparkleStars;
+    document.getElementById('lblTrowel').textContent = T('toolTill');
+    document.getElementById('lblWater').textContent = T('toolWater');
+    document.getElementById('lblBasket').textContent = T('toolHarvest');
+    document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
+
+    var wrap = document.getElementById('orderItems');
+    wrap.innerHTML = '';
+    L.orders.forEach(function(o){
+      var cur = Math.min(o.need, collected[o.crop] || 0);
+      var done = cur >= o.need;
+      var chip = document.createElement('div');
+      chip.className = 'oChip' + (done ? ' done' : '');
+      chip.innerHTML = '<img src="' + ASSET_BASE + 'sprites/' + o.crop + '.png" alt=""><span>' + cur + '/' + o.need + (done ? ' ✓' : '') + '</span>';
+      chip.onclick = function(){
+        if (!done) { activeTool = 'seed'; activeSeed = o.crop; updateToolButtons(); }
+      };
+      wrap.appendChild(chip);
+    });
+  }
+
+  function renderSeedRow(){
+    var row = document.getElementById('seedRow');
+    row.innerHTML = '';
+    L.orders.forEach(function(o){
+      var cur = collected[o.crop] || 0;
+      var rem = Math.max(0, o.need - cur);
+      var btn = document.createElement('button');
+      btn.className = 'sBtn' + (activeTool === 'seed' && activeSeed === o.crop ? ' active' : '');
+      btn.setAttribute('data-seed', o.crop);
+      btn.innerHTML =
+        '<img src="' + ASSET_BASE + 'sprites/' + o.crop + '.png" alt="">' +
+        '<span class="sName">' + (STR[LANG].crops[o.crop] || o.crop) + '</span>' +
+        '<span class="sBadge' + (rem === 0 ? ' met' : '') + '">' + (rem === 0 ? '✓' : '×' + rem) + '</span>';
+      btn.onclick = function(){
+        ensureAudio();
+        activeTool = 'seed';
+        activeSeed = o.crop;
+        updateToolButtons();
+      };
+      row.appendChild(btn);
+    });
+  }
+
+  function getSuggestedStep(){
+    var ripeCount = 0, unwateredCount = 0, tilledEmpty = 0, dryCount = 0;
+    plots.forEach(function(p){
+      if (p.state === 'dry') dryCount++;
+      else if (p.state === 'tilled') tilledEmpty++;
+      else if (p.state === 'planted') {
+        if (p.growth >= 1) ripeCount++;
+        else if (!p.watered) unwateredCount++;
+      }
+    });
+    if (ripeCount > 0) return 'harvest';
+    if (unwateredCount > 0) return 'water';
+    if (tilledEmpty > 0) return 'plant';
+    if (dryCount > 0) return 'till';
+    return 'water';
+  }
+
+  function updateToolButtons(){
+    var step = getSuggestedStep();
+    var map = { trowel: 'toolTrowel', water: 'toolWater', basket: 'toolBasket' };
+    Object.keys(map).forEach(function(k){
+      var el = document.getElementById(map[k]);
+      el.classList.toggle('active', activeTool === k);
+      var shouldPulse = (k === 'trowel' && step === 'till' && activeTool !== 'trowel') ||
+                        (k === 'water' && step === 'water' && activeTool !== 'water') ||
+                        (k === 'basket' && step === 'harvest' && activeTool !== 'basket');
+      el.classList.toggle('pulse', shouldPulse);
+    });
+    document.querySelectorAll('#seedRow .sBtn').forEach(function(b){
+      var s = b.getAttribute('data-seed');
+      b.classList.toggle('active', activeTool === 'seed' && activeSeed === s);
+      var needMore = L.orders.some(function(o){ return o.crop === s && (collected[s] || 0) < o.need; });
+      b.classList.toggle('pulse', step === 'plant' && activeTool !== 'seed' && needMore);
+    });
+  }
+
+  /* ==================== INTERACTIONS ==================== */
+  function spawnParticles(x, y, color, count, kind){
+    for (var i = 0; i < count; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 28 + Math.random() * 82;
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - (kind === 'dirt' ? 42 : 26),
+        g: kind === 'water' ? 230 : (kind === 'star' ? -18 : 270),
+        sz: kind === 'star' ? (4 + Math.random() * 3.8) : (2.8 + Math.random() * 3.2),
+        color: color,
+        life: 0.45 + Math.random() * 0.35,
+        maxLife: 0.8,
+        kind: kind || 'dot'
+      });
+    }
+  }
+
+  function addToast(x, y, text, color){
+    var cx = Math.max(96, Math.min(W - 96, x));
+    toasts.push({ x: cx, y: y, text: text, color: color || '#fff6d1', life: 1.3, maxLife: 1.3 });
+  }
+
+  function interactPlot(idx){
+    if (idx < 0 || idx >= plots.length || levelComplete) return;
+    var p = plots[idx];
+    var c = plotCenter(idx);
+
+    // 1. Pluck garden weeds with any touch
+    if (p.weed) {
+      p.weed = false;
+      p.bounce = 1;
+      sparkleStars++;
+      playSparkle();
+      spawnParticles(c.x, c.y, '#72c248', 10, 'dot');
+      spawnParticles(c.x, c.y - 10, '#ffd84d', 6, 'star');
+      addToast(c.x, c.y - 18, T('weedToast'), '#e6ffbf');
+      renderHUD();
+      return;
+    }
+
+    // 2. Harvest ripe glowing veggies with any touch
+    if (p.state === 'planted' && p.growth >= 1) {
+      doHarvest(idx);
+      return;
+    }
+
+    // 3. Expand Wild Meadow staked plot into new tilled farmland!
+    if (p.state === 'wild') {
+      p.state = 'tilled';
+      p.bounce = 1;
+      sparkleStars += 1;
+      playTill();
+      playSparkle();
+      spawnParticles(c.x, c.y, '#7cc446', 10, 'dot');
+      spawnParticles(c.x, c.y, '#6e4526', 10, 'dirt');
+      toolAnims.push({ tool:'trowel', x: c.x + 14, y: c.y - 10, t: 0, dur: 0.34 });
+      addToast(c.x, c.y - 18, T('expandedToast'), '#e8ffbe');
+      renderHUD();
+      updateToolButtons();
+      return;
+    }
+
+    // 4. Tool-specific actions
+    if (activeTool === 'trowel') {
+      if (p.state === 'dry') {
+        p.state = 'tilled';
+        p.bounce = 1;
+        playTill();
+        spawnParticles(c.x, c.y, '#6e4526', 11, 'dirt');
+        toolAnims.push({ tool:'trowel', x: c.x + 14, y: c.y - 10, t: 0, dur: 0.32 });
+        updateToolButtons();
+      }
+    } else if (activeTool === 'seed') {
+      if (p.state === 'dry') {
+        p.state = 'tilled';
+        playTill();
+        spawnParticles(c.x, c.y, '#6e4526', 8, 'dirt');
+      }
+      if (p.state === 'tilled') {
+        p.state = 'planted';
+        p.crop = activeSeed;
+        p.watered = false;
+        p.moisture = 0;
+        p.growth = 0.05;
+        p.golden = (L.golden > 0 && Math.random() < L.golden);
+        p.bounce = 1;
+        playPlant();
+        spawnParticles(c.x, c.y, CROPS[activeSeed].color, 8, 'dot');
+        updateToolButtons();
+      }
+    } else if (activeTool === 'water') {
+      if (p.state === 'planted' && p.growth < 1) {
+        p.watered = true;
+        p.moisture = 1.0;
+        p.shimmer = 1.0;
+        p.growth = Math.min(1, p.growth + 0.16);
+        p.bounce = 0.7;
+        playWater();
+        spawnParticles(c.x, c.y - 8, '#66c8ff', 12, 'water');
+        toolAnims.push({ tool:'wateringCan', x: c.x + 26, y: c.y - 26, t: 0, dur: 0.45 });
+        updateToolButtons();
+      }
+    }
+  }
+
+  function doHarvest(idx){
+    var p = plots[idx];
+    var c = plotCenter(idx);
+    var cropId = p.crop;
+    var isGolden = p.golden;
+    var gain = isGolden ? 2 : 1;
+
+    p.state = 'tilled';
+    p.crop = null;
+    p.watered = false;
+    p.moisture = 0.25;
+    p.growth = 0;
+    p.golden = false;
+    p.bounce = 1;
+
+    collected[cropId] = (collected[cropId] || 0) + gain;
+    if (isGolden) {
+      sparkleStars += 2;
+      addToast(c.x, c.y - 22, T('goldenToast'), '#ffe46b');
+    } else {
+      sparkleStars += 1;
+    }
+
+    playHarvest(isGolden);
+    spawnParticles(c.x, c.y, isGolden ? '#ffd84d' : CROPS[cropId].color, isGolden ? 16 : 10, 'star');
+
+    flyingVeggies.push({
+      crop: cropId,
+      sx: c.x, sy: c.y - 10,
+      tx: cartPos.x - 4, ty: cartPos.y - 14,
+      t: 0, dur: 0.56,
+      golden: isGolden
+    });
+
+    // Auto-switch activeSeed to next unfulfilled crop
+    var curOrder = L.orders.find(function(o){ return o.crop === activeSeed; });
+    if (curOrder && (collected[activeSeed] || 0) >= curOrder.need) {
+      var nextNeed = L.orders.find(function(o){ return (collected[o.crop] || 0) < o.need; });
+      if (nextNeed) activeSeed = nextNeed.crop;
+    }
+
+    renderHUD();
+    renderSeedRow();
+    updateToolButtons();
+    checkWin();
+  }
+
+  function checkWin(){
+    if (levelComplete) return;
+    if (!L.orders.every(function(o){ return (collected[o.crop] || 0) >= o.need; })) return;
+    levelComplete = true;
+    saveStars(L.id, 3);
+    setTimeout(function(){ playFanfare(); showWinModal(3); }, 540);
+  }
+
+  function showWinModal(stars){
+    document.getElementById('winHeading').textContent = T('winHeading');
+    document.getElementById('winSub').textContent = T('winSub');
+    document.getElementById('winStars').textContent = '★'.repeat(stars);
+    document.getElementById('btnReplay').textContent = T('winReplay');
+    document.getElementById('btnNext').textContent = (currentLevelIdx < LEVELS.length - 1) ? T('winNext') : T('winDone');
+
+    var vWrap = document.getElementById('winVeggies');
+    vWrap.innerHTML = '';
+    L.orders.slice(0, 5).forEach(function(o){
+      var img = document.createElement('img');
+      img.src = ASSET_BASE + 'sprites/' + o.crop + '.png';
+      vWrap.appendChild(img);
+    });
+
+    var upg = document.getElementById('winUpgrade');
+    var upgText = STR[LANG].upgrades[L.id];
+    if (upgText) { upg.style.display = 'block'; upg.textContent = '🌟 ' + upgText; }
+    else { upg.style.display = 'none'; }
+
+    document.getElementById('winModal').classList.add('open');
+  }
+
+  function openAlmanac(){
+    document.getElementById('almanacTitle').textContent = T('almanacTitle');
+    var body = document.getElementById('almanacBody');
+    body.innerHTML = '';
+    [
+      { key:'spring', icon:'🌸', range:[0,5] },
+      { key:'summer', icon:'🌻', range:[5,10] },
+      { key:'autumn', icon:'🍁', range:[10,15] }
+    ].forEach(function(g){
+      var h = document.createElement('div');
+      h.className = 'seasonHead';
+      h.textContent = g.icon + ' ' + STR[LANG].seasons[g.key];
+      body.appendChild(h);
+      var grid = document.createElement('div');
+      grid.className = 'lvlGrid';
+      for (var i = g.range[0]; i < g.range[1]; i++) {
+        (function(idx){
+          var lv = LEVELS[idx];
+          var cell = document.createElement('button');
+          cell.className = 'lvlCell' + (idx === currentLevelIdx ? ' cur' : '');
+          var st = savedStars[lv.id] || 0;
+          cell.innerHTML = '<div class="lvlNum">' + lv.id + '</div><div class="lvlStars">' + (st ? '★'.repeat(st) : '☆☆☆') + '</div>';
+          cell.onclick = function(){ ensureAudio(); loadLevel(idx); };
+          grid.appendChild(cell);
+        })(i);
+      }
+      body.appendChild(grid);
+    });
+    document.getElementById('almanacModal').classList.add('open');
+  }
+
+  /* ==================== POINTER EVENTS ==================== */
+  function getCanvasPos(e){
+    var rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function checkButterflyTap(px, py){
+    for (var i = butterflies.length - 1; i >= 0; i--) {
+      var b = butterflies[i];
+      if (!b.leaving && Math.hypot(px - b.x, py - b.y) < 36) {
+        b.leaving = true;
+        b.vx = (Math.random() > 0.5 ? 1 : -1) * 140;
+        b.vy = -120;
+        sparkleStars += 2;
+        playSparkle();
+        spawnParticles(b.x, b.y, '#ffe166', 12, 'star');
+        addToast(b.x, b.y - 16, T('butterflyToast'), '#fff3b0');
+        if (b.plotIdx >= 0 && plots[b.plotIdx] && plots[b.plotIdx].state === 'planted') {
+          plots[b.plotIdx].growth = Math.min(1, plots[b.plotIdx].growth + 0.35);
+          plots[b.plotIdx].watered = true;
+          plots[b.plotIdx].moisture = 1;
+          plots[b.plotIdx].bounce = 1;
+        }
+        renderHUD();
+        updateToolButtons();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function checkSceneryTap(px, py){
+    if (Math.hypot(px - scarecrowPos.x, py - scarecrowPos.y) < 34) {
+      scarecrowPos.wobble = 1.0;
+      playSparkle();
+      spawnParticles(scarecrowPos.x, scarecrowPos.y - 16, '#ffe16b', 8, 'star');
+      addToast(scarecrowPos.x + 28, scarecrowPos.y - 28, T('scarecrowToast'), '#fff4c2');
+      return true;
+    }
+    if (Math.hypot(px - barnHit.x, py - barnHit.y) < barnHit.r) {
+      playSparkle();
+      spawnParticles(barnHit.x, barnHit.y, '#ffe49e', 8, 'star');
+      addToast(barnHit.x + 20, barnHit.y - 16, T('barnToast'), '#fff4c2');
+      return true;
+    }
+    return false;
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    ensureAudio();
+    pointerDown = true;
+    lastTouchedPlot = -1;
+    var pt = getCanvasPos(e);
+    if (checkButterflyTap(pt.x, pt.y)) return;
+    var idx = hitPlot(pt.x, pt.y);
+    if (idx >= 0) {
+      lastTouchedPlot = idx;
+      interactPlot(idx);
+    } else {
+      checkSceneryTap(pt.x, pt.y);
+    }
+  });
+
+  canvas.addEventListener('pointermove', function(e){
+    if (!pointerDown) return;
+    var pt = getCanvasPos(e);
+    checkButterflyTap(pt.x, pt.y);
+    var idx = hitPlot(pt.x, pt.y);
+    if (idx >= 0 && idx !== lastTouchedPlot) {
+      lastTouchedPlot = idx;
+      interactPlot(idx);
+    }
+  });
+
+  window.addEventListener('pointerup', function(){ pointerDown = false; lastTouchedPlot = -1; });
+  window.addEventListener('pointercancel', function(){ pointerDown = false; lastTouchedPlot = -1; });
+
+  document.getElementById('toolTrowel').onclick = function(){ ensureAudio(); activeTool = 'trowel'; updateToolButtons(); };
+  document.getElementById('toolWater').onclick  = function(){ ensureAudio(); activeTool = 'water';  updateToolButtons(); };
+  document.getElementById('toolBasket').onclick = function(){ ensureAudio(); activeTool = 'basket'; updateToolButtons(); };
+  document.getElementById('btnAlmanac').onclick = function(){ ensureAudio(); openAlmanac(); };
+  document.getElementById('closeAlmanac').onclick = function(){ document.getElementById('almanacModal').classList.remove('open'); };
+  document.getElementById('btnMute').onclick = function(){
+    muted = !muted;
+    try { localStorage.setItem('pg_muted', muted ? '1' : '0'); } catch (e) {}
+    document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
+  };
+  document.getElementById('btnReplay').onclick = function(){ ensureAudio(); loadLevel(currentLevelIdx); };
+  document.getElementById('btnNext').onclick = function(){
+    ensureAudio();
+    if (currentLevelIdx < LEVELS.length - 1) loadLevel(currentLevelIdx + 1);
+    else loadLevel(0);
+  };
+
+  /* ==================== UPDATE LOOP ==================== */
+  var lastTime = performance.now();
+  function update(dt){
+    simTime += dt;
+    if (harvestComboTimer > 0) {
+      harvestComboTimer -= dt;
+      if (harvestComboTimer <= 0) harvestCombo = 0;
+    }
+    if (scarecrowPos.wobble > 0) scarecrowPos.wobble = Math.max(0, scarecrowPos.wobble - dt * 2.4);
+    if (cartPos.bounce > 0) cartPos.bounce = Math.max(0, cartPos.bounce - dt * 3.5);
+
+    var anyBecameRipe = false;
+    for (var i = 0; i < plots.length; i++) {
+      var p = plots[i];
+      if (p.bounce > 0) p.bounce = Math.max(0, p.bounce - dt * 3.8);
+      if (p.shimmer > 0) p.shimmer = Math.max(0, p.shimmer - dt * 1.4);
+      if (p.state === 'planted' && p.growth < 1) {
+        var speed = p.watered ? (1 / CROPS[p.crop].growSec) : (0.14 / CROPS[p.crop].growSec);
+        if (p.weed) speed *= 0.55;
+        p.growth = Math.min(1, p.growth + dt * speed);
+        if (p.watered) p.moisture = Math.max(0.25, p.moisture - dt * 0.045);
+        if (p.growth >= 1) {
+          p.bounce = 1;
+          anyBecameRipe = true;
+          var c = plotCenter(i);
+          spawnParticles(c.x, c.y - 12, '#ffe374', 8, 'star');
+        }
+      }
+    }
+    if (anyBecameRipe) updateToolButtons();
+
+    if (!levelComplete) {
+      eventCooldown -= dt;
+      if (eventCooldown <= 0) {
+        eventCooldown = 6.5 + Math.random() * 4.5;
+        if (L.butterflies && butterflies.length < 1) {
+          var growingIdxs = [];
+          plots.forEach(function(p, idx){ if (p.state === 'planted' && p.growth < 0.95) growingIdxs.push(idx); });
+          if (growingIdxs.length > 0) {
+            var targetIdx = growingIdxs[Math.floor(Math.random() * growingIdxs.length)];
+            var tc = plotCenter(targetIdx);
+            butterflies.push({
+              x: -30, y: tc.y - 60,
+              tx: tc.x + 12, ty: tc.y - 20,
+              plotIdx: targetIdx,
+              leaving: false, vx: 0, vy: 0,
+              ph: Math.random() * 6.28
+            });
+          }
+        } else if (L.weeds) {
+          var weedCount = plots.filter(function(p){ return p.weed; }).length;
+          if (weedCount < 2) {
+            var cands = [];
+            plots.forEach(function(p, idx){ if (!p.weed && p.state !== 'wild' && p.state !== 'dry' && p.growth < 0.85) cands.push(idx); });
+            if (cands.length > 0) {
+              var wi = cands[Math.floor(Math.random() * cands.length)];
+              plots[wi].weed = true;
+              plots[wi].bounce = 0.7;
+            }
+          }
+        }
+      }
+    }
+
+    for (var b = butterflies.length - 1; b >= 0; b--) {
+      var bf = butterflies[b];
+      bf.ph += dt * 9;
+      if (bf.leaving) {
+        bf.x += bf.vx * dt;
+        bf.y += bf.vy * dt;
+        if (bf.x < -60 || bf.x > W + 60 || bf.y < -60) butterflies.splice(b, 1);
+      } else {
+        bf.x += (bf.tx - bf.x) * Math.min(1, dt * 2.2);
+        bf.y += (bf.ty + Math.sin(bf.ph * 0.5) * 6 - bf.y) * Math.min(1, dt * 2.2);
+      }
+    }
+
+    ambientFlakes.forEach(function(f){
+      f.ph += dt * 2.2;
+      f.x += (f.vx + Math.sin(f.ph) * 12) * dt;
+      f.y += f.vy * dt;
+      f.rot += f.vr * dt;
+      if (f.y > H) { f.y = -12; f.x = Math.random() * (W + 80); }
+      if (f.x < -20) { f.x = W + 20; }
+    });
+
+    for (var f = flyingVeggies.length - 1; f >= 0; f--) {
+      var fv = flyingVeggies[f];
+      fv.t += dt / fv.dur;
+      if (fv.t >= 1) {
+        cartPos.bounce = 1;
+        if (cartStack.length < 7) cartStack.push(fv.crop);
+        spawnParticles(fv.tx, fv.ty, '#ffe066', 6, 'star');
+        flyingVeggies.splice(f, 1);
+      }
+    }
+
+    for (var ta = toolAnims.length - 1; ta >= 0; ta--) {
+      toolAnims[ta].t += dt / toolAnims[ta].dur;
+      if (toolAnims[ta].t >= 1) toolAnims.splice(ta, 1);
+    }
+
+    for (var k = particles.length - 1; k >= 0; k--) {
+      var pt = particles[k];
+      pt.life -= dt;
+      if (pt.life <= 0) { particles.splice(k, 1); continue; }
+      pt.vy += pt.g * dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+    }
+
+    for (var ti = toasts.length - 1; ti >= 0; ti--) {
+      toasts[ti].life -= dt;
+      toasts[ti].y -= dt * 26;
+      if (toasts[ti].life <= 0) toasts.splice(ti, 1);
+    }
+  }
+
+  /* ==================== PAINTERLY OPEN-FIELD RENDERING ==================== */
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawBackground(){
+    var im = IMGS['bg_' + L.season];
+    if (im && im.complete && im.naturalWidth) {
+      var ir = im.naturalWidth / im.naturalHeight;
+      var cr = W / H;
+      var dw, dh, dx, dy;
+      if (cr > ir) { dw = W; dh = W / ir; dx = 0; dy = 0; }
+      else { dh = H; dw = H * ir; dx = (W - dw) * 0.5; dy = 0; }
+      ctx.drawImage(im, dx, dy, dw, dh);
+    } else {
+      ctx.fillStyle = '#5e8438';
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function drawGrassTuft(x, y, scale){
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = L.season === 'autumn' ? 'rgba(132,126,44,0.82)' : 'rgba(72,126,38,0.82)';
+    ctx.lineWidth = 1.6 * scale;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(-4 * scale, -7 * scale);
+    ctx.moveTo(0, 0); ctx.lineTo(1 * scale, -8.5 * scale);
+    ctx.moveTo(0, 0); ctx.lineTo(5 * scale, -6 * scale);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSteppingStones(){
+    steppingStones.forEach(function(st){
+      ctx.save();
+      ctx.translate(st.x, st.y);
+      ctx.rotate(st.rot);
+      ctx.fillStyle = 'rgba(42,32,18,0.22)';
+      ctx.beginPath(); ctx.ellipse(1, 2.2, st.rx, st.ry, 0, 0, 6.28); ctx.fill();
+      var g = ctx.createLinearGradient(0, -st.ry, 0, st.ry);
+      g.addColorStop(0, '#dfd4be');
+      g.addColorStop(1, '#b5a58a');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(0, 0, st.rx, st.ry, 0, 0, 6.28); ctx.fill();
+      ctx.strokeStyle = 'rgba(102,86,62,0.45)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function drawLandPlot(i){
+    var p = plots[i];
+    var b = plotBoxes[i];
+    if (!b) return;
+    var x = b.x, y = b.y, w = b.w, h = b.h, cx = b.cx, cy = b.cy;
+
+    if (p.state === 'wild') {
+      // Expandable Wild Meadow Land Plot: subtle sunlit clearing with 4 wooden corner stakes, hemp rope & "+ Plot" sign!
+      ctx.save();
+      roundRect(x + 2, y + 2, w - 4, h - 4, 12);
+      ctx.fillStyle = 'rgba(255,248,214,0.14)';
+      ctx.fill();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(156,112,56,0.72)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 4 wooden corner stakes embedded in the grass
+      var stakes = [[x + 5, y + 6], [x + w - 5, y + 6], [x + 5, y + h - 5], [x + w - 5, y + h - 5]];
+      stakes.forEach(function(sk){
+        ctx.fillStyle = 'rgba(34,24,10,0.32)';
+        ctx.beginPath(); ctx.ellipse(sk[0], sk[1] + 2, 4.5, 2.2, 0, 0, 6.28); ctx.fill();
+        ctx.fillStyle = '#8f5a2b';
+        ctx.fillRect(sk[0] - 2.2, sk[1] - 9, 4.4, 10);
+        ctx.fillStyle = '#c89252';
+        ctx.beginPath(); ctx.ellipse(sk[0], sk[1] - 9, 2.4, 1.3, 0, 0, 6.28); ctx.fill();
+      });
+
+      // Tiny meadow wildflowers inside the staked land
+      ctx.fillStyle = 'rgba(255,246,184,0.85)';
+      ctx.beginPath(); ctx.arc(x + w*0.28, y + h*0.34, 2.2, 0, 6.28); ctx.arc(x + w*0.74, y + h*0.66, 2.0, 0, 6.28); ctx.fill();
+
+      // Small rustic wooden "+ Plot" badge in center
+      var tagW = Math.min(w - 14, 52), tagH = 18;
+      roundRect(cx - tagW/2, cy - tagH/2, tagW, tagH, 7);
+      ctx.fillStyle = 'rgba(96,58,26,0.84)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(244,206,144,0.75)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.fillStyle = '#fff5dc';
+      ctx.font = '800 10px system-ui,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(T('clearTag'), cx, cy + 0.5);
+      ctx.restore();
+      return;
+    }
+
+    // Real 3/4-perspective soil plot carved directly into the grass!
+    ctx.save();
+    // Soft grassy rim & 3D earth lip beneath the plot
+    roundRect(x - 1, y + 3, w + 2, h + 2, 13);
+    ctx.fillStyle = 'rgba(34,28,12,0.34)';
+    ctx.fill();
+
+    // Raised earth / timber-edged soil bed
+    roundRect(x, y, w, h, 12);
+    if (p.state === 'dry') {
+      var dg = ctx.createLinearGradient(x, y, x, y + h);
+      dg.addColorStop(0, '#c79760');
+      dg.addColorStop(1, '#9c6c3b');
+      ctx.fillStyle = dg;
+      ctx.fill();
+      ctx.strokeStyle = '#7c5126';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Sunlit dappled earth texture
+      ctx.fillStyle = 'rgba(255,232,188,0.20)';
+      ctx.beginPath(); ctx.ellipse(x + w*0.36, y + h*0.38, w*0.24, h*0.14, -0.15, 0, 6.28); ctx.fill();
+      ctx.fillStyle = 'rgba(84,52,22,0.26)';
+      ctx.beginPath(); ctx.arc(x + w*0.25, y + h*0.64, 2.2, 0, 6.28); ctx.arc(x + w*0.74, y + h*0.38, 2.0, 0, 6.28); ctx.fill();
+    } else {
+      var moist = p.watered ? 1 : 0;
+      var sg = ctx.createLinearGradient(x, y, x, y + h);
+      sg.addColorStop(0, moist ? '#4a2a14' : '#7a4a25');
+      sg.addColorStop(1, moist ? '#311a0a' : '#573114');
+      ctx.fillStyle = sg;
+      ctx.fill();
+      // Carved earthen rim
+      ctx.strokeStyle = moist ? '#261206' : '#4a2810';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // 3D plowed horizontal soil ridges (highlight + shadow trough)
+      for (var f = 1; f <= 3; f++) {
+        var fy = y + (h * f) / 4;
+        ctx.strokeStyle = moist ? 'rgba(18,8,2,0.58)' : 'rgba(44,22,8,0.48)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(x + 8, fy);
+        ctx.quadraticCurveTo(cx, fy + 2.4, x + w - 8, fy);
+        ctx.stroke();
+
+        ctx.strokeStyle = moist ? 'rgba(116,184,230,0.16)' : 'rgba(220,168,110,0.20)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x + 10, fy - 2);
+        ctx.quadraticCurveTo(cx, fy + 0.4, x + w - 10, fy - 2);
+        ctx.stroke();
+      }
+
+      if (p.watered && p.shimmer > 0.05) {
+        roundRect(x + 2, y + 2, w - 4, h - 4, 10);
+        ctx.strokeStyle = 'rgba(130,214,255,' + (0.25 + p.shimmer * 0.48) + ')';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+    }
+
+    // Little grass tufts hugging the outer corners so the plot is physically embedded in the meadow!
+    drawGrassTuft(x + 3, y + h - 2, 0.85);
+    drawGrassTuft(x + w - 4, y + 6, 0.78);
+    ctx.restore();
+  }
+
+  function drawPlotCrop(i){
+    var p = plots[i];
+    var b = plotBoxes[i];
+    if (!b) return;
+    var x = b.x, y = b.y, w = b.w, h = b.h, cx = b.cx, cy = b.cy;
+
+    if (p.state === 'planted' && p.crop) {
+      var pop = 1 + Math.sin(p.bounce * Math.PI) * 0.16;
+      var sway = Math.sin(simTime * 2.4 + i * 1.1) * 0.045;
+      var tallMul = CROPS[p.crop].tall || 1.0;
+
+      // Ground contact shadow right on the soil
+      ctx.fillStyle = 'rgba(20,10,4,0.34)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + h * 0.16, w * (p.growth >= 1 ? 0.30 : 0.20), h * 0.11, 0, 0, 6.28);
+      ctx.fill();
+
+      if (p.growth < 0.25) {
+        ctx.fillStyle = '#3b200e';
+        for (var s = -1; s <= 1; s++) {
+          ctx.beginPath(); ctx.ellipse(cx + s * 10, cy + 4 + Math.abs(s)*2.5, 5.5, 3.2, 0, 0, 6.28); ctx.fill();
+        }
+        ctx.fillStyle = CROPS[p.crop].color;
+        ctx.beginPath(); ctx.arc(cx, cy - 5, 5, 0, 6.28); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.2; ctx.stroke();
+      } else if (p.growth < 0.52) {
+        drawSprite('sprout', cx, cy - 6, w * 0.62 * pop, sway, true);
+      } else if (p.growth < 0.80) {
+        drawSprite('leafy', cx, cy - 8, w * 0.78 * pop, sway, true);
+      } else if (p.growth < 1.0) {
+        drawSprite('flower', cx, cy - 10, w * 0.84 * pop, sway, true);
+      } else {
+        // Ripe harvestable crop rising proudly upward out of the soil with sunlit halo!
+        var pulse = 1 + Math.sin(simTime * 4.5 + i) * 0.045;
+        var hg = ctx.createRadialGradient(cx, cy - 10, 4, cx, cy - 10, w * 0.54);
+        hg.addColorStop(0, p.golden ? 'rgba(255,234,98,0.72)' : 'rgba(255,245,176,0.48)');
+        hg.addColorStop(1, 'rgba(255,220,90,0)');
+        ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(cx, cy - 10, w * 0.54, 0, 6.28); ctx.fill();
+
+        drawSprite(p.crop, cx, cy - 12 * tallMul, w * 0.88 * tallMul * pop * pulse, sway * 0.55, true);
+
+        if (p.golden) {
+          ctx.fillStyle = '#fff5b8';
+          ctx.font = '800 13px system-ui,sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✨', cx + w * 0.30, y - 2);
+        }
+      }
+
+      // Subtle moisture/growth bar tucked along the bottom rim of the soil plot
+      if (p.growth < 1) {
+        var barW = w - 20, barH = 4, bx0 = x + 10, by0 = y + h - 7;
+        roundRect(bx0, by0, barW, barH, 2);
+        ctx.fillStyle = 'rgba(20,10,4,0.48)';
+        ctx.fill();
+        roundRect(bx0, by0, Math.max(4, barW * p.growth), barH, 2);
+        ctx.fillStyle = p.watered ? '#74dc5a' : '#ebad44';
+        ctx.fill();
+        if (!p.watered) {
+          ctx.font = '700 11px system-ui,sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('💧', x + w - 4, y + 13);
+        }
+      }
+    }
+
+    if (p.weed) {
+      drawSprite('weed', x + w * 0.76, y + h * 0.68, w * 0.44, Math.sin(simTime * 3 + i) * 0.08, true);
+    }
+  }
+
+  function drawFarmsteadProps(){
+    // Friendly storybook scarecrow standing near upper-left pasture fence
+    var scRot = Math.sin(simTime * 1.4) * 0.03 + Math.sin(scarecrowPos.wobble * Math.PI * 3) * 0.16 * scarecrowPos.wobble;
+    ctx.fillStyle = 'rgba(26,18,8,0.28)';
+    ctx.beginPath(); ctx.ellipse(scarecrowPos.x, scarecrowPos.y + 24, 16, 6, 0, 0, 6.28); ctx.fill();
+    drawSprite('scarecrow', scarecrowPos.x, scarecrowPos.y, 64, scRot, true);
+
+    // Wooden harvest handcart parked beside the dirt lane with visibly stacked harvested veggies!
+    var cPop = 1 + Math.sin(cartPos.bounce * Math.PI) * 0.12;
+    ctx.fillStyle = 'rgba(26,18,8,0.30)';
+    ctx.beginPath(); ctx.ellipse(cartPos.x, cartPos.y + 18, 34, 11, 0, 0, 6.28); ctx.fill();
+    drawSprite('cart', cartPos.x, cartPos.y, 82 * cPop, 0, true);
+    for (var s = 0; s < cartStack.length; s++) {
+      var ox = ((s % 3) - 1) * 11 + 2;
+      var oy = -14 - Math.floor(s / 3) * 9;
+      drawSprite(cartStack[s], cartPos.x + ox, cartPos.y + oy, 30 * cPop, (s - 2) * 0.12, true);
+    }
+  }
+
+  function drawFX(){
+    // Ambient seasonal petals / sun motes / maple leaves
+    ambientFlakes.forEach(function(f){
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      if (L.season === 'spring') {
+        ctx.fillStyle = 'rgba(255,214,228,0.84)';
+        ctx.beginPath(); ctx.ellipse(0, 0, f.sz, f.sz * 0.55, 0, 0, 6.28); ctx.fill();
+      } else if (L.season === 'summer') {
+        ctx.fillStyle = 'rgba(255,246,178,0.65)';
+        ctx.beginPath(); ctx.arc(0, 0, f.sz * 0.52, 0, 6.28); ctx.fill();
+      } else {
+        ctx.fillStyle = (f.sz > 5) ? 'rgba(224,104,34,0.84)' : 'rgba(244,174,48,0.84)';
+        ctx.beginPath(); ctx.ellipse(0, 0, f.sz * 1.1, f.sz * 0.5, 0, 0, 6.28); ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    // Fluttering golden butterflies
+    butterflies.forEach(function(bf){
+      var flap = 0.72 + Math.abs(Math.sin(bf.ph)) * 0.28;
+      ctx.save();
+      ctx.translate(bf.x, bf.y);
+      ctx.scale(1, flap);
+      drawSprite('butterfly', 0, 0, 44, Math.sin(bf.ph * 0.5) * 0.16, true);
+      ctx.restore();
+    });
+
+    // Tool animations
+    toolAnims.forEach(function(ta){
+      var alpha = 1 - Math.max(0, (ta.t - 0.65) / 0.35);
+      if (ta.tool === 'trowel') {
+        drawSprite('trowel', ta.x, ta.y - Math.sin(ta.t * Math.PI) * 10, 48, -0.5 + Math.sin(ta.t * Math.PI) * 0.75, true, alpha);
+      } else if (ta.tool === 'wateringCan') {
+        drawSprite('wateringCan', ta.x, ta.y, 60, -0.35 * Math.sin(ta.t * Math.PI), true, alpha);
+      }
+    });
+
+    // Flying harvested veggies arcing into the wooden harvest cart!
+    flyingVeggies.forEach(function(fv){
+      var tt = Math.min(1, fv.t);
+      var ex = fv.sx + (fv.tx - fv.sx) * tt;
+      var ey = fv.sy + (fv.ty - fv.sy) * tt - Math.sin(tt * Math.PI) * 92;
+      drawSprite(fv.crop, ex, ey, 62 * (1 - tt * 0.42), tt * 0.6, true);
+    });
+
+    // Particles
+    particles.forEach(function(pt){
+      var a = Math.max(0, pt.life / pt.maxLife);
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.fillStyle = pt.color;
+      if (pt.kind === 'star') {
+        ctx.translate(pt.x, pt.y);
+        ctx.beginPath();
+        for (var s = 0; s < 5; s++) {
+          var a1 = (s * 4 * Math.PI) / 5 - Math.PI / 2;
+          ctx.lineTo(Math.cos(a1) * pt.sz, Math.sin(a1) * pt.sz);
+        }
+        ctx.closePath();
+        ctx.fill();
+      } else if (pt.kind === 'water') {
+        ctx.beginPath(); ctx.ellipse(pt.x, pt.y, pt.sz * 0.65, pt.sz * 1.15, 0, 0, 6.28); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz, 0, 6.28); ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    // Brief non-intrusive floating toasts
+    toasts.forEach(function(t){
+      var a = Math.min(1, t.life / 0.45);
+      ctx.save();
+      ctx.globalAlpha = a;
+      ctx.font = '800 12.5px system-ui,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(42,22,8,0.85)';
+      ctx.lineWidth = 3.5;
+      ctx.strokeText(t.text, t.x, t.y);
+      ctx.fillStyle = t.color;
+      ctx.fillText(t.text, t.x, t.y);
+      ctx.restore();
+    });
+  }
+
+  function frame(now){
+    var dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground();
+    drawSteppingStones();
+    // Draw all ground plots first, then crops back-to-front for natural 3/4 depth overlap!
+    for (var i = 0; i < plots.length; i++) drawLandPlot(i);
+    for (var j = 0; j < plots.length; j++) drawPlotCrop(j);
+    drawFarmsteadProps();
+    drawFX();
+    requestAnimationFrame(frame);
+  }
+
+  /* ==================== QA / DEBUG HOOK ==================== */
+  window.__FARM_DEBUG = {
+    getState: function(){
+      return {
+        levelId: L.id, season: L.season, cols: L.cols, rows: L.rows,
+        activeTool: activeTool, activeSeed: activeSeed, collected: collected,
+        orders: L.orders, levelComplete: levelComplete, sparkleStars: sparkleStars,
+        plotCount: plots.length, wildCount: plots.filter(function(p){ return p.state === 'wild'; }).length
+      };
+    },
+    jumpLevel: function(n){ loadLevel(n - 1); },
+    fastGrow: function(val){
+      plots.forEach(function(p){
+        if (p.state === 'planted') { p.watered = true; p.moisture = 1; p.growth = Math.min(1, val !== undefined ? val : 1); }
+      });
+      updateToolButtons();
+    },
+    setPlotGrowth: function(idx, val){
+      if (plots[idx] && plots[idx].state === 'planted') {
+        plots[idx].watered = true; plots[idx].moisture = 1; plots[idx].growth = val;
+      }
+      updateToolButtons();
+    },
+    spawnButterfly: function(idx){
+      var tc = plotCenter(idx);
+      butterflies.push({ x: tc.x + 12, y: tc.y - 20, tx: tc.x + 12, ty: tc.y - 20, plotIdx: idx, leaving: false, vx: 0, vy: 0, ph: 0.4 });
+    },
+    plotCenter: plotCenter
+  };
+
+  /* ==================== BOOT ==================== */
+  resize();
+  loadLevel(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

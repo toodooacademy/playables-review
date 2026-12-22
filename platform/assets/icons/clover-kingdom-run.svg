@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#86efac"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a0693a"/>
+      <stop offset="100%" stop-color="#5a3316"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#sky)"/>
+  <path d="M0 92 Q32 76 64 90 T128 84 L128 128 L0 128 Z" fill="#16a34a"/>
+  <rect x="36" y="30" width="56" height="56" rx="12" fill="url(#wood)" stroke="#3b200c" stroke-width="4"/>
+  <rect x="43" y="37" width="42" height="42" rx="7" fill="#f0b53c" stroke="#8a5410" stroke-width="2"/>
+  <g fill="#22a35e" transform="translate(64 58)">
+    <ellipse cx="-8" cy="-6" rx="8" ry="7" transform="rotate(-30 -8 -6)"/>
+    <ellipse cx="8" cy="-6" rx="8" ry="7" transform="rotate(30 8 -6)"/>
+    <ellipse cx="-8" cy="7" rx="8" ry="7" transform="rotate(30 -8 7)"/>
+    <ellipse cx="8" cy="7" rx="8" ry="7" transform="rotate(-30 8 7)"/>
+    <path d="M0 4 Q4 14 1 20" stroke="#1f7a45" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
